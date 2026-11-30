@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 // Screens
 import 'package:tellonumora_app/screens/home_screen.dart';
@@ -11,7 +12,7 @@ import 'package:tellonumora_app/screens/settings_screen.dart';
 import 'package:tellonumora_app/app_accents.dart';
 
 void main() {
-  runApp(const MyApp());
+  runApp(const ProviderScope(child: MyApp()));
 }
 
 class MyApp extends StatelessWidget {
