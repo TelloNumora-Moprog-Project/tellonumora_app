@@ -21,8 +21,13 @@ class Database {
       (tx) async {
         await tx.execute(""" CREATE TABLE IF NOT EXISTS phone_numbers (
           phone_number INTEGER PRIMARY KEY, 
-          tags STRING NOT NULL, 
+          tags TEXT NOT NULL, 
           is_spam BOOLEAN NOT NULL
+        )""");
+        await tx.execute(""" CREATE TABLE IF NOT EXISTS accounts (
+          phone_number INTEGER PRIMARY KEY, 
+          username TEXT NOT NULL,
+          password TEXT NOT NULL
         )""");
       }
     ));
