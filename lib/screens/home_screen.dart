@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../home_widgets/recent_calls.dart';
-import '../home_widgets/search.dart';
+import '../widgets/home_widgets/recent_calls.dart';
+import '../widgets/home_widgets/search.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});

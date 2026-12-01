@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:tellonumora_app/screens/protection_widgets/latest_report.dart';
-import 'package:tellonumora_app/screens/protection_widgets/protection_status.dart';
+import 'package:tellonumora_app/widgets/protection_widgets/latest_report.dart';
+import 'package:tellonumora_app/widgets/protection_widgets/protection_status.dart';
 
 class ProtectionScreen extends StatelessWidget {
   const ProtectionScreen({super.key});

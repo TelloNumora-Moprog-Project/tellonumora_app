@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 
-final mainColor = Colors.green.shade900;
-const Color constantMainColor = Color(0xFF1B5E20);
-final selectedColor = Colors.green.shade700;
-final unselectedColor = Colors.grey;
-final widgetColor = Colors.lightGreen.shade200;
-final buttonSecondaryColor = Colors.lightGreen.shade100;
-final outlineColor = Colors.green.shade900;
-const Color lineColor = Color(0xFF1B5E20);
-final buttonColor = Colors.green.shade900;
-final buttonTextColor = Colors.white;
-final elementBackgroundColor = Colors.green.shade100;
+class AppColors {
+  static const Color mainColor = Color(0xFF1B5E20);
+  static const Color selectedColor = Color(0xFF2E7D32);
+  static const Color unselectedColor = Colors.grey;
+  static const Color widgetColor = Color(0xFFC8E6C9);
+  static const Color buttonSecondaryColor = Color(0xFFDCEDC8);
+  static const Color lineColor = Color(0xFF1B5E20);
+  static const Color buttonColor = Color(0xFF1B5E20);
+  static const Color buttonTextColor = Colors.white;
+  static const Color elementBackgroundColor = Color(0xFFC8E6C9);
+}

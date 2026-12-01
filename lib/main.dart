@@ -2,12 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 // Screens
-import 'package:tellonumora_app/screens/main_widgets/home_screen.dart';
-import 'package:tellonumora_app/screens/main_widgets/menu_screen.dart';
-import 'package:tellonumora_app/screens/main_widgets/protection_screen.dart';
-import 'package:tellonumora_app/screens/main_widgets/chat_screen.dart';
-import 'package:tellonumora_app/screens/override_widgets/settings_screen.dart';
-import 'package:tellonumora_app/screens/main_widgets/navigation.dart';
+import 'package:tellonumora_app/screens/home_screen.dart';
+import 'package:tellonumora_app/screens/menu_screen.dart';
+import 'package:tellonumora_app/screens/protection_screen.dart';
+import 'package:tellonumora_app/screens/chat_screen.dart';
+import 'package:tellonumora_app/widgets/override_widgets/settings_screen.dart';
+import 'package:tellonumora_app/widgets/essentials_widgets/navigation.dart';
 
 // Packages
 import 'package:tellonumora_app/app_accents.dart';
@@ -25,7 +25,7 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false, // <-- Tambahkan di sini
       title: 'TelloNumora',
       theme: ThemeData(
-        colorScheme: .fromSeed(seedColor: mainColor),
+        colorScheme: .fromSeed(seedColor: AppColors.mainColor),
         fontFamily: 'Lato',
       ),
       home: MainScreen(),
