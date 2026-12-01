@@ -3,14 +3,6 @@ import 'package:flutter/material.dart';
 import '../../app_accents.dart';
 import '../override_widgets/call_history_screen.dart';
 
-const titleDivider = Divider(height: 24, thickness: 1, color: AppColors.lineColor);
-const divider = Divider(height: 2, thickness: 0, color: Colors.transparent);
-const bottomDivider = Divider(
-  height: 10,
-  thickness: 0,
-  color: Colors.transparent,
-);
-
 class RecentCalls extends StatefulWidget {
   const RecentCalls({super.key});
 
@@ -22,7 +14,6 @@ class _RecentCalls extends State<RecentCalls> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 320.0,
       padding: const EdgeInsets.all(12.0),
       decoration: BoxDecoration(
         color: AppColors.widgetColor,
@@ -40,13 +31,11 @@ class _RecentCalls extends State<RecentCalls> {
               color: AppColors.lineColor,
             ),
           ),
-          titleDivider,
-          Calls(),
-          divider,
-          Calls(),
-          divider,
-          Calls(),
-          bottomDivider,
+          WidgetDividers.titleDivider,
+          _buildRecentCalls("123-456-7890", "Incoming Call", "Today"),
+          _buildRecentCalls("987-654-3210", "Missed Call", "Yesterday"),
+          _buildRecentCalls("555-555-5555", "Outgoing Call", "2 days ago"),
+          WidgetDividers.bottomDivider,
           SizedBox(
             width: double.infinity,
             child: TextButton(
@@ -73,37 +62,80 @@ class _RecentCalls extends State<RecentCalls> {
       ),
     );
   }
-}
 
-class Calls extends StatelessWidget {
-  const Calls({super.key});
+  Widget _buildRecentCalls(String number, String callType, String date) {
+    IconData callIcon;
+    Color iconColor;
 
-  @override
-  Widget build(BuildContext context) {
-    return OutlinedButton(
-      onPressed: () {},
-      style: OutlinedButton.styleFrom(
-        backgroundColor: AppColors.buttonSecondaryColor,
-        foregroundColor: AppColors.mainColor,
-        side: const BorderSide(color: AppColors.lineColor, width: 1.5),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16.0),
-        ),
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
-      ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text("188 (2)", style: TextStyle(fontWeight: FontWeight.bold)),
-              Text("Rejected Call"),
-            ],
+    switch (callType) {
+      case "Incoming Call":
+        callIcon = Icons.call_received;
+        iconColor = AppColors.mainColor;
+        break;
+
+      case "Missed Call":
+        callIcon = Icons.call_missed;
+        iconColor = AppColors.mainColor;
+        break;
+
+      case "Outgoing Call":
+        callIcon = Icons.call_made;
+        iconColor = AppColors.mainColor;
+        break;
+
+      default:
+        callIcon = Icons.call;
+        iconColor = AppColors.mainColor;
+    }
+
+    return Column(
+      children: [
+        OutlinedButton(
+          onPressed: () {},
+          style: OutlinedButton.styleFrom(
+            backgroundColor: AppColors.buttonSecondaryColor,
+            foregroundColor: AppColors.mainColor,
+            side: const BorderSide(color: AppColors.lineColor, width: 1.5),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(32.0),
+            ),
+            padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 0),
           ),
-          Text("October 30", style: TextStyle(fontWeight: FontWeight.bold)),
-        ],
-      ),
+          child: ListTile(
+            visualDensity: const VisualDensity(vertical: -3),
+            contentPadding: const EdgeInsets.symmetric(
+              horizontal: 16,
+              vertical: 0,
+            ),
+            minVerticalPadding: 0,
+            title: Text(
+              number,
+              style: TextStyle(
+                fontWeight: FontWeight.bold,
+                color: AppColors.mainColor,
+              ),
+            ),
+            subtitle: Row(
+              children: [
+                Icon(callIcon, size: 16, color: iconColor),
+                SizedBox(width: 4),
+                Text(
+                  callType,
+                  style: TextStyle(color: AppColors.mainColor),
+                ),
+              ],
+            ),
+            trailing: Text(
+              date,
+              style: TextStyle(
+                fontWeight: FontWeight.bold,
+                color: AppColors.mainColor,
+              ),
+            ),
+          ),
+        ),
+        WidgetDividers.divider,
+      ],
     );
   }
 }
