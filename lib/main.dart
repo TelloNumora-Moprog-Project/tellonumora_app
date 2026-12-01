@@ -93,20 +93,36 @@ class AppBottomNavigationBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return NavigationBar(
-      onDestinationSelected: onDestinationSelected,
-      selectedIndex: currentIndex,
-      indicatorColor: selectedColor,
-      destinations: const <Widget>[
-        NavigationDestination(
-          selectedIcon: Icon(Icons.home),
-          icon: Icon(Icons.call),
-          label: 'Home',
-        ),
-        NavigationDestination(icon: Icon(Icons.chat), label: 'Chat'),
-        NavigationDestination(icon: Icon(Icons.shield), label: 'Protection'),
-        NavigationDestination(icon: Icon(Icons.menu), label: 'Menu'),
-      ],
+    return NavigationBarTheme(
+      data: NavigationBarThemeData(
+        backgroundColor: Colors.white,
+        indicatorColor: Colors.transparent,
+
+        iconTheme: WidgetStateProperty.resolveWith((states) {
+          if (states.contains(WidgetState.selected)) {
+            return IconThemeData(color: selectedColor);
+          }
+          return IconThemeData(color: unselectedColor);
+        }),
+
+        labelTextStyle: WidgetStateProperty.resolveWith((states) {
+          if (states.contains(WidgetState.selected)) {
+            return TextStyle(color: selectedColor);
+          }
+          return TextStyle(color: unselectedColor);
+        }),
+      ),
+      child: NavigationBar(
+        onDestinationSelected: onDestinationSelected,
+        selectedIndex: currentIndex,
+        indicatorColor: Colors.transparent,
+        destinations: const <Widget>[
+          NavigationDestination(icon: Icon(Icons.home_outlined), label: 'Home'),
+          NavigationDestination(icon: Icon(Icons.chat_bubble_outline), label: 'Chat'),
+          NavigationDestination(icon: Icon(Icons.shield_outlined), label: 'Protection'),
+          NavigationDestination(icon: Icon(Icons.menu), label: 'Menu'),
+        ],
+      ),
     );
   }
 }

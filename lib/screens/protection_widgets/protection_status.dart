@@ -69,7 +69,8 @@ class _ProtectionStatus extends State<ProtectionStatus> {
                   ),
                   onPressed: null, 
                   child: Text("Start Protection", style: TextStyle(
-                    color: Color.fromARGB(255, 255, 255, 255)
+                    color: buttonTextColor,
+                    fontWeight: FontWeight.bold,
                   ))
                 )
               ]

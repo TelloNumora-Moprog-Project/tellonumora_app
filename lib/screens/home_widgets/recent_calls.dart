@@ -39,6 +39,8 @@ class _RecentCalls extends State<RecentCalls> {
             child: TextButton(
               style: TextButton.styleFrom(
                 backgroundColor: buttonColor,
+                foregroundColor: buttonTextColor,
+                textStyle: const TextStyle(fontWeight: FontWeight.bold),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(8.0),
                 ),

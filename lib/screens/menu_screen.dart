@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:tellonumora_app/app_accents.dart';
 
 class MenuScreen extends StatelessWidget {
   const MenuScreen({super.key});
@@ -31,12 +32,8 @@ class ProfileHeader extends StatelessWidget {
         children: [
           CircleAvatar(
             radius: 44,
-            backgroundColor: Colors.redAccent.withValues(alpha: 0.15),
-            child: const Icon(
-              Icons.person,
-              size: 48,
-              color: Colors.redAccent,
-            ),
+            backgroundColor: elementBackgroundColor,
+            child: const Icon(Icons.person, size: 48, color: constantMainColor),
           ),
           const SizedBox(height: 12),
           const Text(
@@ -46,7 +43,7 @@ class ProfileHeader extends StatelessWidget {
           const SizedBox(height: 4),
           Text(
             '+62 812-3456-7890',
-            style: TextStyle(fontSize: 14, color: Colors.grey.shade600),
+            style: TextStyle(fontSize: 14, color: unselectedColor),
           ),
         ],
       ),
@@ -113,8 +110,8 @@ class MyTagsSection extends StatelessWidget {
           children: tags.map((tag) {
             return Chip(
               label: Text(tag),
-              backgroundColor: Colors.redAccent.withValues(alpha: 0.1),
-              side: BorderSide(color: Colors.redAccent.withValues(alpha: 0.3)),
+              backgroundColor: elementBackgroundColor,
+              side: BorderSide(color: outlineColor),
             );
           }).toList(),
         ),
