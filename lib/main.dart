@@ -6,8 +6,8 @@ import 'package:tellonumora_app/screens/home_screen.dart';
 import 'package:tellonumora_app/screens/menu_screen.dart';
 import 'package:tellonumora_app/screens/protection_screen.dart';
 import 'package:tellonumora_app/screens/chat_screen.dart';
-import 'package:tellonumora_app/widgets/override_widgets/settings_screen.dart';
 import 'package:tellonumora_app/widgets/essentials_widgets/navigation.dart';
+import 'package:tellonumora_app/widgets/override_screens/dialpad_screen.dart';
 
 // Packages
 import 'package:tellonumora_app/app_accents.dart';
@@ -53,6 +53,24 @@ class _MainScreenState extends State<MainScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      floatingActionButton: _currentIndex == 0
+          ? FloatingActionButton(
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const DialpadScreen(),
+                  ),
+                );
+              },
+              backgroundColor: AppColors.mainColor,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(16),
+                side: BorderSide(color: AppColors.lineColor, width: 1.5),
+              ),
+              child: const Icon(Icons.dialpad, color: Colors.white),
+            )
+          : null,
       appBar: AppBar(
         centerTitle: true,
         title: Row(

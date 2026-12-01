@@ -3,6 +3,7 @@ import 'package:tellonumora_app/app_accents.dart';
 
 class Protection extends StatelessWidget {
   const Protection({super.key});
+  
 
   @override
   Widget build(BuildContext context) {
@@ -67,7 +68,9 @@ class Protection extends StatelessWidget {
           SizedBox(
             width: double.infinity,
             child: OutlinedButton(
-              onPressed: () {},
+              onPressed: () {
+                
+              },
               style: OutlinedButton.styleFrom(
                 backgroundColor: AppColors.buttonSecondaryColor,
                 foregroundColor: AppColors.mainColor,
