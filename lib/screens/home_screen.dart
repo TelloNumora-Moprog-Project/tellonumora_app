@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 
 import '../widgets/home_widgets/recent_calls.dart';
+import '../widgets/home_widgets/protection.dart';
 import '../widgets/home_widgets/search.dart';
+import '../widgets/home_widgets/tags.dart';
+import '../widgets/home_widgets/recommendations.dart'; 
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -9,7 +12,7 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.all(16.0),
+      padding: const EdgeInsets.only(left: 16.0, top: 16.0, right: 16.0),
       child: Column(
         children: [
           const HomeSearch(),
@@ -26,11 +29,19 @@ class MainHome extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ListView(
-      children: [
-        const RecentCalls(),
-        const SizedBox(height: 16),
-      ],
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(20.0),
+      child: ListView(
+        children: [
+          const Protection(),
+          const SizedBox(height: 16),
+          const RecentCalls(),
+          const SizedBox(height: 16),
+          const Tags(),
+          const SizedBox(height: 16),
+          const Recommendations(),
+        ],
+      ),
     );
   }
 }
