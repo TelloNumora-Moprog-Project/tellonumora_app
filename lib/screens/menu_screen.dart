@@ -32,8 +32,8 @@ class ProfileHeader extends StatelessWidget {
         children: [
           CircleAvatar(
             radius: 44,
-            backgroundColor: elementBackgroundColor,
-            child: const Icon(Icons.person, size: 48, color: constantMainColor),
+            backgroundColor: AppColors.elementBackgroundColor,
+            child: const Icon(Icons.person, size: 48, color: AppColors.mainColor),
           ),
           const SizedBox(height: 12),
           const Text(
@@ -43,7 +43,7 @@ class ProfileHeader extends StatelessWidget {
           const SizedBox(height: 4),
           Text(
             '+62 812-3456-7890',
-            style: TextStyle(fontSize: 14, color: unselectedColor),
+            style: TextStyle(fontSize: 14, color: AppColors.unselectedColor),
           ),
         ],
       ),
@@ -110,8 +110,8 @@ class MyTagsSection extends StatelessWidget {
           children: tags.map((tag) {
             return Chip(
               label: Text(tag),
-              backgroundColor: elementBackgroundColor,
-              side: BorderSide(color: outlineColor),
+              backgroundColor: AppColors.elementBackgroundColor,
+              side: BorderSide(color: AppColors.lineColor),
             );
           }).toList(),
         ),

@@ -62,14 +62,14 @@ class _ProtectionStatus extends State<ProtectionStatus> {
                 SizedBox(height: 15, width: 1),
                 TextButton(
                   style: TextButton.styleFrom(
-                    backgroundColor: buttonColor,
+                    backgroundColor: AppColors.buttonColor,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(8.0),
                     )
                   ),
                   onPressed: null, 
                   child: Text("Start Protection", style: TextStyle(
-                    color: buttonTextColor,
+                    color: AppColors.buttonTextColor,
                     fontWeight: FontWeight.bold,
                   ))
                 )

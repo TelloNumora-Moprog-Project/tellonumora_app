@@ -9,18 +9,18 @@ class HomeSearch extends StatelessWidget {
     return TextField(
       decoration: InputDecoration(
         filled: true,
-        fillColor: widgetColor,
-        hoverColor: widgetColor,
+        fillColor: AppColors.widgetColor,
+        hoverColor: AppColors.widgetColor,
         hintText: "Search...",
         prefixIcon: const Icon(Icons.search),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(20.0),
-          borderSide: const BorderSide(color: lineColor, width: 1.5),
+          borderSide: const BorderSide(color: AppColors.lineColor, width: 1.5),
         ),
         // Active / Focused border
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(20.0),
-          borderSide: const BorderSide(color: lineColor, width: 2.0),
+          borderSide: const BorderSide(color: AppColors.lineColor, width: 2.0),
         ),
         contentPadding: const EdgeInsets.symmetric(
           vertical: 12,

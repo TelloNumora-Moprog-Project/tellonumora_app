@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../../app_accents.dart';
 import '../override_widgets/call_history_screen.dart';
 
-const titleDivider = Divider(height: 24, thickness: 1, color: lineColor);
+const titleDivider = Divider(height: 24, thickness: 1, color: AppColors.lineColor);
 const divider = Divider(height: 2, thickness: 0, color: Colors.transparent);
 const bottomDivider = Divider(
   height: 10,
@@ -25,9 +25,9 @@ class _RecentCalls extends State<RecentCalls> {
       height: 320.0,
       padding: const EdgeInsets.all(12.0),
       decoration: BoxDecoration(
-        color: widgetColor,
+        color: AppColors.widgetColor,
         borderRadius: BorderRadius.circular(20.0),
-        border: Border.all(color: outlineColor, width: 1.5),
+        border: Border.all(color: AppColors.lineColor, width: 1.5),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.center,
@@ -37,7 +37,7 @@ class _RecentCalls extends State<RecentCalls> {
             style: TextStyle(
               fontWeight: FontWeight.bold,
               fontSize: 18,
-              color: outlineColor,
+              color: AppColors.lineColor,
             ),
           ),
           titleDivider,
@@ -51,14 +51,14 @@ class _RecentCalls extends State<RecentCalls> {
             width: double.infinity,
             child: TextButton(
               style: TextButton.styleFrom(
-                backgroundColor: buttonColor,
-                foregroundColor: buttonTextColor,
+                backgroundColor: AppColors.buttonColor,
+                foregroundColor: AppColors.buttonTextColor,
                 textStyle: const TextStyle(fontWeight: FontWeight.bold),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(16.0),
                 ),
               ),
-              child: Text("Show All"),
+              child: Text("SHOW ALL CALLS"),
               onPressed: () {
                 Navigator.push(
                   context,
@@ -83,9 +83,9 @@ class Calls extends StatelessWidget {
     return OutlinedButton(
       onPressed: () {},
       style: OutlinedButton.styleFrom(
-        backgroundColor: buttonSecondaryColor,
-        foregroundColor: mainColor,
-        side: const BorderSide(color: lineColor, width: 1.5),
+        backgroundColor: AppColors.buttonSecondaryColor,
+        foregroundColor: AppColors.mainColor,
+        side: const BorderSide(color: AppColors.lineColor, width: 1.5),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16.0),
         ),
