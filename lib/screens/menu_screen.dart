@@ -1,50 +1,22 @@
 import 'package:flutter/material.dart';
 import 'package:tellonumora_app/app_accents.dart';
+import '../widgets/profile_widgets/profile_avatar.dart';
 
 class MenuScreen extends StatelessWidget {
   const MenuScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      padding: const EdgeInsets.all(16.0),
+    return const SingleChildScrollView(
+      padding: EdgeInsets.all(16.0),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
-        children: const [
-          ProfileHeader(),
+        children: [
+          ProfileAvatarHeader(),
           SizedBox(height: 20),
           TrustScoreSection(),
           SizedBox(height: 20),
           MyTagsSection(),
-        ],
-      ),
-    );
-  }
-}
-
-class ProfileHeader extends StatelessWidget {
-  const ProfileHeader({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Center(
-      child: Column(
-        children: [
-          CircleAvatar(
-            radius: 44,
-            backgroundColor: AppColors.elementBackgroundColor,
-            child: const Icon(Icons.person, size: 48, color: AppColors.mainColor),
-          ),
-          const SizedBox(height: 12),
-          const Text(
-            'Randy Nicholas Wu',
-            style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-          ),
-          const SizedBox(height: 4),
-          Text(
-            '+62 812-3456-7890',
-            style: TextStyle(fontSize: 14, color: AppColors.unselectedColor),
-          ),
         ],
       ),
     );
@@ -60,14 +32,19 @@ class TrustScoreSection extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.all(16.0),
       decoration: BoxDecoration(
-        border: Border.all(color: Colors.grey.shade300),
-        borderRadius: BorderRadius.circular(12),
+        color: AppColors.widgetColor,
+        border: Border.all(color: AppColors.lineColor, width: 1.5),
+        borderRadius: BorderRadius.circular(20.0),
       ),
       child: const Column(
         children: [
           Text(
             'Trust Score',
-            style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+            style: TextStyle(
+              fontSize: 16,
+              fontWeight: FontWeight.bold,
+              color: AppColors.lineColor,
+            ),
           ),
           SizedBox(height: 8),
           Text(
@@ -75,7 +52,7 @@ class TrustScoreSection extends StatelessWidget {
             style: TextStyle(
               fontSize: 22,
               fontWeight: FontWeight.bold,
-              color: Colors.green,
+              color: AppColors.mainColor,
             ),
           ),
         ],
@@ -101,7 +78,11 @@ class MyTagsSection extends StatelessWidget {
       children: [
         const Text(
           'My Tags',
-          style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+          style: TextStyle(
+            fontSize: 16,
+            fontWeight: FontWeight.bold,
+            color: AppColors.lineColor,
+          ),
         ),
         const SizedBox(height: 12),
         Wrap(
@@ -109,9 +90,12 @@ class MyTagsSection extends StatelessWidget {
           runSpacing: 8,
           children: tags.map((tag) {
             return Chip(
-              label: Text(tag),
-              backgroundColor: AppColors.elementBackgroundColor,
-              side: BorderSide(color: AppColors.lineColor),
+              label: Text(
+                tag,
+                style: const TextStyle(color: AppColors.lineColor),
+              ),
+              backgroundColor: AppColors.widgetColor,
+              side: const BorderSide(color: AppColors.lineColor),
             );
           }).toList(),
         ),
