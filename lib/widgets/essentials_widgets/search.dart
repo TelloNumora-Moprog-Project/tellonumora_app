@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:tellonumora_app/app_accents.dart';
+import 'package:tellonumora_app/widgets/override_screens/contact_screen.dart';
 
 class HomeSearch extends StatelessWidget {
   const HomeSearch({super.key});
@@ -20,7 +21,12 @@ class HomeSearch extends StatelessWidget {
             Icons.contact_phone_outlined,
             color: AppColors.mainColor,
           ),
-          onPressed: () {},
+          onPressed: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: (context) => const ContactScreen()),
+            );
+          },
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(20.0),

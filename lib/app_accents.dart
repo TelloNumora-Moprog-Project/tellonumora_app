@@ -10,7 +10,9 @@ class AppColors {
   static const Color buttonColor = Color(0xFF1B5E20);
   static const Color buttonTextColor = Colors.white;
   static const Color elementBackgroundColor = Color(0xFFC8E6C9);
-  static const Color hintTextColor = Color.fromARGB(255, 124, 160, 125);
+  static const Color hintTextColor = Color(0xFFC8E6C9);
+  static const Color dangerColor = Color(0xFFD32F2F);
+  static const Color backgroundColor = Colors.white;
 
   static const Color darkElementBackgroundColor = Color.fromARGB(
     255,
@@ -28,7 +30,7 @@ class WidgetDividers {
     color: AppColors.lineColor,
   );
   static final Divider divider = Divider(
-    height: 2,
+    height: 6,
     thickness: 0,
     color: Colors.transparent,
   );

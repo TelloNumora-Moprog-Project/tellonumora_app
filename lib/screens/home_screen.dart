@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 
 import '../widgets/home_widgets/recent_calls.dart';
 import '../widgets/home_widgets/protection.dart';
-import '../widgets/home_widgets/search.dart';
+import '../widgets/essentials_widgets/search.dart';
 import '../widgets/home_widgets/tags.dart';
-import '../widgets/home_widgets/recommendations.dart'; 
+import '../widgets/home_widgets/recommendations.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -40,6 +40,7 @@ class MainHome extends StatelessWidget {
           const Tags(),
           const SizedBox(height: 16),
           const Recommendations(),
+          const SizedBox(height: 80),
         ],
       ),
     );

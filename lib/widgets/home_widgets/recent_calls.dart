@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../app_accents.dart';
-import '../override_widgets/call_history_screen.dart';
+import '../override_screens/call_history_screen.dart';
 
 class RecentCalls extends StatefulWidget {
   const RecentCalls({super.key});
@@ -32,9 +32,9 @@ class _RecentCalls extends State<RecentCalls> {
             ),
           ),
           WidgetDividers.titleDivider,
-          _buildRecentCalls("123-456-7890", "Incoming Call", "Today"),
-          _buildRecentCalls("987-654-3210", "Missed Call", "Yesterday"),
-          _buildRecentCalls("555-555-5555", "Outgoing Call", "2 days ago"),
+          _buildRecentCalls("123-456-7890", "Incoming", "Today"),
+          _buildRecentCalls("987-654-3210", "Missed", "Yesterday"),
+          _buildRecentCalls("555-555-5555", "Outgoing", "2 days ago"),
           WidgetDividers.bottomDivider,
           SizedBox(
             width: double.infinity,
@@ -63,24 +63,29 @@ class _RecentCalls extends State<RecentCalls> {
     );
   }
 
-  Widget _buildRecentCalls(String number, String callType, String date) {
+  Widget _buildRecentCalls(String number, String type, String date) {
     IconData callIcon;
     Color iconColor;
 
-    switch (callType) {
-      case "Incoming Call":
+    switch (type) {
+      case "Incoming":
         callIcon = Icons.call_received;
         iconColor = AppColors.mainColor;
         break;
 
-      case "Missed Call":
+      case "Missed":
         callIcon = Icons.call_missed;
         iconColor = AppColors.mainColor;
         break;
 
-      case "Outgoing Call":
+      case "Outgoing":
         callIcon = Icons.call_made;
         iconColor = AppColors.mainColor;
+        break;
+
+      case "Spam Call":
+        callIcon = Icons.warning_amber;
+        iconColor = AppColors.dangerColor;
         break;
 
       default:
@@ -108,6 +113,11 @@ class _RecentCalls extends State<RecentCalls> {
               vertical: 0,
             ),
             minVerticalPadding: 0,
+            leading: Icon(
+              Icons.account_circle_outlined,
+              color: AppColors.mainColor,
+              size: 32,
+            ),
             title: Text(
               number,
               style: TextStyle(
@@ -119,10 +129,7 @@ class _RecentCalls extends State<RecentCalls> {
               children: [
                 Icon(callIcon, size: 16, color: iconColor),
                 SizedBox(width: 4),
-                Text(
-                  callType,
-                  style: TextStyle(color: AppColors.mainColor),
-                ),
+                Text(type, style: TextStyle(color: iconColor)),
               ],
             ),
             trailing: Text(
