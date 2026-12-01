@@ -1,10 +1,15 @@
 import 'package:flutter/material.dart';
 
 import '../../app_accents.dart';
-import '../call_history_screen.dart';
+import '../override_widgets/call_history_screen.dart';
 
 const titleDivider = Divider(height: 24, thickness: 1, color: lineColor);
-const divider = Divider(height: 6, thickness: 1, color: lineColor);
+const divider = Divider(height: 2, thickness: 0, color: Colors.transparent);
+const bottomDivider = Divider(
+  height: 10,
+  thickness: 0,
+  color: Colors.transparent,
+);
 
 class RecentCalls extends StatefulWidget {
   const RecentCalls({super.key});
@@ -17,23 +22,31 @@ class _RecentCalls extends State<RecentCalls> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 260.0,
+      height: 320.0,
       padding: const EdgeInsets.all(12.0),
       decoration: BoxDecoration(
         color: widgetColor,
-        borderRadius: BorderRadius.circular(12.0),
+        borderRadius: BorderRadius.circular(20.0),
+        border: Border.all(color: outlineColor, width: 1.5),
       ),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          Text("RECENT CALLS"),
+          Text(
+            "RECENT CALLS",
+            style: TextStyle(
+              fontWeight: FontWeight.bold,
+              fontSize: 18,
+              color: outlineColor,
+            ),
+          ),
           titleDivider,
           Calls(),
           divider,
           Calls(),
           divider,
           Calls(),
-          divider,
+          bottomDivider,
           SizedBox(
             width: double.infinity,
             child: TextButton(
@@ -42,7 +55,7 @@ class _RecentCalls extends State<RecentCalls> {
                 foregroundColor: buttonTextColor,
                 textStyle: const TextStyle(fontWeight: FontWeight.bold),
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(8.0),
+                  borderRadius: BorderRadius.circular(16.0),
                 ),
               ),
               child: Text("Show All"),
@@ -67,15 +80,30 @@ class Calls extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [Text("188 (2)"), Text("Rejected Call")],
+    return OutlinedButton(
+      onPressed: () {},
+      style: OutlinedButton.styleFrom(
+        backgroundColor: buttonSecondaryColor,
+        foregroundColor: mainColor,
+        side: const BorderSide(color: lineColor, width: 1.5),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16.0),
         ),
-        Text("October 30"),
-      ],
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text("188 (2)", style: TextStyle(fontWeight: FontWeight.bold)),
+              Text("Rejected Call"),
+            ],
+          ),
+          Text("October 30", style: TextStyle(fontWeight: FontWeight.bold)),
+        ],
+      ),
     );
   }
 }

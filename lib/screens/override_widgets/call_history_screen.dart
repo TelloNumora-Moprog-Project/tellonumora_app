@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'call_history_widgets/call_item.dart';
+import '../call_history_widgets/call_item.dart';
 
 class CallHistoryScreen extends StatelessWidget {
   const CallHistoryScreen({super.key});

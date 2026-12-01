@@ -2,11 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 // Screens
-import 'package:tellonumora_app/screens/home_screen.dart';
-import 'package:tellonumora_app/screens/menu_screen.dart';
-import 'package:tellonumora_app/screens/protection_screen.dart';
-import 'package:tellonumora_app/screens/chat_screen.dart';
-import 'package:tellonumora_app/screens/settings_screen.dart';
+import 'package:tellonumora_app/screens/main_widgets/home_screen.dart';
+import 'package:tellonumora_app/screens/main_widgets/menu_screen.dart';
+import 'package:tellonumora_app/screens/main_widgets/protection_screen.dart';
+import 'package:tellonumora_app/screens/main_widgets/chat_screen.dart';
+import 'package:tellonumora_app/screens/override_widgets/settings_screen.dart';
+import 'package:tellonumora_app/screens/main_widgets/navigation.dart';
 
 // Packages
 import 'package:tellonumora_app/app_accents.dart';
@@ -76,52 +77,6 @@ class _MainScreenState extends State<MainScreen> {
         onDestinationSelected: (index) {
           setState(() => _currentIndex = index);
         },
-      ),
-    );
-  }
-}
-
-class AppBottomNavigationBar extends StatelessWidget {
-  final int currentIndex;
-  final ValueChanged<int> onDestinationSelected;
-
-  const AppBottomNavigationBar({
-    super.key,
-    required this.currentIndex,
-    required this.onDestinationSelected,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return NavigationBarTheme(
-      data: NavigationBarThemeData(
-        backgroundColor: Colors.white,
-        indicatorColor: Colors.transparent,
-
-        iconTheme: WidgetStateProperty.resolveWith((states) {
-          if (states.contains(WidgetState.selected)) {
-            return IconThemeData(color: selectedColor);
-          }
-          return IconThemeData(color: unselectedColor);
-        }),
-
-        labelTextStyle: WidgetStateProperty.resolveWith((states) {
-          if (states.contains(WidgetState.selected)) {
-            return TextStyle(color: selectedColor);
-          }
-          return TextStyle(color: unselectedColor);
-        }),
-      ),
-      child: NavigationBar(
-        onDestinationSelected: onDestinationSelected,
-        selectedIndex: currentIndex,
-        indicatorColor: Colors.transparent,
-        destinations: const <Widget>[
-          NavigationDestination(icon: Icon(Icons.home_outlined), label: 'Home'),
-          NavigationDestination(icon: Icon(Icons.chat_bubble_outline), label: 'Chat'),
-          NavigationDestination(icon: Icon(Icons.shield_outlined), label: 'Protection'),
-          NavigationDestination(icon: Icon(Icons.menu), label: 'Menu'),
-        ],
       ),
     );
   }

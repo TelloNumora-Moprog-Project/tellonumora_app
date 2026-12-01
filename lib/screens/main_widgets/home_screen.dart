@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../app_accents.dart';
-import 'home_widgets/recent_calls.dart';
+import '../home_widgets/recent_calls.dart';
+import '../home_widgets/search.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -16,30 +16,6 @@ class HomeScreen extends StatelessWidget {
           const SizedBox(height: 20),
           const Expanded(child: MainHome()),
         ],
-      ),
-    );
-  }
-}
-
-class HomeSearch extends StatelessWidget {
-  const HomeSearch({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return TextField(
-      decoration: InputDecoration(
-        filled: true,
-        fillColor: widgetColor,
-        hintText: "Search...",
-        prefixIcon: const Icon(Icons.search),
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(24),
-          borderSide: BorderSide.none,
-        ),
-        contentPadding: const EdgeInsets.symmetric(
-          vertical: 12,
-          horizontal: 16,
-        ),
       ),
     );
   }
