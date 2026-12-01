@@ -14,35 +14,53 @@ class AppBottomNavigationBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return NavigationBarTheme(
-      data: NavigationBarThemeData(
-        backgroundColor: Colors.white,
-        indicatorColor: Colors.transparent,
-
-        iconTheme: WidgetStateProperty.resolveWith((states) {
-          if (states.contains(WidgetState.selected)) {
-            return IconThemeData(color: AppColors.selectedColor);
-          }
-          return IconThemeData(color: AppColors.unselectedColor);
-        }),
-
-        labelTextStyle: WidgetStateProperty.resolveWith((states) {
-          if (states.contains(WidgetState.selected)) {
-            return TextStyle(color: AppColors.selectedColor, fontWeight: FontWeight.bold);
-          }
-          return TextStyle(color: AppColors.unselectedColor);
-        }),
-      ),
-      child: NavigationBar(
-        onDestinationSelected: onDestinationSelected,
-        selectedIndex: currentIndex,
-        indicatorColor: Colors.transparent,
-        destinations: const <Widget>[
-          NavigationDestination(icon: Icon(Icons.home_outlined), label: 'Home'),
-          NavigationDestination(icon: Icon(Icons.chat_bubble_outline), label: 'Messages'),
-          NavigationDestination(icon: Icon(Icons.shield_outlined), label: 'Protection'),
-          NavigationDestination(icon: Icon(Icons.menu), label: 'Menu'),
-        ],
+    return Padding(
+      padding: const EdgeInsets.all(16.0),
+      child: Container(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(40),
+          border: Border.all(color: AppColors.lineColor, width: 1.5)
+        ),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(40),
+          child: NavigationBarTheme(
+            data: NavigationBarThemeData(
+              backgroundColor: AppColors.elementBackgroundColor,
+              indicatorColor: Colors.transparent,
+              overlayColor: WidgetStateProperty.resolveWith((states) {
+                if (states.contains(WidgetState.pressed)) {
+                  return AppColors.selectedColor.withValues(alpha: 0.5);
+                }
+                return null;
+              }),
+          
+              iconTheme: WidgetStateProperty.resolveWith((states) {
+                if (states.contains(WidgetState.selected)) {
+                  return IconThemeData(color: AppColors.selectedColor, size: 30);
+                }
+                return IconThemeData(color: AppColors.unselectedColor, size: 30);
+              }),
+          
+              labelTextStyle: WidgetStateProperty.resolveWith((states) {
+                if (states.contains(WidgetState.selected)) {
+                  return TextStyle(color: AppColors.selectedColor, fontWeight: FontWeight.bold);
+                }
+                return TextStyle(color: AppColors.unselectedColor);
+              }),
+            ),
+            child: NavigationBar(
+              onDestinationSelected: onDestinationSelected,
+              selectedIndex: currentIndex,
+              indicatorColor: Colors.transparent,
+              destinations: const <Widget>[
+                NavigationDestination(icon: Icon(Icons.home_outlined), label: 'Home'),
+                NavigationDestination(icon: Icon(Icons.chat_bubble_outline), label: 'Messages'),
+                NavigationDestination(icon: Icon(Icons.shield_outlined), label: 'Protection'),
+                NavigationDestination(icon: Icon(Icons.menu), label: 'Menu'),
+              ],
+            ),
+          ),
+        ),
       ),
     );
   }
