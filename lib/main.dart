@@ -94,7 +94,13 @@ class _MainScreenState extends State<MainScreen> {
           ],
         ),
       ),
-      body: _screens[_currentIndex],
+      body: _currentIndex == 0
+          ? HomeScreen()
+          : _currentIndex == 1
+          ? MessageScreen()
+          : _currentIndex == 2
+          ? ProtectionScreen()
+          : MenuScreen(),
       bottomNavigationBar: AppBottomNavigationBar(
         currentIndex: _currentIndex,
         onDestinationSelected: (index) {

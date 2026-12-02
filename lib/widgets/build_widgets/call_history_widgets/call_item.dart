@@ -26,13 +26,28 @@ class CallItem extends StatelessWidget {
         iconColor = AppColors.mainColor;
         break;
 
-      case "Missed":
-        callIcon = Icons.call_missed;
+      case "Outgoing":
+        callIcon = Icons.call_made;
         iconColor = AppColors.mainColor;
         break;
 
-      case "Outgoing":
-        callIcon = Icons.call_made;
+      case "Missed":
+        callIcon = Icons.call_missed;
+        iconColor = AppColors.dangerColor;
+        break;
+
+      case "Rejected":
+        callIcon = Icons.call_end;
+        iconColor = AppColors.dangerColor;
+        break;
+
+      case "Blocked":
+        callIcon = Icons.block;
+        iconColor = AppColors.dangerColor;
+        break;
+
+      case "Voicemail":
+        callIcon = Icons.voicemail;
         iconColor = AppColors.mainColor;
         break;
 
