@@ -30,17 +30,17 @@ class SubscriptionScreen extends StatelessWidget {
           borderRadius: BorderRadius.circular(20.0),
           child: ListView(
             children: [
-              if (showProfileBlur) ...const [
-                ProfileBlur(),
-                SizedBox(height: 16),
+              if (showProfileBlur) ...[
+                const ProfileBlur(),
+                const SizedBox(height: 16),
               ],
-              if (showPlans) ...const [
-                PremiumCarousel(),
-                SizedBox(height: 16),
-                // BillingToggle(),
-                // SizedBox(height: 16),
-                // PremiumFeaturesList(),
+              if (showPlans) ...[
+                const PremiumCarousel(),
+                const SizedBox(height: 16),
               ],
+              // BillingToggle(),
+              // SizedBox(height: 16),
+              // PremiumFeaturesList(),
             ],
           ),
         ),
