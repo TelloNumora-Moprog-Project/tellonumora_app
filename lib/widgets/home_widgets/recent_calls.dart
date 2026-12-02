@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 
 import '../../app_accents.dart';
-import '../override_screens/call_history_screen.dart';
+import '../../screens/override_screens/call_history_screen.dart';
+
+import 'package:tellonumora_app/screens/override_screens/profile_screen.dart';
 
 class RecentCalls extends StatefulWidget {
   const RecentCalls({super.key});
@@ -32,9 +34,9 @@ class _RecentCalls extends State<RecentCalls> {
             ),
           ),
           WidgetDividers.titleDivider,
-          _buildRecentCalls("123-456-7890", "Incoming", "Today"),
-          _buildRecentCalls("987-654-3210", "Missed", "Yesterday"),
-          _buildRecentCalls("555-555-5555", "Outgoing", "2 days ago"),
+          _buildRecentCalls(context, "123-456-7890", "Incoming", "Today"),
+          _buildRecentCalls(context, "987-654-3210", "Missed", "Yesterday"),
+          _buildRecentCalls(context, "555-555-5555", "Outgoing", "2 days ago"),
           WidgetDividers.bottomDivider,
           SizedBox(
             width: double.infinity,
@@ -63,7 +65,12 @@ class _RecentCalls extends State<RecentCalls> {
     );
   }
 
-  Widget _buildRecentCalls(String number, String type, String date) {
+  Widget _buildRecentCalls(
+    BuildContext context,
+    String number,
+    String type,
+    String date,
+  ) {
     IconData callIcon;
     Color iconColor;
 
@@ -96,7 +103,12 @@ class _RecentCalls extends State<RecentCalls> {
     return Column(
       children: [
         OutlinedButton(
-          onPressed: () {},
+          onPressed: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: (context) => const ProfileScreen()),
+            );
+          },
           style: OutlinedButton.styleFrom(
             backgroundColor: AppColors.buttonSecondaryColor,
             foregroundColor: AppColors.mainColor,
