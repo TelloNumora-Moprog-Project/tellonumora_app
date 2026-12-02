@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:tellonumora_app/widgets/build_widgets/protection_widgets/latest_report.dart';
+import 'package:tellonumora_app/widgets/build_widgets/protection_widgets/promotion.dart';
 import 'package:tellonumora_app/widgets/build_widgets/protection_widgets/protection_status.dart';
 
 class ProtectionScreen extends StatelessWidget {
@@ -29,7 +30,9 @@ class ProtectionScreen extends StatelessWidget {
             SizedBox(width: 1, height: 15),
             ProtectionStatus(),
             SizedBox(width: 1, height: 15),
-            LatestReport()
+            LatestReport(),
+            SizedBox(width: 1, height: 15),
+            Promotion()
           ],
         )
       )
