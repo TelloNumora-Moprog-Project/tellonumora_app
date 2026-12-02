@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../app_accents.dart';
 import '../widgets/profile_widgets/profile_avatar.dart';
 import '../widgets/profile_widgets/tags_list_view.dart';
+import 'subscription_screen.dart';
 
 class MenuScreen extends StatelessWidget {
   const MenuScreen({super.key});
@@ -26,7 +27,17 @@ class MenuScreen extends StatelessWidget {
             _MenuItem(
               icon: Icons.visibility_outlined,
               title: 'Who Viewed My Profile',
-              onTap: () {},
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const SubscriptionScreen(
+                      showProfileBlur: true,
+                      showPlans: false,
+                    ),
+                  ),
+                );
+              },
             ),
           ]),
           const SizedBox(height: 16),
@@ -52,7 +63,17 @@ class MenuScreen extends StatelessWidget {
             _MenuItem(
               icon: Icons.bookmark_border_outlined,
               title: 'Premium and Plans',
-              onTap: () {},
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const SubscriptionScreen(
+                      showProfileBlur: false,
+                      showPlans: true,
+                    ),
+                  ),
+                );
+              },
             ),
             _MenuItem(
               icon: Icons.pie_chart_outline_rounded,
