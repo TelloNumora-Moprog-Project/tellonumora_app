@@ -17,6 +17,7 @@ class MenuScreen extends StatelessWidget {
           const SizedBox(height: 20),
           _buildSummaryCards(context),
           const SizedBox(height: 16),
+          
           _buildMenuGroup([
             _MenuItem(
               icon: Icons.notifications_none_outlined,
@@ -25,59 +26,28 @@ class MenuScreen extends StatelessWidget {
               onTap: () {},
             ),
             _MenuItem(
+              icon: Icons.card_membership_outlined,
+              title: 'Subscriptions',
+              onTap: () {},
+            ),
+            _MenuItem(
+              icon: Icons.star_outline_rounded,
+              title: 'Ratings and Reviews',
+              onTap: () {},
+            ),
+            _MenuItem(
               icon: Icons.visibility_outlined,
-              title: 'Who Viewed My Profile',
-              onTap: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => const SubscriptionScreen(
-                      showProfileBlur: true,
-                      showPlans: false,
-                    ),
-                  ),
-                );
-              },
-            ),
-          ]),
-          const SizedBox(height: 16),
-          _buildMenuGroup([
-            _MenuItem(
-              icon: Icons.widgets_outlined,
-              title: 'Shortcuts',
+              title: 'Who Viewed my Profile',
               onTap: () {},
             ),
             _MenuItem(
-              icon: Icons.check_circle_outline,
-              title: 'Spam SMS Protection',
+              icon: Icons.settings_outlined,
+              title: 'Settings',
               onTap: () {},
             ),
             _MenuItem(
-              icon: Icons.phone_disabled_outlined,
-              title: 'Spam Call Settings',
-              onTap: () {},
-            ),
-          ]),
-          const SizedBox(height: 16),
-          _buildMenuGroup([
-            _MenuItem(
-              icon: Icons.bookmark_border_outlined,
-              title: 'Premium and Plans',
-              onTap: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => const SubscriptionScreen(
-                      showProfileBlur: false,
-                      showPlans: true,
-                    ),
-                  ),
-                );
-              },
-            ),
-            _MenuItem(
-              icon: Icons.pie_chart_outline_rounded,
-              title: 'Usage Limits',
+              icon: Icons.logout_rounded,
+              title: 'Log Out',
               onTap: () {},
             ),
           ]),
