@@ -1,10 +1,37 @@
 import 'package:flutter/material.dart';
 import 'package:tellonumora_app/app_accents.dart';
-import 'package:tellonumora_app/screens/override_screens/recommended_screen.dart';
+import 'package:tellonumora_app/screens/override_screens/contact_screen.dart';
 import 'package:tellonumora_app/screens/override_screens/profile_screen.dart';
+import 'package:fast_contacts/fast_contacts.dart';
+import 'package:tellonumora_app/services/contacts_service.dart';
 
-class Recommendations extends StatelessWidget {
+class Recommendations extends StatefulWidget {
   const Recommendations({super.key});
+
+  @override
+  State<Recommendations> createState() => _RecommendationsState();
+}
+
+class _RecommendationsState extends State<Recommendations> {
+  late Future<List<Contact>> _randomContactsFuture;
+
+  @override
+  void initState() {
+    super.initState();
+    _randomContactsFuture = _getThreeRandomContacts();
+  }
+
+  Future<List<Contact>> _getThreeRandomContacts() async {
+    final allContacts = await ContactsService.getContacts();
+
+    final validContacts = allContacts.where((contact) {
+      return contact.displayName.trim().isNotEmpty &&
+          contact.phones.isNotEmpty;
+    }).toList();
+
+    validContacts.shuffle();
+    return validContacts.take(3).toList();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -27,9 +54,37 @@ class Recommendations extends StatelessWidget {
             ),
           ),
           WidgetDividers.titleDivider,
-          _buildRecommendedContact(context, "John Doe", "123-456-7890"),
-          _buildRecommendedContact(context, "Jane Smith", "987-654-3210"),
-          _buildRecommendedContact(context, "Alice Johnson", "555-555-5555"),
+          FutureBuilder<List<Contact>>(
+            future: _randomContactsFuture,
+            builder: (context, snapshot) {
+              if (snapshot.connectionState == ConnectionState.waiting) {
+                return const Padding(
+                  padding: EdgeInsets.symmetric(vertical: 24.0),
+                  child: CircularProgressIndicator(),
+                );
+              }
+
+              final contacts = snapshot.data ?? [];
+
+              if (contacts.isEmpty) {
+                return Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 16.0),
+                  child: Text(
+                    "No contacts available",
+                    style: TextStyle(color: AppColors.mainColor),
+                  ),
+                );
+              }
+
+              return Column(
+                children: contacts.map((contact) {
+                  final name = contact.displayName;
+                  final number = contact.phones.first.number;
+                  return _buildRecommendedContact(context, name, number);
+                }).toList(),
+              );
+            },
+          ),
           WidgetDividers.bottomDivider,
           SizedBox(
             width: double.infinity,
@@ -42,12 +97,12 @@ class Recommendations extends StatelessWidget {
                   borderRadius: BorderRadius.circular(16.0),
                 ),
               ),
-              child: Text("SHOW ALL RECOMMENDED CONTACTS"),
+              child: const Text("SHOW ALL CONTACTS"),
               onPressed: () {
                 Navigator.push(
                   context,
                   MaterialPageRoute(
-                    builder: (context) => const RecommendedScreen(),
+                    builder: (context) => const ContactScreen(),
                   ),
                 );
               },
@@ -63,13 +118,20 @@ class Recommendations extends StatelessWidget {
     String contactName,
     String contactNumber,
   ) {
+    final initial = contactName.isNotEmpty ? contactName[0].toUpperCase() : '?';
+
     return Column(
       children: [
         OutlinedButton(
           onPressed: () {
             Navigator.push(
               context,
-              MaterialPageRoute(builder: (context) => const ProfileScreen()),
+              MaterialPageRoute(
+                builder: (context) => ProfileScreen(
+                  name: contactName,
+                  number: contactNumber,
+                ),
+              ),
             );
           },
           style: OutlinedButton.styleFrom(
@@ -90,13 +152,12 @@ class Recommendations extends StatelessWidget {
             minVerticalPadding: 0,
             leading: CircleAvatar(
               backgroundColor: AppColors.mainColor,
-              child: Text(
-                contactName[0],
-                style: const TextStyle(color: Colors.white),
-              ),
+              child: Text(initial, style: const TextStyle(color: Colors.white)),
             ),
             title: Text(
               contactName,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
               style: const TextStyle(
                 fontWeight: FontWeight.bold,
                 color: AppColors.mainColor,
@@ -104,6 +165,8 @@ class Recommendations extends StatelessWidget {
             ),
             subtitle: Text(
               contactNumber,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
               style: const TextStyle(color: AppColors.mainColor),
             ),
           ),

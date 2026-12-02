@@ -29,6 +29,18 @@ class Database {
           username TEXT NOT NULL,
           password TEXT NOT NULL
         )""");
+      }),
+    )
+    ..add(SqliteMigration(
+      2,
+      (tx) async {
+        await tx.execute(""" CREATE TABLE IF NOT EXISTS messages (
+          id INTEGER PRIMARY KEY AUTOINCREMENT,
+          sender TEXT NOT NULL,
+          receiver TEXT NOT NULL,
+          content TEXT NOT NULL,
+          timestamp TEXT NOT NULL
+        )""");
       }
     ));
 
@@ -37,7 +49,7 @@ class Database {
     final path = join(dir.path, 'app.db');
 
     _db = SqliteDatabase(path: path);
-    _migrations.migrate(_db);
+    await _migrations.migrate(_db);
   }
 
   void close() async {
