@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:tellonumora_app/app_accents.dart';
-import 'package:tellonumora_app/widgets/override_screens/tags_screen.dart';
+import 'package:tellonumora_app/screens/override_screens/tags_screen.dart';
+import 'package:tellonumora_app/dummy/dummy_data.dart';
 
 class Tags extends StatefulWidget {
   const Tags({super.key});
@@ -10,22 +11,6 @@ class Tags extends StatefulWidget {
 }
 
 class _TagsState extends State<Tags> {
-  static const tagList = [
-    'GOAT',
-    'SIGMA',
-    'Mr. Boring',
-    'Hello',
-    'Flutter',
-    'Dart',
-    'Doctor',
-    'Engineer',
-    'Developer',
-    'Designer',
-    'Artist',
-    'Musician',
-    'Athlete',
-  ];
-
   @override
   Widget build(BuildContext context) {
     return Container(

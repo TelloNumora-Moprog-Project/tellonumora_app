@@ -1,31 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:tellonumora_app/app_accents.dart';
-
+import 'package:tellonumora_app/dummy/dummy_data.dart';
 class TagsScreen extends StatelessWidget {
   const TagsScreen({super.key});
-
-  static const tagList = [
-    'GOAT',
-    'SIGMA',
-    'Mr. Boring',
-    'Hello',
-    'Flutter',
-    'Dart',
-    'Doctor',
-    'Engineer',
-    'Developer',
-    'Designer',
-    'Artist',
-    'Musician',
-    'Athlete',
-  ];
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
         title: const Text(
-          'Your Tags',
+          'YOUR TAGS',
           style: TextStyle(fontWeight: FontWeight.bold),
         ),
         centerTitle: true,
