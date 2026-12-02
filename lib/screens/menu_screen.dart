@@ -7,6 +7,9 @@ import 'override_screens/subscription_screen.dart';
 
 import 'package:tellonumora_app/screens/start_screen.dart';
 import '../widgets/profile_widgets/hidden_tags_container.dart';
+import 'notifications_screen.dart';
+import '../screens/ratings_review.dart';
+import 'who_viewed_profile_screen.dart';
 
 class MenuScreen extends StatelessWidget {
   const MenuScreen({super.key});
@@ -27,10 +30,17 @@ class MenuScreen extends StatelessWidget {
               icon: Icons.notifications_none_outlined,
               title: 'Notifications',
               hasNotificationDot: true,
-              onTap: () {},
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const NotificationsScreen(),
+                  ),
+                );
+              },
             ),
             _MenuItem(
-              icon: Icons.card_membership_outlined,
+              icon: Icons.bookmark_border_outlined,
               title: 'Subscriptions',
               onTap: () {
                 Navigator.push(
@@ -47,7 +57,14 @@ class MenuScreen extends StatelessWidget {
             _MenuItem(
               icon: Icons.star_outline_rounded,
               title: 'Ratings and Reviews',
-              onTap: () {},
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const RatingsReviewsScreen(),
+                  ),
+                );
+              },
             ),
             _MenuItem(
               icon: Icons.visibility_outlined,
@@ -67,7 +84,7 @@ class MenuScreen extends StatelessWidget {
             _MenuItem(
               icon: Icons.settings_outlined,
               title: 'Settings',
-              onTap: () {},
+              onTap: () {}, // Dikecualikan
             ),
             _MenuItem(
               icon: Icons.logout_rounded,
