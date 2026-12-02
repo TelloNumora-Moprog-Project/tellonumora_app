@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../app_accents.dart';
 
 class WhoViewedProfileScreen extends StatelessWidget {
@@ -7,12 +8,12 @@ class WhoViewedProfileScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.black,
       appBar: AppBar(
-        title: const Text('Who Viewed My Profile'),
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        foregroundColor: AppColors.lineColor,
+        title: const Text(
+          'WHO VIEWED MY PROFILE',
+          style: TextStyle(fontWeight: FontWeight.bold),
+        ),
+        centerTitle: true,
       ),
       body: ListView(
         padding: const EdgeInsets.all(16.0),
@@ -26,7 +27,11 @@ class WhoViewedProfileScreen extends StatelessWidget {
             ),
             child: Row(
               children: [
-                const Icon(Icons.remove_red_eye_outlined, color: AppColors.lineColor, size: 28),
+                const Icon(
+                  Icons.remove_red_eye_outlined,
+                  color: AppColors.lineColor,
+                  size: 28,
+                ),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Text(
@@ -41,7 +46,7 @@ class WhoViewedProfileScreen extends StatelessWidget {
               ],
             ),
           ),
-         const SizedBox(height: 16),
+          const SizedBox(height: 16),
           _buildViewerTile('Contact +62 813-xxxx-9012', 'Today, 10:45'),
           const SizedBox(height: 10),
           _buildViewerTile('Anonymous User', 'Yesterday, 18:20'),

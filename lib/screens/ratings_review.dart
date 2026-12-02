@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../app_accents.dart';
 
 class RatingsReviewsScreen extends StatelessWidget {
@@ -7,12 +8,12 @@ class RatingsReviewsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.black,
       appBar: AppBar(
-        title: const Text('Ratings and Reviews'),
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        foregroundColor: AppColors.lineColor,
+        title: const Text(
+          'RATINGS AND REVIEWS',
+          style: TextStyle(fontWeight: FontWeight.bold),
+        ),
+        centerTitle: true,
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16.0),
@@ -117,11 +118,8 @@ class RatingsReviewsScreen extends StatelessWidget {
           Row(
             children: List.generate(
               rating,
-              (index) => const Icon(
-                Icons.star_rounded,
-                color: Colors.amber,
-                size: 16,
-              ),
+              (index) =>
+                  const Icon(Icons.star_rounded, color: Colors.amber, size: 16),
             ),
           ),
           const SizedBox(height: 8),

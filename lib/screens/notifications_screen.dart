@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../app_accents.dart';
 
 class NotificationsScreen extends StatelessWidget {
@@ -7,14 +8,14 @@ class NotificationsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.black,
       appBar: AppBar(
-        title: const Text('Notifications'),
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        foregroundColor: AppColors.lineColor,
+        title: const Text(
+          'NOTIFICATIONS',
+          style: TextStyle(fontWeight: FontWeight.bold),
+        ),
+        centerTitle: true,
       ),
-     body: ListView(
+      body: ListView(
         padding: const EdgeInsets.all(16.0),
         children: [
           _buildNotificationItem(

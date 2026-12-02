@@ -36,7 +36,7 @@ class MenuScreen extends ConsumerWidget {
           const SizedBox(height: 16),
 
           _buildMenuGroup([
-           _MenuItem(
+            _MenuItem(
               icon: Icons.notifications_none_outlined,
               title: 'Notifications',
               hasNotificationDot: true,

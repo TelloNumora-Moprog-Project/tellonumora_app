@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:tellonumora_app/widgets/premium_widgets/profile_blur.dart';
 import 'package:tellonumora_app/widgets/premium_widgets/premium_carousel.dart';
-
+import 'package:tellonumora_app/app_accents.dart';
 class SubscriptionScreen extends StatelessWidget {
   final bool showProfileBlur;
   final bool showPlans;
@@ -22,6 +22,9 @@ class SubscriptionScreen extends StatelessWidget {
               : 'TELLONUMORA PREMIUM',
           style: const TextStyle(fontWeight: FontWeight.bold),
         ),
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        foregroundColor: AppColors.lineColor,
         centerTitle: true,
       ),
       body: Padding(
