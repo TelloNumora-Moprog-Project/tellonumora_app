@@ -23,11 +23,19 @@ class MessageScreen extends StatelessWidget {
   }
 }
 
-class MainMessage extends ConsumerWidget {
+class MainMessage extends ConsumerStatefulWidget {
   const MainMessage({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<MainMessage> createState() => _MainMessageState();
+}
+
+class _MainMessageState extends ConsumerState<MainMessage> {
+  static const filters = ['All', 'Unread', 'Read'];
+  String selectedFilter = 'All';
+
+  @override
+  Widget build(BuildContext context) {
     final conversations = ref.watch(conversationsProvider);
 
     return ClipRRect(
@@ -50,22 +58,57 @@ class MainMessage extends ConsumerWidget {
               ),
             ),
             WidgetDividers.titleDivider,
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: filters.map((label) {
+                final isSelected = selectedFilter == label;
+                return Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 4.0),
+                  child: ChoiceChip(
+                    label: Text(label),
+                    selected: isSelected,
+                    showCheckmark: false,
+                    selectedColor: AppColors.mainColor,
+                    backgroundColor: AppColors.buttonSecondaryColor,
+                    side: const BorderSide(color: AppColors.lineColor, width: 1.5),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(16),
+                    ),
+                    labelStyle: TextStyle(
+                      color: isSelected ? Colors.white : AppColors.mainColor,
+                      fontWeight: FontWeight.bold,
+                    ),
+                    onSelected: (_) {
+                      setState(() => selectedFilter = label);
+                    },
+                  ),
+                );
+              }).toList(),
+            ),
+            const SizedBox(height: 10),
             Expanded(
               child: conversations.when(
                 loading: () => const Center(child: CircularProgressIndicator()),
                 error: (e, _) => Center(child: Text('Error: $e')),
                 data: (items) {
-                  if (items.isEmpty) {
+                  final filtered = items.where((item) {
+                    if (selectedFilter == 'Unread') return item['is_unread'] == true;
+                    if (selectedFilter == 'Read') return item['is_unread'] == false;
+                    return true;
+                  }).toList();
+
+                  if (filtered.isEmpty) {
                     return const Center(child: Text('No messages yet.'));
                   }
 
                   return ListView.builder(
-                    itemCount: items.length,
+                    itemCount: filtered.length,
                     itemBuilder: (context, index) {
-                      final item = items[index];
+                      final item = filtered[index];
                       final peer = item['peer'] as String;
                       final content = item['content'] as String;
                       final isMe = item['is_me'] as bool;
+                      final isUnread = item['is_unread'] as bool? ?? false;
                       final time = (item['timestamp'] as String).substring(11, 16);
 
                       return Column(
@@ -90,10 +133,7 @@ class MainMessage extends ConsumerWidget {
                             ),
                             child: ListTile(
                               visualDensity: const VisualDensity(vertical: -3),
-                              contentPadding: const EdgeInsets.symmetric(
-                                horizontal: 16,
-                                vertical: 0,
-                              ),
+                              contentPadding: const EdgeInsets.only(left: 16, right: 4),
                               minVerticalPadding: 0,
                               leading: const CircleAvatar(
                                 backgroundColor: AppColors.mainColor,
@@ -101,6 +141,7 @@ class MainMessage extends ConsumerWidget {
                               ),
                               title: Text(
                                 peer,
+                                overflow: TextOverflow.ellipsis,
                                 style: const TextStyle(
                                   fontWeight: FontWeight.bold,
                                   color: AppColors.mainColor,
@@ -110,14 +151,56 @@ class MainMessage extends ConsumerWidget {
                                 isMe ? 'You: $content' : content,
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
-                                style: const TextStyle(color: AppColors.mainColor),
-                              ),
-                              trailing: Text(
-                                time,
-                                style: const TextStyle(
-                                  fontWeight: FontWeight.bold,
+                                style: TextStyle(
                                   color: AppColors.mainColor,
+                                  fontWeight: isUnread ? FontWeight.bold : FontWeight.normal,
                                 ),
+                              ),
+                              trailing: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Column(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    crossAxisAlignment: CrossAxisAlignment.end,
+                                    children: [
+                                      Text(
+                                        time,
+                                        style: const TextStyle(
+                                          fontWeight: FontWeight.bold,
+                                          color: AppColors.mainColor,
+                                          fontSize: 12,
+                                        ),
+                                      ),
+                                      if (isUnread) ...[
+                                        const SizedBox(height: 4),
+                                        Container(
+                                          width: 8,
+                                          height: 8,
+                                          decoration: const BoxDecoration(
+                                            color: AppColors.mainColor,
+                                            shape: BoxShape.circle,
+                                          ),
+                                        ),
+                                      ],
+                                    ],
+                                  ),
+                                  PopupMenuButton<String>(
+                                    icon: const Icon(
+                                      Icons.more_vert,
+                                      color: AppColors.mainColor,
+                                      size: 20,
+                                    ),
+                                    onSelected: (_) async {
+                                      await markConversationRead(ref, peer, isUnread);
+                                    },
+                                    itemBuilder: (context) => [
+                                      PopupMenuItem(
+                                        value: 'toggle',
+                                        child: Text(isUnread ? 'Mark as Read' : 'Mark as Unread'),
+                                      ),
+                                    ],
+                                  ),
+                                ],
                               ),
                             ),
                           ),
