@@ -5,13 +5,13 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../app_accents.dart';
 
 class ProfileAvatarHeader extends StatefulWidget {
-  final String userName;
-  final String phoneNumber;
+  final String name;
+  final String phone;
 
   const ProfileAvatarHeader({
     super.key,
-    this.userName = "Randy Nicholas Wu",
-    this.phoneNumber = "+62 812-3456-7890",
+    required this.name,
+    required this.phone,
   });
 
   @override
@@ -156,7 +156,7 @@ class _ProfileAvatarHeaderState extends State<ProfileAvatarHeader> {
           ),
           const SizedBox(height: 12),
           Text(
-            widget.userName,
+            widget.name,
             style: const TextStyle(
               fontSize: 20,
               fontWeight: FontWeight.bold,
@@ -165,7 +165,7 @@ class _ProfileAvatarHeaderState extends State<ProfileAvatarHeader> {
           ),
           const SizedBox(height: 4),
           Text(
-            widget.phoneNumber,
+            widget.phone,
             style: TextStyle(
               fontSize: 14,
               color: AppColors.mainColor,

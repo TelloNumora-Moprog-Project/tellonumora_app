@@ -16,6 +16,12 @@ class _ChatRoomScreenState extends ConsumerState<ChatRoomScreen> {
   final TextEditingController controller = TextEditingController();
 
   @override
+  void initState() {
+    super.initState();
+    markConversationRead(ref, widget.phone, true);
+  }
+
+  @override
   void dispose() {
     controller.dispose();
     super.dispose();

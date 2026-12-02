@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../app_accents.dart';
 import '../widgets/profile_widgets/profile_avatar.dart';
@@ -6,18 +7,30 @@ import '../widgets/profile_widgets/tags_list_view.dart';
 import 'override_screens/subscription_screen.dart';
 
 import 'package:tellonumora_app/screens/start_screen.dart';
-import '../widgets/profile_widgets/hidden_tags_container.dart';
 
-class MenuScreen extends StatelessWidget {
+import '../widgets/profile_widgets/hidden_tags_container.dart';
+import 'notifications_screen.dart';
+import '../screens/ratings_review.dart';
+import 'who_viewed_profile_screen.dart';
+
+import 'package:tellonumora_app/providers/message_provider.dart';
+
+class MenuScreen extends ConsumerWidget {
   const MenuScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final userPhone = ref.watch(currentUserProvider);
+    final userName = ref.watch(currentUserNameProvider);
+
     return SingleChildScrollView(
       padding: const EdgeInsets.all(16.0),
       child: Column(
         children: [
-          const ProfileAvatarHeader(),
+          ProfileAvatarHeader(
+            name: userName.isNotEmpty ? userName : 'User Name',
+            phone: userPhone.isNotEmpty ? userPhone : 'Phone Number',
+          ),
           const SizedBox(height: 20),
           _buildSummaryCards(context),
           const SizedBox(height: 16),
@@ -27,10 +40,17 @@ class MenuScreen extends StatelessWidget {
               icon: Icons.notifications_none_outlined,
               title: 'Notifications',
               hasNotificationDot: true,
-              onTap: () {},
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const NotificationsScreen(),
+                  ),
+                );
+              },
             ),
             _MenuItem(
-              icon: Icons.card_membership_outlined,
+              icon: Icons.bookmark_border_outlined,
               title: 'Subscriptions',
               onTap: () {
                 Navigator.push(
@@ -47,7 +67,14 @@ class MenuScreen extends StatelessWidget {
             _MenuItem(
               icon: Icons.star_outline_rounded,
               title: 'Ratings and Reviews',
-              onTap: () {},
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const RatingsReviewsScreen(),
+                  ),
+                );
+              },
             ),
             _MenuItem(
               icon: Icons.visibility_outlined,
@@ -67,7 +94,7 @@ class MenuScreen extends StatelessWidget {
             _MenuItem(
               icon: Icons.settings_outlined,
               title: 'Settings',
-              onTap: () {},
+              onTap: () {}, // Dikecualikan
             ),
             _MenuItem(
               icon: Icons.logout_rounded,
@@ -104,7 +131,17 @@ class MenuScreen extends StatelessWidget {
                                 SizedBox(
                                   width: double.infinity,
                                   child: OutlinedButton(
-                                    onPressed: () {
+                                    onPressed: () async {
+                                      await ref
+                                          .read(
+                                            currentUserNameProvider.notifier,
+                                          )
+                                          .clearName();
+                                      await ref
+                                          .read(currentUserProvider.notifier)
+                                          .clearPhone();
+
+                                      if (!context.mounted) return;
                                       Navigator.pushAndRemoveUntil(
                                         context,
                                         MaterialPageRoute(
@@ -196,7 +233,6 @@ class MenuScreen extends StatelessWidget {
       children: [
         Expanded(
           child: InkWell(
-            // <-- KODE BARU DITARUH DI SINI
             onTap: () {
               showModalBottomSheet(
                 context: context,
@@ -268,32 +304,45 @@ class MenuScreen extends StatelessWidget {
         ),
         const SizedBox(width: 12),
         Expanded(
-          child: Container(
-            height: 100,
-            padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 12),
-            decoration: BoxDecoration(
-              color: AppColors.buttonColor,
-              borderRadius: BorderRadius.circular(20),
-              border: Border.all(color: AppColors.buttonColor, width: 1.5),
-            ),
-            child: const Column(
-              children: [
-                Icon(
-                  Icons.bar_chart_rounded,
-                  size: 32,
-                  color: AppColors.buttonTextColor,
-                ),
-                SizedBox(height: 4),
-                Text(
-                  'MY PROFILE SUMMARY',
-                  style: TextStyle(
-                    fontSize: 10,
-                    fontWeight: FontWeight.bold,
-                    letterSpacing: 0.5,
-                    color: AppColors.buttonTextColor,
+          child: InkWell(
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => const SubscriptionScreen(
+                    showProfileBlur: true,
+                    showPlans: false,
                   ),
                 ),
-              ],
+              );
+            },
+            child: Container(
+              height: 100,
+              padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 12),
+              decoration: BoxDecoration(
+                color: AppColors.buttonColor,
+                borderRadius: BorderRadius.circular(20),
+                border: Border.all(color: AppColors.buttonColor, width: 1.5),
+              ),
+              child: const Column(
+                children: [
+                  Icon(
+                    Icons.bar_chart_rounded,
+                    size: 32,
+                    color: AppColors.buttonTextColor,
+                  ),
+                  SizedBox(height: 4),
+                  Text(
+                    'MY PROFILE SUMMARY',
+                    style: TextStyle(
+                      fontSize: 10,
+                      fontWeight: FontWeight.bold,
+                      letterSpacing: 0.5,
+                      color: AppColors.buttonTextColor,
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
         ),
