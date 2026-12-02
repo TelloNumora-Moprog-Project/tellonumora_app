@@ -36,9 +36,9 @@ class AppBottomNavigationBar extends StatelessWidget {
           
               iconTheme: WidgetStateProperty.resolveWith((states) {
                 if (states.contains(WidgetState.selected)) {
-                  return IconThemeData(color: AppColors.selectedColor, size: 30);
+                  return IconThemeData(color: AppColors.selectedColor, size: 26);
                 }
-                return IconThemeData(color: AppColors.unselectedColor, size: 30);
+                return IconThemeData(color: AppColors.unselectedColor, size: 26);
               }),
           
               labelTextStyle: WidgetStateProperty.resolveWith((states) {

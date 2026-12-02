@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../app_accents.dart';
 import '../widgets/profile_widgets/profile_avatar.dart';
+import '../widgets/profile_widgets/tags_list_view.dart';
 import 'subscription_screen.dart';
 
 class MenuScreen extends StatelessWidget {
@@ -90,34 +91,48 @@ class MenuScreen extends StatelessWidget {
     return Row(
       children: [
         Expanded(
-          child: Container(
-            padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 12),
-            decoration: BoxDecoration(
-              color: AppColors.widgetColor,
-              borderRadius: BorderRadius.circular(20),
-              border: Border.all(color: AppColors.lineColor, width: 1.5),
-            ),
-            child: const Column(
-              children: [
-                Text(
-                  '#16',
-                  style: TextStyle(
-                    fontSize: 26,
-                    fontWeight: FontWeight.bold,
-                    color: AppColors.lineColor,
-                  ),
+          child: InkWell(
+            onTap: () {
+              showModalBottomSheet(
+                context: context,
+                backgroundColor: Colors.transparent,
+                isScrollControlled: true,
+                builder: (context) => const Padding(
+                  padding: EdgeInsets.all(16.0),
+                  child: TagsListView(),
                 ),
-                SizedBox(height: 4),
-                Text(
-                  'MY TAGS',
-                  style: TextStyle(
-                    fontSize: 11,
-                    fontWeight: FontWeight.bold,
-                    letterSpacing: 0.5,
-                    color: AppColors.lineColor,
+              );
+            },
+            borderRadius: BorderRadius.circular(20),
+            child: Container(
+              padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 12),
+              decoration: BoxDecoration(
+                color: AppColors.widgetColor,
+                borderRadius: BorderRadius.circular(20),
+                border: Border.all(color: AppColors.lineColor, width: 1.5),
+              ),
+              child: const Column(
+                children: [
+                  Text(
+                    '#16',
+                    style: TextStyle(
+                      fontSize: 26,
+                      fontWeight: FontWeight.bold,
+                      color: AppColors.lineColor,
+                    ),
                   ),
-                ),
-              ],
+                  SizedBox(height: 4),
+                  Text(
+                    'MY TAGS',
+                    style: TextStyle(
+                      fontSize: 11,
+                      fontWeight: FontWeight.bold,
+                      letterSpacing: 0.5,
+                      color: AppColors.lineColor,
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
         ),
@@ -166,6 +181,7 @@ class MenuScreen extends StatelessWidget {
         children: List.generate(items.length, (index) {
           final item = items[index];
           final isLast = index == items.length - 1;
+
           return Column(
             children: [
               ListTile(

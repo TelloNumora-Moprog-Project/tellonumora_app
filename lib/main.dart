@@ -5,11 +5,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tellonumora_app/screens/home_screen.dart';
 import 'package:tellonumora_app/screens/menu_screen.dart';
 import 'package:tellonumora_app/screens/protection_screen.dart';
-import 'package:tellonumora_app/screens/chat_screen.dart';
+import 'package:tellonumora_app/screens/message_screen.dart';
 import 'package:tellonumora_app/widgets/essentials_widgets/navigation.dart';
 import 'package:tellonumora_app/screens/override_screens/dialpad_screen.dart';
-import 'package:tellonumora_app/screens/subscription_screen.dart';
-
+import 'package:tellonumora_app/screens/start_screen.dart';
 // Packages
 import 'package:tellonumora_app/app_accents.dart';
 
@@ -23,13 +22,18 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      debugShowCheckedModeBanner: false, // <-- Tambahkan di sini
+      debugShowCheckedModeBanner: false,
       title: 'TelloNumora',
       theme: ThemeData(
         colorScheme: .fromSeed(seedColor: AppColors.mainColor),
         fontFamily: 'Lato',
+        appBarTheme: const AppBarTheme(
+          backgroundColor: AppColors.backgroundColor,
+          scrolledUnderElevation: 0, // Applies globally
+        ),
+        scaffoldBackgroundColor: AppColors.backgroundColor,
       ),
-      home: MainScreen(),
+      home: StartScreen(),
     );
   }
 }
@@ -46,7 +50,7 @@ class _MainScreenState extends State<MainScreen> {
 
   static const List<Widget> _screens = <Widget>[
     HomeScreen(),
-    ChatScreen(),
+    MessageScreen(),
     ProtectionScreen(),
     MenuScreen(),
   ];
