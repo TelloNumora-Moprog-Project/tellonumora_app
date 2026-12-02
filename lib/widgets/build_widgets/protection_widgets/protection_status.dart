@@ -1,16 +1,34 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tellonumora_app/app_accents.dart';
+import 'package:tellonumora_app/providers/protection_provider.dart';
+import 'package:tellonumora_app/widgets/build_widgets/protection_widgets/protection_toggle.dart';
 
-class ProtectionStatus extends StatefulWidget {
+class ProtectionStatus extends ConsumerWidget {
   const ProtectionStatus({super.key});
 
   @override
-  State<ProtectionStatus> createState() => _ProtectionStatus();
-}
+  Widget build(BuildContext context, WidgetRef ref) {
+    final protectionSettings = ref.watch(protectionProvider);
+    final protectionLevel = protectionSettings.getProtectionLevel();
 
-class _ProtectionStatus extends State<ProtectionStatus> {
-  @override
-  Widget build(BuildContext context) {
+    Color barColor;
+    String status;
+
+    switch(protectionLevel){
+      case 2:
+        barColor = Colors.yellow;
+        status = "Medium";
+
+      case 3:
+        barColor = Colors.green;
+        status = "High";
+
+      default:
+        barColor = Colors.red;
+        status = "Low";
+    }
+
     return Column(
       children: [
         Card(
@@ -37,8 +55,8 @@ class _ProtectionStatus extends State<ProtectionStatus> {
                           turns: -90/360, 
                           duration: Duration.zero,
                           child: CircularProgressIndicator(
-                            value: .15,
-                            color: Colors.red,
+                            value: .50 * (protectionLevel / 3),
+                            color: barColor,
                             backgroundColor: Colors.grey,
                           ),
                         ),
@@ -50,13 +68,13 @@ class _ProtectionStatus extends State<ProtectionStatus> {
                 Text("PROTECTION LEVEL", style: TextStyle(
                   fontWeight: FontWeight.w400
                 )),
-                Text("Low", style: TextStyle(
+                Text(status, style: TextStyle(
                   fontWeight: FontWeight.w800,
                   fontSize: 20
                 )),
                 SizedBox(height: 10, width: 1),
                 Text(
-                  "Enable protection agains scam calls and messages.",
+                  "Enable protection against scam calls and messages.",
                   style: TextStyle(fontWeight: FontWeight.w600),
                 ),
                 SizedBox(height: 15, width: 1),
@@ -67,7 +85,13 @@ class _ProtectionStatus extends State<ProtectionStatus> {
                       borderRadius: BorderRadius.circular(8.0),
                     )
                   ),
-                  onPressed: null, 
+                  onPressed: () => {
+                    showModalBottomSheet(
+                      context: context,
+                      showDragHandle: true,
+                      builder: (BuildContext context) => ProtectionToggle(protectionSettings: protectionSettings)
+                    )
+                  }, 
                   child: Text("Start Protection", style: TextStyle(
                     color: AppColors.buttonTextColor,
                     fontWeight: FontWeight.bold,

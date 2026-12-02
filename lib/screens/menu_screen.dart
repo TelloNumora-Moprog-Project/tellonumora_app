@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../app_accents.dart';
 import '../widgets/profile_widgets/profile_avatar.dart';
 import '../widgets/profile_widgets/tags_list_view.dart';
+import 'subscription_screen.dart';
 
 class MenuScreen extends StatelessWidget {
   const MenuScreen({super.key});
@@ -25,9 +26,19 @@ class MenuScreen extends StatelessWidget {
               onTap: () {},
             ),
             _MenuItem(
-              icon: Icons.card_membership_outlined,
-              title: 'Subscriptions',
-              onTap: () {},
+              icon: Icons.visibility_outlined,
+              title: 'Who Viewed My Profile',
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const SubscriptionScreen(
+                      showProfileBlur: true,
+                      showPlans: false,
+                    ),
+                  ),
+                );
+              },
             ),
             _MenuItem(
               icon: Icons.star_outline_rounded,
@@ -40,9 +51,27 @@ class MenuScreen extends StatelessWidget {
               onTap: () {},
             ),
             _MenuItem(
-              icon: Icons.settings_outlined,
-              title: 'Settings',
+              icon: Icons.phone_disabled_outlined,
+              title: 'Spam Call Settings',
               onTap: () {},
+            ),
+          ]),
+          const SizedBox(height: 16),
+          _buildMenuGroup([
+            _MenuItem(
+              icon: Icons.bookmark_border_outlined,
+              title: 'Premium and Plans',
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const SubscriptionScreen(
+                      showProfileBlur: false,
+                      showPlans: true,
+                    ),
+                  ),
+                );
+              },
             ),
             _MenuItem(
               icon: Icons.logout_rounded,

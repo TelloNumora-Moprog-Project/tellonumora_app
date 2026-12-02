@@ -1,0 +1,15 @@
+const tagList = [
+    'GOAT',
+    'SIGMA',
+    'Mr. Boring',
+    'Hello',
+    'Flutter',
+    'Dart',
+    'Doctor',
+    'Engineer',
+    'Developer',
+    'Designer',
+    'Artist',
+    'Musician',
+    'Athlete',
+  ];
