@@ -30,7 +30,7 @@ class WhoViewedProfileScreen extends StatelessWidget {
                 const SizedBox(width: 12),
                 Expanded(
                   child: Text(
-                    '14 orang telah melihat profil Anda minggu ini.',
+                    '14 people has seen your profile this week.',
                     style: TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.w600,
@@ -41,12 +41,12 @@ class WhoViewedProfileScreen extends StatelessWidget {
               ],
             ),
           ),
-          const SizedBox(height: 16),
-          _buildViewerTile('Kontak +62 813-xxxx-9012', 'Hari ini, 10:45'),
+         const SizedBox(height: 16),
+          _buildViewerTile('Contact +62 813-xxxx-9012', 'Today, 10:45'),
           const SizedBox(height: 10),
-          _buildViewerTile('Pengguna Misterius', 'Kemarin, 18:20'),
+          _buildViewerTile('Anonymous User', 'Yesterday, 18:20'),
           const SizedBox(height: 10),
-          _buildViewerTile('Kontak +62 857-xxxx-3341', '30 Nov 2026'),
+          _buildViewerTile('Contact +62 857-xxxx-3341', '30 Nov 2026'),
         ],
       ),
     );

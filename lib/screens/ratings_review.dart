@@ -48,7 +48,7 @@ class RatingsReviewsScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    'Berdasarkan 128 Reviews',
+                    'Based on 128 Reviews',
                     style: TextStyle(
                       fontSize: 12,
                       color: AppColors.lineColor.withOpacity(0.7),
@@ -61,14 +61,14 @@ class RatingsReviewsScreen extends StatelessWidget {
             _buildReviewCard(
               name: 'Natanael Gunawan',
               rating: 5,
-              review: 'Sangat membantu untuk menghindari scam!',
+              review: 'Very helpful app , Blocked lots of scam calls for me!',
               date: '28 Nov 2026',
             ),
             const SizedBox(height: 12),
             _buildReviewCard(
               name: 'Moses Marvian',
-              rating: 3,
-              review: 'Tampilan aplikasi sangat rapi tapi fiturnya jelek!',
+              rating: 1,
+              review: 'I hate this app.',
               date: '15 Nov 2026',
             ),
           ],

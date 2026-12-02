@@ -14,27 +14,27 @@ class NotificationsScreen extends StatelessWidget {
         elevation: 0,
         foregroundColor: AppColors.lineColor,
       ),
-      body: ListView(
+     body: ListView(
         padding: const EdgeInsets.all(16.0),
         children: [
           _buildNotificationItem(
-            title: 'Keamanan Akun',
-            subtitle: 'Fitur perlindungan spam berhasil diaktifkan.',
-            time: '2 jam yang lalu',
+            title: 'Account Security',
+            subtitle: 'Spam protection feature has been successfully enabled.',
+            time: '2 hours ago',
             icon: Icons.shield_outlined,
           ),
           const SizedBox(height: 12),
           _buildNotificationItem(
-            title: 'Pembaruan Tag',
-            subtitle: 'Seseorang menambahkan tag baru pada nomor Anda.',
-            time: '1 hari yang lalu',
+            title: 'Tag Update',
+            subtitle: 'Someone added a new tag to your number.',
+            time: '1 day ago',
             icon: Icons.label_outline,
           ),
           const SizedBox(height: 12),
           _buildNotificationItem(
-            title: 'Peringatan Spam',
-            subtitle: 'Panggilan dari +62 812-xxxx terdeteksi spam.',
-            time: '3 hari yang lalu',
+            title: 'Spam Warning',
+            subtitle: 'Call from +62 812-xxxx detected as spam.',
+            time: '3 days ago',
             icon: Icons.warning_amber_rounded,
           ),
         ],
