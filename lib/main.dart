@@ -8,7 +8,7 @@ import 'package:tellonumora_app/screens/protection_screen.dart';
 import 'package:tellonumora_app/screens/message_screen.dart';
 import 'package:tellonumora_app/widgets/essentials_widgets/navigation.dart';
 import 'package:tellonumora_app/screens/override_screens/dialpad_screen.dart';
-
+import 'package:tellonumora_app/screens/start_screen.dart';
 // Packages
 import 'package:tellonumora_app/app_accents.dart';
 
@@ -33,7 +33,7 @@ class MyApp extends StatelessWidget {
         ),
         scaffoldBackgroundColor: AppColors.backgroundColor,
       ),
-      home: MainScreen(),
+      home: StartScreen(),
     );
   }
 }

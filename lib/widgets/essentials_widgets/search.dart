@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:tellonumora_app/app_accents.dart';
 import 'package:tellonumora_app/screens/override_screens/contact_screen.dart';
-import 'package:tellonumora_app/screens/override_screens/profile_screen.dart';
 import 'package:tellonumora_app/widgets/build_widgets/search_widgets/search_item.dart';
 
 class ContactSearch extends StatefulWidget {
