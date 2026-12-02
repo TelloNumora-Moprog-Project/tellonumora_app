@@ -18,7 +18,7 @@ class SubscriptionScreen extends StatelessWidget {
       appBar: AppBar(
         title: Text(
           showProfileBlur && !showPlans
-              ? 'WHO VIEWED MY PROFILE'
+              ? 'MY PROFILE SUMMARY'
               : 'TELLONUMORA PREMIUM',
           style: const TextStyle(fontWeight: FontWeight.bold),
         ),

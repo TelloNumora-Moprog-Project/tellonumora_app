@@ -1,15 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:tellonumora_app/app_accents.dart';
+import 'package:tellonumora_app/screens/override_screens/call_screen.dart';
+import 'package:tellonumora_app/screens/override_screens/chat_room_screen.dart';
 
 class ProfileScreen extends StatelessWidget {
   final String name;
   final String number;
 
-  const ProfileScreen({
-    super.key,
-    required this.name,
-    required this.number,
-  });
+  const ProfileScreen({super.key, required this.name, required this.number});
 
   static const tagList = [
     'GOAT',
@@ -73,7 +71,15 @@ class ProfileScreen extends StatelessWidget {
                   children: [
                     Expanded(
                       child: OutlinedButton(
-                        onPressed: () {},
+                        onPressed: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) =>
+                                  CallScreen(name: name, number: number),
+                            ),
+                          );
+                        },
                         style: OutlinedButton.styleFrom(
                           backgroundColor: AppColors.buttonSecondaryColor,
                           foregroundColor: AppColors.mainColor,
@@ -112,7 +118,16 @@ class ProfileScreen extends StatelessWidget {
                     const SizedBox(width: 4),
                     Expanded(
                       child: OutlinedButton(
-                        onPressed: () {},
+                        onPressed: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              // Passes the correct phone number to ChatRoomScreen
+                              builder: (context) =>
+                                  ChatRoomScreen(phone: number),
+                            ),
+                          );
+                        },
                         style: OutlinedButton.styleFrom(
                           backgroundColor: AppColors.buttonSecondaryColor,
                           foregroundColor: AppColors.mainColor,
