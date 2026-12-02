@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../app_accents.dart';
 import '../widgets/profile_widgets/profile_avatar.dart';
 import '../widgets/profile_widgets/tags_list_view.dart';
+import 'override_screens/subscription_screen.dart';
 
 class MenuScreen extends StatelessWidget {
   const MenuScreen({super.key});
@@ -16,6 +17,7 @@ class MenuScreen extends StatelessWidget {
           const SizedBox(height: 20),
           _buildSummaryCards(context),
           const SizedBox(height: 16),
+          
           _buildMenuGroup([
             _MenuItem(
               icon: Icons.notifications_none_outlined,
@@ -24,39 +26,28 @@ class MenuScreen extends StatelessWidget {
               onTap: () {},
             ),
             _MenuItem(
+              icon: Icons.card_membership_outlined,
+              title: 'Subscriptions',
+              onTap: () {},
+            ),
+            _MenuItem(
+              icon: Icons.star_outline_rounded,
+              title: 'Ratings and Reviews',
+              onTap: () {},
+            ),
+            _MenuItem(
               icon: Icons.visibility_outlined,
-              title: 'Who Viewed My Profile',
-              onTap: () {},
-            ),
-          ]),
-          const SizedBox(height: 16),
-          _buildMenuGroup([
-            _MenuItem(
-              icon: Icons.widgets_outlined,
-              title: 'Shortcuts',
+              title: 'Who Viewed my Profile',
               onTap: () {},
             ),
             _MenuItem(
-              icon: Icons.check_circle_outline,
-              title: 'Spam SMS Protection',
+              icon: Icons.settings_outlined,
+              title: 'Settings',
               onTap: () {},
             ),
             _MenuItem(
-              icon: Icons.phone_disabled_outlined,
-              title: 'Spam Call Settings',
-              onTap: () {},
-            ),
-          ]),
-          const SizedBox(height: 16),
-          _buildMenuGroup([
-            _MenuItem(
-              icon: Icons.bookmark_border_outlined,
-              title: 'Premium and Plans',
-              onTap: () {},
-            ),
-            _MenuItem(
-              icon: Icons.pie_chart_outline_rounded,
-              title: 'Usage Limits',
+              icon: Icons.logout_rounded,
+              title: 'Log Out',
               onTap: () {},
             ),
           ]),
@@ -86,9 +77,9 @@ class MenuScreen extends StatelessWidget {
             child: Container(
               padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 12),
               decoration: BoxDecoration(
-                color: AppColors.widgetColor,
+                color: AppColors.buttonColor,
                 borderRadius: BorderRadius.circular(20),
-                border: Border.all(color: AppColors.lineColor, width: 1.5),
+                border: Border.all(color: AppColors.buttonColor, width: 1.5),
               ),
               child: const Column(
                 children: [
@@ -97,7 +88,7 @@ class MenuScreen extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 26,
                       fontWeight: FontWeight.bold,
-                      color: AppColors.lineColor,
+                      color: AppColors.buttonTextColor,
                     ),
                   ),
                   SizedBox(height: 4),
@@ -107,7 +98,7 @@ class MenuScreen extends StatelessWidget {
                       fontSize: 11,
                       fontWeight: FontWeight.bold,
                       letterSpacing: 0.5,
-                      color: AppColors.lineColor,
+                      color: AppColors.buttonTextColor,
                     ),
                   ),
                 ],
@@ -120,16 +111,16 @@ class MenuScreen extends StatelessWidget {
           child: Container(
             padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 12),
             decoration: BoxDecoration(
-              color: AppColors.widgetColor,
+              color: AppColors.buttonColor,
               borderRadius: BorderRadius.circular(20),
-              border: Border.all(color: AppColors.lineColor, width: 1.5),
+              border: Border.all(color: AppColors.buttonColor, width: 1.5),
             ),
             child: const Column(
               children: [
                 Icon(
                   Icons.bar_chart_rounded,
                   size: 32,
-                  color: AppColors.lineColor,
+                  color: AppColors.buttonTextColor,
                 ),
                 SizedBox(height: 4),
                 Text(
@@ -138,7 +129,7 @@ class MenuScreen extends StatelessWidget {
                     fontSize: 10,
                     fontWeight: FontWeight.bold,
                     letterSpacing: 0.5,
-                    color: AppColors.lineColor,
+                    color: AppColors.buttonTextColor,
                   ),
                 ),
               ],
@@ -152,7 +143,7 @@ class MenuScreen extends StatelessWidget {
   Widget _buildMenuGroup(List<_MenuItem> items) {
     return Container(
       decoration: BoxDecoration(
-        color: AppColors.widgetColor,
+        color: AppColors.buttonSecondaryColor,
         borderRadius: BorderRadius.circular(20),
         border: Border.all(color: AppColors.lineColor, width: 1.5),
       ),
@@ -170,7 +161,7 @@ class MenuScreen extends StatelessWidget {
                 ),
                 leading: Icon(
                   item.icon,
-                  color: AppColors.lineColor,
+                  color: AppColors.mainColor,
                   size: 22,
                 ),
                 title: Text(
@@ -178,7 +169,7 @@ class MenuScreen extends StatelessWidget {
                   style: const TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w600,
-                    color: AppColors.lineColor,
+                    color: AppColors.mainColor,
                   ),
                 ),
                 trailing: Row(
@@ -197,7 +188,7 @@ class MenuScreen extends StatelessWidget {
                     ],
                     const Icon(
                       Icons.arrow_forward_rounded,
-                      color: AppColors.lineColor,
+                      color: AppColors.mainColor,
                       size: 18,
                     ),
                   ],

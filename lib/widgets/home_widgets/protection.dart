@@ -4,6 +4,7 @@ import 'package:tellonumora_app/app_accents.dart';
 class Protection extends StatelessWidget {
   const Protection({super.key});
   
+  
 
   @override
   Widget build(BuildContext context) {
@@ -63,32 +64,6 @@ class Protection extends StatelessWidget {
           Text(
             "Enable protection agains scam calls and messages.",
             style: TextStyle(color: AppColors.darkTextColor),
-          ),
-          SizedBox(height: 15),
-          SizedBox(
-            width: double.infinity,
-            child: OutlinedButton(
-              onPressed: () {
-                
-              },
-              style: OutlinedButton.styleFrom(
-                backgroundColor: AppColors.buttonSecondaryColor,
-                foregroundColor: AppColors.mainColor,
-                side: const BorderSide(color: AppColors.lineColor, width: 1.5),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(16.0),
-                ),
-                
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
-              ),
-              child: Text(
-                "Enable Protection",
-                style: TextStyle(
-                  fontWeight: FontWeight.bold,
-                  color: AppColors.mainColor,
-                ),
-              ),
-            ),
           ),
         ],
       ),

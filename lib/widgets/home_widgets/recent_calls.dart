@@ -5,6 +5,9 @@ import '../../screens/override_screens/call_history_screen.dart';
 
 import 'package:tellonumora_app/screens/override_screens/profile_screen.dart';
 
+import 'package:call_history/call_history.dart';
+import 'package:intl/intl.dart';
+
 class RecentCalls extends StatefulWidget {
   const RecentCalls({super.key});
 
@@ -13,6 +16,40 @@ class RecentCalls extends StatefulWidget {
 }
 
 class _RecentCalls extends State<RecentCalls> {
+  final CallHistory callHistory = CallHistory();
+
+  List<CallRecord> recentCalls = [];
+  bool isLoading = true;
+
+  @override
+  void initState() {
+    super.initState();
+    getRecentCalls();
+  }
+
+  Future<void> getRecentCalls() async {
+    try {
+      final entries = await callHistory.getCallLogs(
+        CallQueryOptions(limit: 3, offset: 0),
+      );
+
+      if (!mounted) return;
+
+      setState(() {
+        recentCalls = entries.take(3).toList();
+        isLoading = false;
+      });
+    } catch (e) {
+      debugPrint('Error retrieving recent calls: $e');
+
+      if (!mounted) return;
+
+      setState(() {
+        isLoading = false;
+      });
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -34,9 +71,37 @@ class _RecentCalls extends State<RecentCalls> {
             ),
           ),
           WidgetDividers.titleDivider,
-          _buildRecentCalls(context, "123-456-7890", "Incoming", "Today"),
-          _buildRecentCalls(context, "987-654-3210", "Missed", "Yesterday"),
-          _buildRecentCalls(context, "555-555-5555", "Outgoing", "2 days ago"),
+          if (isLoading)
+            const Padding(
+              padding: EdgeInsets.all(16),
+              child: CircularProgressIndicator(),
+            )
+          else if (recentCalls.isEmpty)
+            const Padding(
+              padding: EdgeInsets.all(16),
+              child: Text('No recent calls')
+            )
+          else
+            ...recentCalls.map((entry) {
+              final date = entry.timestamp != null
+                  ? DateFormat('MMM dd').format(
+                      DateTime.fromMillisecondsSinceEpoch(
+                        entry.timestamp!,
+                      ),
+                    )
+                  : 'Unknown date';
+
+              final type = entry.type.toString().split('.').last;
+              final formattedType =
+                  type[0].toUpperCase() + type.substring(1);
+
+              return _buildRecentCalls(
+                context,
+                entry.name ?? entry.number ?? 'Unknown',
+                formattedType,
+                date,
+              );
+            }),
           WidgetDividers.bottomDivider,
           SizedBox(
             width: double.infinity,
@@ -80,13 +145,28 @@ class _RecentCalls extends State<RecentCalls> {
         iconColor = AppColors.mainColor;
         break;
 
-      case "Missed":
-        callIcon = Icons.call_missed;
+      case "Outgoing":
+        callIcon = Icons.call_made;
         iconColor = AppColors.mainColor;
         break;
 
-      case "Outgoing":
-        callIcon = Icons.call_made;
+      case "Missed":
+        callIcon = Icons.call_missed;
+        iconColor = AppColors.dangerColor;
+        break;
+
+      case "Rejected":
+        callIcon = Icons.call_end;
+        iconColor = AppColors.dangerColor;
+        break;
+
+      case "Blocked":
+        callIcon = Icons.block;
+        iconColor = AppColors.dangerColor;
+        break;
+
+      case "Voicemail":
+        callIcon = Icons.voicemail;
         iconColor = AppColors.mainColor;
         break;
 
