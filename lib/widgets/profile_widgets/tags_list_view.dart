@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../../app_accents.dart';
 import 'tag_chip.dart';
 
@@ -23,38 +24,16 @@ class TagsListView extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.all(16.0),
-      decoration: BoxDecoration(
-        color: AppColors.widgetColor,
-        borderRadius: BorderRadius.circular(20.0),
-        border: Border.all(
-          color: AppColors.lineColor,
-          width: 1.5,
-        ),
-      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              const Text(
-                'My Tags',
-                style: TextStyle(
-                  fontSize: 16.0,
-                  fontWeight: FontWeight.bold,
-                  color: AppColors.lineColor,
-                ),
-              ),
-              Text(
-                'Total: ${tags.length}',
-                style: const TextStyle(
-                  fontSize: 12.0,
-                  fontWeight: FontWeight.w600,
-                  color: AppColors.lineColor,
-                ),
-              ),
-            ],
+          Text(
+            'Total: ${tags.length}',
+            style: const TextStyle(
+              fontSize: 16.0,
+              fontWeight: FontWeight.w600,
+              color: AppColors.lineColor,
+            ),
           ),
           const SizedBox(height: 14.0),
           Wrap(
@@ -67,7 +46,9 @@ class TagsListView extends StatelessWidget {
               return TagChip(
                 label: label,
                 count: count,
-                onDelete: onTagDeleted != null ? () => onTagDeleted!(label) : null,
+                onDelete: onTagDeleted != null
+                    ? () => onTagDeleted!(label)
+                    : null,
               );
             }).toList(),
           ),

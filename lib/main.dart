@@ -48,13 +48,6 @@ class MainScreen extends StatefulWidget {
 class _MainScreenState extends State<MainScreen> {
   int _currentIndex = 0;
 
-  static const List<Widget> _screens = <Widget>[
-    HomeScreen(),
-    MessageScreen(),
-    ProtectionScreen(),
-    MenuScreen(),
-  ];
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -94,7 +87,13 @@ class _MainScreenState extends State<MainScreen> {
           ],
         ),
       ),
-      body: _screens[_currentIndex],
+      body: _currentIndex == 0
+          ? HomeScreen()
+          : _currentIndex == 1
+          ? MessageScreen()
+          : _currentIndex == 2
+          ? ProtectionScreen()
+          : MenuScreen(),
       bottomNavigationBar: AppBottomNavigationBar(
         currentIndex: _currentIndex,
         onDestinationSelected: (index) {

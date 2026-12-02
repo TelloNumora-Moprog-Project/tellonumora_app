@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
+
 import '../app_accents.dart';
 import '../widgets/profile_widgets/profile_avatar.dart';
 import '../widgets/profile_widgets/tags_list_view.dart';
 import 'override_screens/subscription_screen.dart';
+
+import 'package:tellonumora_app/screens/start_screen.dart';
 import '../widgets/profile_widgets/hidden_tags_container.dart';
 import 'notifications_screen.dart';
 import '../screens/ratings_review.dart';
@@ -21,7 +24,7 @@ class MenuScreen extends StatelessWidget {
           const SizedBox(height: 20),
           _buildSummaryCards(context),
           const SizedBox(height: 16),
-          
+
           _buildMenuGroup([
             _MenuItem(
               icon: Icons.notifications_none_outlined,
@@ -39,7 +42,17 @@ class MenuScreen extends StatelessWidget {
             _MenuItem(
               icon: Icons.bookmark_border_outlined,
               title: 'Subscriptions',
-              onTap: () {}, // Dikecualikan
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const SubscriptionScreen(
+                      showProfileBlur: false,
+                      showPlans: true,
+                    ),
+                  ),
+                );
+              },
             ),
             _MenuItem(
               icon: Icons.star_outline_rounded,
@@ -55,12 +68,15 @@ class MenuScreen extends StatelessWidget {
             ),
             _MenuItem(
               icon: Icons.visibility_outlined,
-              title: 'Who Viewed My Profile',
+              title: 'Who Viewed my Profile',
               onTap: () {
                 Navigator.push(
                   context,
                   MaterialPageRoute(
-                    builder: (context) => const WhoViewedProfileScreen(),
+                    builder: (context) => const SubscriptionScreen(
+                      showProfileBlur: true,
+                      showPlans: false,
+                    ),
                   ),
                 );
               },
@@ -73,7 +89,117 @@ class MenuScreen extends StatelessWidget {
             _MenuItem(
               icon: Icons.logout_rounded,
               title: 'Log Out',
-              onTap: () {}, // Dikecualikan
+              onTap: () {
+                showModalBottomSheet(
+                  context: context,
+                  isScrollControlled: true,
+                  builder: (BuildContext context) {
+                    return SizedBox(
+                      height: 250,
+                      width: double.infinity,
+                      child: Padding(
+                        padding: EdgeInsets.only(
+                          bottom: MediaQuery.of(context).viewInsets.bottom + 16,
+                          left: 16,
+                          right: 16,
+                          top: 16,
+                        ),
+                        child: Column(
+                          children: [
+                            SizedBox(height: 24),
+                            Text(
+                              "Are you sure you want to log out?",
+                              style: TextStyle(
+                                fontWeight: FontWeight.bold,
+                                fontSize: 24,
+                              ),
+                            ),
+                            SizedBox(height: 12),
+                            Column(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                SizedBox(
+                                  width: double.infinity,
+                                  child: OutlinedButton(
+                                    onPressed: () {
+                                      Navigator.pushAndRemoveUntil(
+                                        context,
+                                        MaterialPageRoute(
+                                          builder: (context) =>
+                                              const StartScreen(),
+                                        ),
+                                        (Route<dynamic> route) => false,
+                                      );
+                                    },
+                                    style: OutlinedButton.styleFrom(
+                                      backgroundColor:
+                                          AppColors.buttonSecondaryColor,
+                                      foregroundColor: AppColors.mainColor,
+                                      side: const BorderSide(
+                                        color: AppColors.lineColor,
+                                        width: 1.5,
+                                      ),
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(
+                                          32.0,
+                                        ),
+                                      ),
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 12,
+                                        vertical: 0,
+                                      ),
+                                    ),
+                                    child: Text(
+                                      "Yes",
+                                      style: TextStyle(
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                                SizedBox(height: 6),
+                                SizedBox(
+                                  width: double.infinity,
+                                  child: OutlinedButton(
+                                    onPressed: () {
+                                      Navigator.pop(context);
+                                    },
+                                    style: OutlinedButton.styleFrom(
+                                      backgroundColor:
+                                          AppColors.dangerBackgroundColor,
+                                      foregroundColor:
+                                          AppColors.dangerLineColor,
+                                      side: const BorderSide(
+                                        color: AppColors.dangerLineColor,
+                                        width: 1.5,
+                                      ),
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(
+                                          32.0,
+                                        ),
+                                      ),
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 12,
+                                        vertical: 0,
+                                      ),
+                                    ),
+                                    child: Text(
+                                      "No",
+                                      style: TextStyle(
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
+                      ),
+                    );
+                  },
+                );
+              },
             ),
           ]),
           const SizedBox(height: 24),
@@ -91,9 +217,9 @@ class MenuScreen extends StatelessWidget {
             onTap: () {
               showModalBottomSheet(
                 context: context,
-                backgroundColor: Colors.transparent,
+                backgroundColor: AppColors.widgetColor,
                 isScrollControlled: true,
-                builder: (context) => const SingleChildScrollView(
+                builder: (context) => SingleChildScrollView(
                   child: Padding(
                     padding: EdgeInsets.all(16.0),
                     child: Column(
@@ -101,7 +227,22 @@ class MenuScreen extends StatelessWidget {
                       children: [
                         TagsListView(),
                         SizedBox(height: 12),
-                        HiddenTagsContainer(), // <-- Panggil di sini untuk tes
+                        HiddenTagsContainer(),
+                        SizedBox(height: 12),
+                        SizedBox(
+                          width: double.infinity,
+                          child: FilledButton(
+                            onPressed: () => Navigator.pop(context),
+                            style: FilledButton.styleFrom(
+                              backgroundColor: AppColors.buttonColor,
+                              foregroundColor: AppColors.buttonTextColor,
+                            ),
+                            child: Text(
+                              'Close',
+                              style: TextStyle(fontWeight: FontWeight.bold),
+                            ),
+                          ),
+                        ),
                       ],
                     ),
                   ),
@@ -110,11 +251,12 @@ class MenuScreen extends StatelessWidget {
             },
             borderRadius: BorderRadius.circular(20),
             child: Container(
+              height: 100,
               padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 12),
               decoration: BoxDecoration(
-                color: AppColors.widgetColor,
+                color: AppColors.buttonColor,
                 borderRadius: BorderRadius.circular(20),
-                border: Border.all(color: AppColors.lineColor, width: 1.5),
+                border: Border.all(color: AppColors.buttonColor, width: 1.5),
               ),
               child: const Column(
                 children: [
@@ -123,7 +265,7 @@ class MenuScreen extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 26,
                       fontWeight: FontWeight.bold,
-                      color: AppColors.lineColor,
+                      color: AppColors.buttonTextColor,
                     ),
                   ),
                   SizedBox(height: 4),
@@ -133,7 +275,7 @@ class MenuScreen extends StatelessWidget {
                       fontSize: 11,
                       fontWeight: FontWeight.bold,
                       letterSpacing: 0.5,
-                      color: AppColors.lineColor,
+                      color: AppColors.buttonTextColor,
                     ),
                   ),
                 ],
@@ -144,18 +286,19 @@ class MenuScreen extends StatelessWidget {
         const SizedBox(width: 12),
         Expanded(
           child: Container(
+            height: 100,
             padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 12),
             decoration: BoxDecoration(
-              color: AppColors.widgetColor,
+              color: AppColors.buttonColor,
               borderRadius: BorderRadius.circular(20),
-              border: Border.all(color: AppColors.lineColor, width: 1.5),
+              border: Border.all(color: AppColors.buttonColor, width: 1.5),
             ),
             child: const Column(
               children: [
                 Icon(
                   Icons.bar_chart_rounded,
                   size: 32,
-                  color: AppColors.lineColor,
+                  color: AppColors.buttonTextColor,
                 ),
                 SizedBox(height: 4),
                 Text(
@@ -164,7 +307,7 @@ class MenuScreen extends StatelessWidget {
                     fontSize: 10,
                     fontWeight: FontWeight.bold,
                     letterSpacing: 0.5,
-                    color: AppColors.lineColor,
+                    color: AppColors.buttonTextColor,
                   ),
                 ),
               ],
@@ -178,7 +321,7 @@ class MenuScreen extends StatelessWidget {
   Widget _buildMenuGroup(List<_MenuItem> items) {
     return Container(
       decoration: BoxDecoration(
-        color: AppColors.widgetColor,
+        color: AppColors.buttonSecondaryColor,
         borderRadius: BorderRadius.circular(20),
         border: Border.all(color: AppColors.lineColor, width: 1.5),
       ),
@@ -194,17 +337,13 @@ class MenuScreen extends StatelessWidget {
                   horizontal: 16,
                   vertical: 2,
                 ),
-                leading: Icon(
-                  item.icon,
-                  color: AppColors.lineColor,
-                  size: 22,
-                ),
+                leading: Icon(item.icon, color: AppColors.mainColor, size: 22),
                 title: Text(
                   item.title,
                   style: const TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w600,
-                    color: AppColors.lineColor,
+                    color: AppColors.mainColor,
                   ),
                 ),
                 trailing: Row(
@@ -223,7 +362,7 @@ class MenuScreen extends StatelessWidget {
                     ],
                     const Icon(
                       Icons.arrow_forward_rounded,
-                      color: AppColors.lineColor,
+                      color: AppColors.mainColor,
                       size: 18,
                     ),
                   ],

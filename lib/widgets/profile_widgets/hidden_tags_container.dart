@@ -78,10 +78,9 @@ class HiddenTagsContainer extends StatelessWidget {
           else
             Wrap(
               spacing: 8.0,
-              runSpacing: 8.0,
               children: hiddenTags.map((tagLabel) {
                 return Chip(
-                  backgroundColor: AppColors.elementBackgroundColor,
+                  backgroundColor: AppColors.buttonSecondaryColor,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(20.0),
                     side: const BorderSide(
