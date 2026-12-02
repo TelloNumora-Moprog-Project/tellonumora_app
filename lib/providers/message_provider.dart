@@ -32,14 +32,23 @@ final conversationsProvider = StreamProvider<List<Map<String, Object?>>>((ref) a
     for (final row in resultSet) {
       final sender = row['sender'] as String;
       final receiver = row['receiver'] as String;
-      final peer = sender == myPhone ? receiver : sender;
+      final isMe = sender == myPhone;
+      final peer = isMe ? receiver : sender;
+      final isRead = (row['is_read'] as int? ?? 0) == 1;
+      final senderRead = (row['sender_read'] as int? ?? 1) == 1;
+      final unread = isMe ? !senderRead : !isRead;
 
-      latest.putIfAbsent(peer, () => {
-        'peer': peer,
-        'content': row['content'],
-        'timestamp': row['timestamp'],
-        'is_me': sender == myPhone,
-      });
+      if (!latest.containsKey(peer)) {
+        latest[peer] = {
+          'peer': peer,
+          'content': row['content'],
+          'timestamp': row['timestamp'],
+          'is_me': isMe,
+          'is_unread': unread,
+        };
+      } else if (unread) {
+        latest[peer]!['is_unread'] = true;
+      }
     }
 
     return latest.values.toList();
@@ -70,7 +79,36 @@ Future<void> sendMessage(WidgetRef ref, String receiverPhone, String content) as
   final db = await ref.read(databaseProvider.future);
 
   await db.execute(
-    "INSERT INTO messages (sender, receiver, content, timestamp) VALUES (?, ?, ?, ?)",
+    """INSERT INTO messages (sender, receiver, content, timestamp, is_read, sender_read)
+       VALUES (?, ?, ?, ?, 0, 1)""",
     [myPhone, receiverPhone.trim(), text, DateTime.now().toIso8601String()],
   );
+}
+
+Future<void> markConversationRead(WidgetRef ref, String peerPhone, bool isRead) async {
+  final myPhone = ref.read(currentUserProvider);
+  final db = await ref.read(databaseProvider.future);
+
+  if (isRead) {
+    await db.execute(
+      "UPDATE messages SET is_read = 1 WHERE sender = ? AND receiver = ?",
+      [peerPhone, myPhone],
+    );
+    await db.execute(
+      "UPDATE messages SET sender_read = 1 WHERE sender = ? AND receiver = ?",
+      [myPhone, peerPhone],
+    );
+    return;
+  }
+
+  final latest = await db.getAll(
+    """SELECT id, sender FROM messages
+       WHERE (sender = ? AND receiver = ?) OR (sender = ? AND receiver = ?)
+       ORDER BY id DESC LIMIT 1""",
+    [myPhone, peerPhone, peerPhone, myPhone],
+  );
+  if (latest.isEmpty) return;
+
+  final col = latest.first['sender'] == myPhone ? 'sender_read' : 'is_read';
+  await db.execute("UPDATE messages SET $col = 0 WHERE id = ?", [latest.first['id']]);
 }

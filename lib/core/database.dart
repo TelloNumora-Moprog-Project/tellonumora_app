@@ -16,9 +16,8 @@ class Database {
   late SqliteDatabase _db;
 
   final _migrations = SqliteMigrations()
-    ..add(SqliteMigration(
-      1,
-      (tx) async {
+    ..add(
+      SqliteMigration(1, (tx) async {
         await tx.execute(""" CREATE TABLE IF NOT EXISTS phone_numbers (
           phone_number INTEGER PRIMARY KEY, 
           tags TEXT NOT NULL, 
@@ -31,9 +30,8 @@ class Database {
         )""");
       }),
     )
-    ..add(SqliteMigration(
-      2,
-      (tx) async {
+    ..add(
+      SqliteMigration(2, (tx) async {
         await tx.execute(""" CREATE TABLE IF NOT EXISTS messages (
           id INTEGER PRIMARY KEY AUTOINCREMENT,
           sender TEXT NOT NULL,
@@ -41,8 +39,18 @@ class Database {
           content TEXT NOT NULL,
           timestamp TEXT NOT NULL
         )""");
-      }
-    ));
+      }),
+    )
+    ..add(
+      SqliteMigration(3, (tx) async {
+        await tx.execute(
+          "ALTER TABLE messages ADD COLUMN is_read INTEGER NOT NULL DEFAULT 0",
+        );
+        await tx.execute(
+          "ALTER TABLE messages ADD COLUMN sender_read INTEGER NOT NULL DEFAULT 1",
+        );
+      }),
+    );
 
   Future<void> init() async {
     final dir = await getApplicationSupportDirectory();
