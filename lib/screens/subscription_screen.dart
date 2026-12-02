@@ -1,16 +1,26 @@
 import 'package:flutter/material.dart';
 import 'package:tellonumora_app/widgets/premium_widgets/profile_blur.dart';
+import 'package:tellonumora_app/widgets/premium_widgets/premium_carousel.dart';
 
 class SubscriptionScreen extends StatelessWidget {
-  const SubscriptionScreen({super.key});
+  final bool showProfileBlur;
+  final bool showPlans;
+
+  const SubscriptionScreen({
+    super.key,
+    this.showProfileBlur = true,
+    this.showPlans = true,
+  });
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text(
-          'TELLONUMORA PREMIUM',
-          style: TextStyle(fontWeight: FontWeight.bold),
+        title: Text(
+          showProfileBlur && !showPlans
+              ? 'WHO VIEWED MY PROFILE'
+              : 'TELLONUMORA PREMIUM',
+          style: const TextStyle(fontWeight: FontWeight.bold),
         ),
         centerTitle: true,
       ),
@@ -18,14 +28,20 @@ class SubscriptionScreen extends StatelessWidget {
         padding: const EdgeInsets.all(16.0),
         child: ClipRRect(
           borderRadius: BorderRadius.circular(20.0),
-          child: ListView( 
-            children: const [
-              ProfileBlur(),
-              SizedBox(height: 16),
-            ]
-            // Premium Carousel
-            // Billing Toggle
-            // Premium Features List
+          child: ListView(
+            children: [
+              if (showProfileBlur) ...const [
+                ProfileBlur(),
+                SizedBox(height: 16),
+              ],
+              if (showPlans) ...const [
+                PremiumCarousel(),
+                SizedBox(height: 16),
+                // BillingToggle(),
+                // SizedBox(height: 16),
+                // PremiumFeaturesList(),
+              ],
+            ],
           ),
         ),
       ),

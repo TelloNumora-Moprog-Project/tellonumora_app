@@ -48,7 +48,6 @@ class _MainScreenState extends State<MainScreen> {
     HomeScreen(),
     ChatScreen(),
     ProtectionScreen(),
-    SubscriptionScreen(),
     MenuScreen(),
   ];
 
