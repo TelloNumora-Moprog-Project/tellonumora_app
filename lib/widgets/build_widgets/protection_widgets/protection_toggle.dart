@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tellonumora_app/providers/protection_provider.dart';
 import 'package:tellonumora_app/app_accents.dart';
+import 'package:tellonumora_app/screens/override_screens/blacklist_screen.dart';
 
 class ProtectionToggle extends StatelessWidget {
   const ProtectionToggle({super.key, required this.protectionSettings});
@@ -12,7 +13,7 @@ class ProtectionToggle extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      height: 400,
+      height: 500,
       child: Column(
         mainAxisAlignment: MainAxisAlignment.start,
         children: [
@@ -26,6 +27,25 @@ class ProtectionToggle extends StatelessWidget {
             id: "msg_protection", 
             name: "Message Protection", 
             desc: "Turning this on will prevent you from receiving messages with spam indication"
+          ),
+          SizedBox(width: 1, height: 15),
+          TextButton(
+            onPressed: () {
+              Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => BlacklistScreen()
+                  ),
+                );
+            }, 
+            style: TextButton.styleFrom(
+              backgroundColor: AppColors.buttonColor,
+              padding: EdgeInsets.fromLTRB(70, 0, 70, 0)
+            ),
+            child: Text("Manage Blacklists", style: TextStyle(
+              color: AppColors.buttonSecondaryColor,
+              fontWeight: FontWeight.bold
+            )),
           )
         ],
       ),
