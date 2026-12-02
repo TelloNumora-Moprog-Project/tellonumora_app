@@ -8,14 +8,17 @@ class Promotion extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.fromLTRB(15, 0, 15, 0),
+      padding: EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: AppColors.elementBackgroundColor,
+        borderRadius: BorderRadius.circular(20.0),
+        border: Border.all(
+          color: AppColors.darkElementBackgroundColor,
+          width: 1.5,
+        ),
+      ),
       child: Container(
         padding: EdgeInsets.fromLTRB(0, 30, 0, 30),
-        decoration: BoxDecoration(
-          color: AppColors.elementBackgroundColor,
-          border: Border.all(color: AppColors.lineColor),
-          borderRadius: BorderRadius.circular(20)
-        ),
         child: Column(
           children: [
             Image.asset('assets/images/promotion_logo.png', height: 200),
