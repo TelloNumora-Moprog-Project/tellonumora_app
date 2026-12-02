@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:tellonumora_app/app_accents.dart';
+import '../app_accents.dart';
 import '../widgets/profile_widgets/profile_avatar.dart';
 
 class MenuScreen extends StatelessWidget {
@@ -7,99 +7,213 @@ class MenuScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const SingleChildScrollView(
-      padding: EdgeInsets.all(16.0),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          ProfileAvatarHeader(),
-          SizedBox(height: 20),
-          TrustScoreSection(),
-          SizedBox(height: 20),
-          MyTagsSection(),
-        ],
-      ),
-    );
-  }
-}
-
-class TrustScoreSection extends StatelessWidget {
-  const TrustScoreSection({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: double.infinity,
+    return SingleChildScrollView(
       padding: const EdgeInsets.all(16.0),
-      decoration: BoxDecoration(
-        color: AppColors.widgetColor,
-        border: Border.all(color: AppColors.lineColor, width: 1.5),
-        borderRadius: BorderRadius.circular(20.0),
-      ),
-      child: const Column(
+      child: Column(
         children: [
-          Text(
-            'Trust Score',
-            style: TextStyle(
-              fontSize: 16,
-              fontWeight: FontWeight.bold,
-              color: AppColors.lineColor,
+          const ProfileAvatarHeader(),
+          const SizedBox(height: 20),
+          _buildSummaryCards(context),
+          const SizedBox(height: 16),
+          _buildMenuGroup([
+            _MenuItem(
+              icon: Icons.notifications_none_outlined,
+              title: 'Notifications',
+              hasNotificationDot: true,
+              onTap: () {},
             ),
-          ),
-          SizedBox(height: 8),
-          Text(
-            '92% - Trusted',
-            style: TextStyle(
-              fontSize: 22,
-              fontWeight: FontWeight.bold,
-              color: AppColors.mainColor,
+            _MenuItem(
+              icon: Icons.visibility_outlined,
+              title: 'Who Viewed My Profile',
+              onTap: () {},
             ),
-          ),
+          ]),
+          const SizedBox(height: 16),
+          _buildMenuGroup([
+            _MenuItem(
+              icon: Icons.widgets_outlined,
+              title: 'Shortcuts',
+              onTap: () {},
+            ),
+            _MenuItem(
+              icon: Icons.check_circle_outline,
+              title: 'Spam SMS Protection',
+              onTap: () {},
+            ),
+            _MenuItem(
+              icon: Icons.phone_disabled_outlined,
+              title: 'Spam Call Settings',
+              onTap: () {},
+            ),
+          ]),
+          const SizedBox(height: 16),
+          _buildMenuGroup([
+            _MenuItem(
+              icon: Icons.bookmark_border_outlined,
+              title: 'Premium and Plans',
+              onTap: () {},
+            ),
+            _MenuItem(
+              icon: Icons.pie_chart_outline_rounded,
+              title: 'Usage Limits',
+              onTap: () {},
+            ),
+          ]),
+          const SizedBox(height: 24),
         ],
       ),
     );
   }
-}
 
-class MyTagsSection extends StatelessWidget {
-  const MyTagsSection({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    final List<String> tags = [
-      'Randy Nicholas',
-      'Mas Kurir',
-      'Randy Untar',
-      'Teman Kampus',
-    ];
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+  Widget _buildSummaryCards(BuildContext context) {
+    return Row(
       children: [
-        const Text(
-          'My Tags',
-          style: TextStyle(
-            fontSize: 16,
-            fontWeight: FontWeight.bold,
-            color: AppColors.lineColor,
+        Expanded(
+          child: Container(
+            padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 12),
+            decoration: BoxDecoration(
+              color: AppColors.widgetColor,
+              borderRadius: BorderRadius.circular(20),
+              border: Border.all(color: AppColors.lineColor, width: 1.5),
+            ),
+            child: const Column(
+              children: [
+                Text(
+                  '#16',
+                  style: TextStyle(
+                    fontSize: 26,
+                    fontWeight: FontWeight.bold,
+                    color: AppColors.lineColor,
+                  ),
+                ),
+                SizedBox(height: 4),
+                Text(
+                  'MY TAGS',
+                  style: TextStyle(
+                    fontSize: 11,
+                    fontWeight: FontWeight.bold,
+                    letterSpacing: 0.5,
+                    color: AppColors.lineColor,
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
-        const SizedBox(height: 12),
-        Wrap(
-          spacing: 8,
-          runSpacing: 8,
-          children: tags.map((tag) {
-            return Chip(
-              label: Text(
-                tag,
-                style: const TextStyle(color: AppColors.lineColor),
-              ),
-              backgroundColor: AppColors.widgetColor,
-              side: const BorderSide(color: AppColors.lineColor),
-            );
-          }).toList(),
+        const SizedBox(width: 12),
+        Expanded(
+          child: Container(
+            padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 12),
+            decoration: BoxDecoration(
+              color: AppColors.widgetColor,
+              borderRadius: BorderRadius.circular(20),
+              border: Border.all(color: AppColors.lineColor, width: 1.5),
+            ),
+            child: const Column(
+              children: [
+                Icon(
+                  Icons.bar_chart_rounded,
+                  size: 32,
+                  color: AppColors.lineColor,
+                ),
+                SizedBox(height: 4),
+                Text(
+                  'MY PROFILE SUMMARY',
+                  style: TextStyle(
+                    fontSize: 10,
+                    fontWeight: FontWeight.bold,
+                    letterSpacing: 0.5,
+                    color: AppColors.lineColor,
+                  ),
+                ),
+              ],
+            ),
+          ),
         ),
       ],
     );
   }
+
+  Widget _buildMenuGroup(List<_MenuItem> items) {
+    return Container(
+      decoration: BoxDecoration(
+        color: AppColors.widgetColor,
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: AppColors.lineColor, width: 1.5),
+      ),
+      child: Column(
+        children: List.generate(items.length, (index) {
+          final item = items[index];
+          final isLast = index == items.length - 1;
+          return Column(
+            children: [
+              ListTile(
+                contentPadding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 2,
+                ),
+                leading: Icon(
+                  item.icon,
+                  color: AppColors.lineColor,
+                  size: 22,
+                ),
+                title: Text(
+                  item.title,
+                  style: const TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.lineColor,
+                  ),
+                ),
+                trailing: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    if (item.hasNotificationDot) ...[
+                      Container(
+                        width: 8,
+                        height: 8,
+                        decoration: const BoxDecoration(
+                          color: Colors.redAccent,
+                          shape: BoxShape.circle,
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                    ],
+                    const Icon(
+                      Icons.arrow_forward_rounded,
+                      color: AppColors.lineColor,
+                      size: 18,
+                    ),
+                  ],
+                ),
+                onTap: item.onTap,
+              ),
+              if (!isLast)
+                const Divider(
+                  height: 1,
+                  thickness: 1,
+                  color: AppColors.lineColor,
+                  indent: 16,
+                  endIndent: 16,
+                ),
+            ],
+          );
+        }),
+      ),
+    );
+  }
+}
+
+class _MenuItem {
+  final IconData icon;
+  final String title;
+  final bool hasNotificationDot;
+  final VoidCallback onTap;
+
+  _MenuItem({
+    required this.icon,
+    required this.title,
+    this.hasNotificationDot = false,
+    required this.onTap,
+  });
 }
