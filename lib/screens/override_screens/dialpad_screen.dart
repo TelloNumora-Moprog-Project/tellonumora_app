@@ -78,7 +78,7 @@ class DialpadScreen extends ConsumerWidget {
       ),
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.all(16.0),
+          padding: const EdgeInsets.only(bottom: 40, left: 16, right: 16, top: 16),
           child: Column(
             children: [
               Container(
