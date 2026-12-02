@@ -5,13 +5,13 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../app_accents.dart';
 
 class ProfileAvatarHeader extends StatefulWidget {
-  final String userName;
-  final String phoneNumber;
+  final String name;
+  final String phone;
 
   const ProfileAvatarHeader({
     super.key,
-    this.userName = "Randy Nicholas Wu",
-    this.phoneNumber = "+62 812-3456-7890",
+    required this.name,
+    required this.phone,
   });
 
   @override
@@ -83,7 +83,7 @@ class _ProfileAvatarHeaderState extends State<ProfileAvatarHeader> {
             children: [
               ListTile(
                 leading: const Icon(Icons.photo_library),
-                title: const Text('Pilih dari Galeri'),
+                title: const Text('Choose from Gallery'),
                 onTap: () {
                   Navigator.pop(context);
                   _pickImage(ImageSource.gallery);
@@ -91,7 +91,7 @@ class _ProfileAvatarHeaderState extends State<ProfileAvatarHeader> {
               ),
               ListTile(
                 leading: const Icon(Icons.camera_alt),
-                title: const Text('Ambil Foto Kamera'),
+                title: const Text('Take from Camera'),
                 onTap: () {
                   Navigator.pop(context);
                   _pickImage(ImageSource.camera);
@@ -101,7 +101,7 @@ class _ProfileAvatarHeaderState extends State<ProfileAvatarHeader> {
                 ListTile(
                   leading: const Icon(Icons.delete, color: Colors.red),
                   title: const Text(
-                    'Hapus Foto Profil',
+                    'Delete profile photo',
                     style: TextStyle(color: Colors.red),
                   ),
                   onTap: () {
@@ -156,19 +156,19 @@ class _ProfileAvatarHeaderState extends State<ProfileAvatarHeader> {
           ),
           const SizedBox(height: 12),
           Text(
-            widget.userName,
+            widget.name,
             style: const TextStyle(
               fontSize: 20,
               fontWeight: FontWeight.bold,
-              color: AppColors.lineColor,
+              color: AppColors.mainColor,
             ),
           ),
           const SizedBox(height: 4),
           Text(
-            widget.phoneNumber,
+            widget.phone,
             style: TextStyle(
               fontSize: 14,
-              color: Colors.grey.shade600,
+              color: AppColors.mainColor,
             ),
           ),
         ],

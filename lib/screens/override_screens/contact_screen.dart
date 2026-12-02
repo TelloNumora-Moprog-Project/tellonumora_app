@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:tellonumora_app/widgets/build_widgets/contacts_widgets/contact_item.dart';
-import 'package:permission_handler/permission_handler.dart';
+import 'package:tellonumora_app/services/contacts_service.dart';
 import 'package:fast_contacts/fast_contacts.dart';
 
 class ContactScreen extends StatelessWidget {
@@ -21,8 +21,8 @@ class ContactScreen extends StatelessWidget {
         child: ClipRRect(
           borderRadius: BorderRadius.circular(20.0),
           child: FutureBuilder<List<Contact>>(
-            future: fetchContacts(),
-            builder: (context, AsyncSnapshot snapshot) {
+            future: ContactsService.getContacts(),
+            builder: (context, snapshot) {
               if (snapshot.connectionState == ConnectionState.waiting) {
                 return const Center(child: CircularProgressIndicator());
               } else if (snapshot.hasError) {
@@ -35,10 +35,10 @@ class ContactScreen extends StatelessWidget {
                   itemCount: contacts.length,
                   itemBuilder: (context, index) {
                     final contact = contacts[index];
-
                     final phoneNumber = contact.phones.isNotEmpty
                         ? contact.phones.first.number
                         : 'No number';
+
                     return ContactItem(
                       number: phoneNumber,
                       name: contact.displayName,
@@ -51,16 +51,5 @@ class ContactScreen extends StatelessWidget {
         ),
       ),
     );
-  }
-
-  Future<List<Contact>> fetchContacts() async {
-    bool isGranted = await Permission.contacts.status.isGranted;
-    if (!isGranted) {
-      isGranted = await Permission.contacts.request().isGranted;
-    }
-    if (!isGranted) {
-      throw Exception('Contacts permission denied');
-    }
-    return await FastContacts.getAllContacts();
   }
 }

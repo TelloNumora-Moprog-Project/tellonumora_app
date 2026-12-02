@@ -18,7 +18,9 @@ class SearchedItem extends StatelessWidget {
           onPressed: () {
             Navigator.push(
               context,
-              MaterialPageRoute(builder: (context) => const ProfileScreen()),
+              MaterialPageRoute(
+                builder: (context) => ProfileScreen(name: name, number: number),
+              ),
             );
           },
           style: OutlinedButton.styleFrom(

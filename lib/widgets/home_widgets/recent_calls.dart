@@ -1,53 +1,19 @@
+import 'package:call_history/call_history.dart';
+import 'package:fast_contacts/fast_contacts.dart';
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
+import 'package:tellonumora_app/screens/override_screens/profile_screen.dart';
+import 'package:tellonumora_app/services/call_history_service.dart';
+import 'package:tellonumora_app/services/contacts_service.dart';
 
 import '../../app_accents.dart';
 import '../../screens/override_screens/call_history_screen.dart';
 
-import 'package:tellonumora_app/screens/override_screens/profile_screen.dart';
-
-import 'package:call_history/call_history.dart';
-import 'package:intl/intl.dart';
-
-class RecentCalls extends StatefulWidget {
+class RecentCalls extends StatelessWidget {
   const RecentCalls({super.key});
 
-  @override
-  State<RecentCalls> createState() => _RecentCalls();
-}
-
-class _RecentCalls extends State<RecentCalls> {
-  final CallHistory callHistory = CallHistory();
-
-  List<CallRecord> recentCalls = [];
-  bool isLoading = true;
-
-  @override
-  void initState() {
-    super.initState();
-    getRecentCalls();
-  }
-
-  Future<void> getRecentCalls() async {
-    try {
-      final entries = await callHistory.getCallLogs(
-        CallQueryOptions(limit: 3, offset: 0),
-      );
-
-      if (!mounted) return;
-
-      setState(() {
-        recentCalls = entries.take(3).toList();
-        isLoading = false;
-      });
-    } catch (e) {
-      debugPrint('Error retrieving recent calls: $e');
-
-      if (!mounted) return;
-
-      setState(() {
-        isLoading = false;
-      });
-    }
+  String _normalizePhone(String phone) {
+    return phone.replaceAll(RegExp(r'[\s\-\(\)]'), '');
   }
 
   @override
@@ -71,37 +37,75 @@ class _RecentCalls extends State<RecentCalls> {
             ),
           ),
           WidgetDividers.titleDivider,
-          if (isLoading)
-            const Padding(
-              padding: EdgeInsets.all(16),
-              child: CircularProgressIndicator(),
-            )
-          else if (recentCalls.isEmpty)
-            const Padding(
-              padding: EdgeInsets.all(16),
-              child: Text('No recent calls')
-            )
-          else
-            ...recentCalls.map((entry) {
-              final date = entry.timestamp != null
-                  ? DateFormat('MMM dd').format(
-                      DateTime.fromMillisecondsSinceEpoch(
-                        entry.timestamp!,
-                      ),
-                    )
-                  : 'Unknown date';
+          FutureBuilder<List<dynamic>>(
+            future: Future.wait([
+              CallHistoryService.getCallLogs(),
+              ContactsService.getContacts(),
+            ]),
+            builder: (context, snapshot) {
+              if (snapshot.connectionState == ConnectionState.waiting) {
+                return const Padding(
+                  padding: EdgeInsets.all(16),
+                  child: CircularProgressIndicator(),
+                );
+              }
 
-              final type = entry.type.toString().split('.').last;
-              final formattedType =
-                  type[0].toUpperCase() + type.substring(1);
+              final callRecords =
+                  (snapshot.data?[0] as List<CallRecord>?) ?? [];
+              final contacts =
+                  (snapshot.data?[1] as List<Contact>?) ?? [];
 
-              return _buildRecentCalls(
-                context,
-                entry.name ?? entry.number ?? 'Unknown',
-                formattedType,
-                date,
+              final recentCalls = callRecords.take(3).toList();
+
+              if (recentCalls.isEmpty) {
+                return const Padding(
+                  padding: EdgeInsets.all(16),
+                  child: Text('No recent calls'),
+                );
+              }
+
+              final contactsMap = <String, String>{};
+              for (final contact in contacts) {
+                for (final phone in contact.phones) {
+                  final normalized = _normalizePhone(phone.number);
+                  if (normalized.isNotEmpty) {
+                    contactsMap[normalized] = contact.displayName;
+                  }
+                }
+              }
+
+              return Column(
+                children: recentCalls.map((entry) {
+                  final rawNumber = entry.number ?? 'Unknown';
+                  final normalized = _normalizePhone(rawNumber);
+
+                  final displayName = (entry.name != null &&
+                          entry.name!.trim().isNotEmpty)
+                      ? entry.name!
+                      : (contactsMap[normalized] ?? rawNumber);
+
+                  final date = entry.timestamp != null
+                      ? DateFormat('MMM dd').format(
+                          DateTime.fromMillisecondsSinceEpoch(entry.timestamp!),
+                        )
+                      : 'Unknown date';
+
+                  final type = entry.type.toString().split('.').last;
+                  final formattedType = type.isNotEmpty
+                      ? type[0].toUpperCase() + type.substring(1)
+                      : 'Unknown';
+
+                  return _buildRecentCalls(
+                    context,
+                    displayName,
+                    rawNumber,
+                    formattedType,
+                    date,
+                  );
+                }).toList(),
               );
-            }),
+            },
+          ),
           WidgetDividers.bottomDivider,
           SizedBox(
             width: double.infinity,
@@ -114,7 +118,7 @@ class _RecentCalls extends State<RecentCalls> {
                   borderRadius: BorderRadius.circular(16.0),
                 ),
               ),
-              child: Text("SHOW ALL CALLS"),
+              child: const Text("SHOW ALL CALLS"),
               onPressed: () {
                 Navigator.push(
                   context,
@@ -132,6 +136,7 @@ class _RecentCalls extends State<RecentCalls> {
 
   Widget _buildRecentCalls(
     BuildContext context,
+    String name,
     String number,
     String type,
     String date,
@@ -144,37 +149,30 @@ class _RecentCalls extends State<RecentCalls> {
         callIcon = Icons.call_received;
         iconColor = AppColors.mainColor;
         break;
-
       case "Outgoing":
         callIcon = Icons.call_made;
         iconColor = AppColors.mainColor;
         break;
-
       case "Missed":
         callIcon = Icons.call_missed;
         iconColor = AppColors.dangerColor;
         break;
-
       case "Rejected":
         callIcon = Icons.call_end;
         iconColor = AppColors.dangerColor;
         break;
-
       case "Blocked":
         callIcon = Icons.block;
         iconColor = AppColors.dangerColor;
         break;
-
       case "Voicemail":
         callIcon = Icons.voicemail;
         iconColor = AppColors.mainColor;
         break;
-
       case "Spam Call":
         callIcon = Icons.warning_amber;
         iconColor = AppColors.dangerColor;
         break;
-
       default:
         callIcon = Icons.call;
         iconColor = AppColors.mainColor;
@@ -186,7 +184,12 @@ class _RecentCalls extends State<RecentCalls> {
           onPressed: () {
             Navigator.push(
               context,
-              MaterialPageRoute(builder: (context) => const ProfileScreen()),
+              MaterialPageRoute(
+                builder: (context) => ProfileScreen(
+                  name: name,
+                  number: number,
+                ),
+              ),
             );
           },
           style: OutlinedButton.styleFrom(
@@ -211,8 +214,10 @@ class _RecentCalls extends State<RecentCalls> {
               size: 32,
             ),
             title: Text(
-              number,
-              style: TextStyle(
+              name,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(
                 fontWeight: FontWeight.bold,
                 color: AppColors.mainColor,
               ),
@@ -220,13 +225,13 @@ class _RecentCalls extends State<RecentCalls> {
             subtitle: Row(
               children: [
                 Icon(callIcon, size: 16, color: iconColor),
-                SizedBox(width: 4),
+                const SizedBox(width: 4),
                 Text(type, style: TextStyle(color: iconColor)),
               ],
             ),
             trailing: Text(
               date,
-              style: TextStyle(
+              style: const TextStyle(
                 fontWeight: FontWeight.bold,
                 color: AppColors.mainColor,
               ),
