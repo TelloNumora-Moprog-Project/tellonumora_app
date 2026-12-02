@@ -77,9 +77,9 @@ class MenuScreen extends StatelessWidget {
             child: Container(
               padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 12),
               decoration: BoxDecoration(
-                color: AppColors.widgetColor,
+                color: AppColors.buttonColor,
                 borderRadius: BorderRadius.circular(20),
-                border: Border.all(color: AppColors.lineColor, width: 1.5),
+                border: Border.all(color: AppColors.buttonColor, width: 1.5),
               ),
               child: const Column(
                 children: [
@@ -88,7 +88,7 @@ class MenuScreen extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 26,
                       fontWeight: FontWeight.bold,
-                      color: AppColors.lineColor,
+                      color: AppColors.buttonTextColor,
                     ),
                   ),
                   SizedBox(height: 4),
@@ -98,7 +98,7 @@ class MenuScreen extends StatelessWidget {
                       fontSize: 11,
                       fontWeight: FontWeight.bold,
                       letterSpacing: 0.5,
-                      color: AppColors.lineColor,
+                      color: AppColors.buttonTextColor,
                     ),
                   ),
                 ],
@@ -111,16 +111,16 @@ class MenuScreen extends StatelessWidget {
           child: Container(
             padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 12),
             decoration: BoxDecoration(
-              color: AppColors.widgetColor,
+              color: AppColors.buttonColor,
               borderRadius: BorderRadius.circular(20),
-              border: Border.all(color: AppColors.lineColor, width: 1.5),
+              border: Border.all(color: AppColors.buttonColor, width: 1.5),
             ),
             child: const Column(
               children: [
                 Icon(
                   Icons.bar_chart_rounded,
                   size: 32,
-                  color: AppColors.lineColor,
+                  color: AppColors.buttonTextColor,
                 ),
                 SizedBox(height: 4),
                 Text(
@@ -129,7 +129,7 @@ class MenuScreen extends StatelessWidget {
                     fontSize: 10,
                     fontWeight: FontWeight.bold,
                     letterSpacing: 0.5,
-                    color: AppColors.lineColor,
+                    color: AppColors.buttonTextColor,
                   ),
                 ),
               ],
@@ -143,7 +143,7 @@ class MenuScreen extends StatelessWidget {
   Widget _buildMenuGroup(List<_MenuItem> items) {
     return Container(
       decoration: BoxDecoration(
-        color: AppColors.widgetColor,
+        color: AppColors.buttonSecondaryColor,
         borderRadius: BorderRadius.circular(20),
         border: Border.all(color: AppColors.lineColor, width: 1.5),
       ),
@@ -161,7 +161,7 @@ class MenuScreen extends StatelessWidget {
                 ),
                 leading: Icon(
                   item.icon,
-                  color: AppColors.lineColor,
+                  color: AppColors.mainColor,
                   size: 22,
                 ),
                 title: Text(
@@ -169,7 +169,7 @@ class MenuScreen extends StatelessWidget {
                   style: const TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w600,
-                    color: AppColors.lineColor,
+                    color: AppColors.mainColor,
                   ),
                 ),
                 trailing: Row(
@@ -188,7 +188,7 @@ class MenuScreen extends StatelessWidget {
                     ],
                     const Icon(
                       Icons.arrow_forward_rounded,
-                      color: AppColors.lineColor,
+                      color: AppColors.mainColor,
                       size: 18,
                     ),
                   ],

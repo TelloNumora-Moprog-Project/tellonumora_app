@@ -48,13 +48,6 @@ class MainScreen extends StatefulWidget {
 class _MainScreenState extends State<MainScreen> {
   int _currentIndex = 0;
 
-  static const List<Widget> _screens = <Widget>[
-    HomeScreen(),
-    MessageScreen(),
-    ProtectionScreen(),
-    MenuScreen(),
-  ];
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(

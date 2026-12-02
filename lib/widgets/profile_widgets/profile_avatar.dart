@@ -83,7 +83,7 @@ class _ProfileAvatarHeaderState extends State<ProfileAvatarHeader> {
             children: [
               ListTile(
                 leading: const Icon(Icons.photo_library),
-                title: const Text('Pilih dari Galeri'),
+                title: const Text('Choose from Gallery'),
                 onTap: () {
                   Navigator.pop(context);
                   _pickImage(ImageSource.gallery);
@@ -91,7 +91,7 @@ class _ProfileAvatarHeaderState extends State<ProfileAvatarHeader> {
               ),
               ListTile(
                 leading: const Icon(Icons.camera_alt),
-                title: const Text('Ambil Foto Kamera'),
+                title: const Text('Take from Camera'),
                 onTap: () {
                   Navigator.pop(context);
                   _pickImage(ImageSource.camera);
@@ -101,7 +101,7 @@ class _ProfileAvatarHeaderState extends State<ProfileAvatarHeader> {
                 ListTile(
                   leading: const Icon(Icons.delete, color: Colors.red),
                   title: const Text(
-                    'Hapus Foto Profil',
+                    'Delete profile photo',
                     style: TextStyle(color: Colors.red),
                   ),
                   onTap: () {
@@ -160,7 +160,7 @@ class _ProfileAvatarHeaderState extends State<ProfileAvatarHeader> {
             style: const TextStyle(
               fontSize: 20,
               fontWeight: FontWeight.bold,
-              color: AppColors.lineColor,
+              color: AppColors.mainColor,
             ),
           ),
           const SizedBox(height: 4),
@@ -168,7 +168,7 @@ class _ProfileAvatarHeaderState extends State<ProfileAvatarHeader> {
             widget.phoneNumber,
             style: TextStyle(
               fontSize: 14,
-              color: Colors.grey.shade600,
+              color: AppColors.mainColor,
             ),
           ),
         ],
