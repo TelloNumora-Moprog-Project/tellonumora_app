@@ -3,6 +3,7 @@ import '../app_accents.dart';
 import '../widgets/profile_widgets/profile_avatar.dart';
 import '../widgets/profile_widgets/tags_list_view.dart';
 import 'override_screens/subscription_screen.dart';
+import '../widgets/profile_widgets/hidden_tags_container.dart';
 
 class MenuScreen extends StatelessWidget {
   const MenuScreen({super.key});
@@ -62,14 +63,24 @@ class MenuScreen extends StatelessWidget {
       children: [
         Expanded(
           child: InkWell(
+            // <-- KODE BARU DITARUH DI SINI
             onTap: () {
               showModalBottomSheet(
                 context: context,
                 backgroundColor: Colors.transparent,
                 isScrollControlled: true,
-                builder: (context) => const Padding(
-                  padding: EdgeInsets.all(16.0),
-                  child: TagsListView(),
+                builder: (context) => const SingleChildScrollView(
+                  child: Padding(
+                    padding: EdgeInsets.all(16.0),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        TagsListView(),
+                        SizedBox(height: 12),
+                        HiddenTagsContainer(), // <-- Panggil di sini untuk tes
+                      ],
+                    ),
+                  ),
                 ),
               );
             },
