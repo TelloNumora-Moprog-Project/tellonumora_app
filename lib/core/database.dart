@@ -50,6 +50,21 @@ class Database {
           "ALTER TABLE messages ADD COLUMN sender_read INTEGER NOT NULL DEFAULT 1",
         );
       }),
+    )
+    ..add(
+      SqliteMigration(4, (tx) async {
+        await tx.execute("""CREATE TABLE IF NOT EXISTS tags (
+          id INTEGER PRIMARY KEY AUTOINCREMENT,
+          target_phone TEXT NOT NULL,
+          tagger_phone TEXT NOT NULL,
+          label TEXT NOT NULL,
+          created_at TEXT NOT NULL,
+          UNIQUE(target_phone, tagger_phone, label)
+        )""");
+        await tx.execute(
+          "CREATE INDEX IF NOT EXISTS idx_tags_target ON tags(target_phone)",
+        );
+      }),
     );
 
   Future<void> init() async {

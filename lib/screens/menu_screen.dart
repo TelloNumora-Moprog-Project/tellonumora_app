@@ -8,12 +8,12 @@ import 'override_screens/subscription_screen.dart';
 
 import 'package:tellonumora_app/screens/start_screen.dart';
 
-import '../widgets/profile_widgets/hidden_tags_container.dart';
 import 'notifications_screen.dart';
 import '../screens/ratings_review.dart';
 import 'who_viewed_profile_screen.dart';
 
 import 'package:tellonumora_app/providers/message_provider.dart';
+import 'package:tellonumora_app/providers/tag_provider.dart';
 
 class MenuScreen extends ConsumerWidget {
   const MenuScreen({super.key});
@@ -23,16 +23,18 @@ class MenuScreen extends ConsumerWidget {
     final userPhone = ref.watch(currentUserProvider);
     final userName = ref.watch(currentUserNameProvider);
 
-    return SingleChildScrollView(
-      padding: const EdgeInsets.all(16.0),
-      child: Column(
+    return SafeArea(
+      top: false,
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.all(16.0),
+        child: Column(
         children: [
           ProfileAvatarHeader(
             name: userName.isNotEmpty ? userName : 'User Name',
             phone: userPhone.isNotEmpty ? userPhone : 'Phone Number',
           ),
           const SizedBox(height: 20),
-          _buildSummaryCards(context),
+          _buildSummaryCards(context, ref),
           const SizedBox(height: 16),
 
           _buildMenuGroup([
@@ -94,7 +96,7 @@ class MenuScreen extends ConsumerWidget {
             _MenuItem(
               icon: Icons.settings_outlined,
               title: 'Settings',
-              onTap: () {}, // Dikecualikan
+              onTap: () {},
             ),
             _MenuItem(
               icon: Icons.logout_rounded,
@@ -104,21 +106,23 @@ class MenuScreen extends ConsumerWidget {
                   context: context,
                   isScrollControlled: true,
                   builder: (BuildContext context) {
-                    return SizedBox(
-                      height: 250,
-                      width: double.infinity,
-                      child: Padding(
-                        padding: EdgeInsets.only(
-                          bottom: MediaQuery.of(context).viewInsets.bottom + 16,
-                          left: 16,
-                          right: 16,
-                          top: 16,
-                        ),
-                        child: Column(
-                          children: [
+                    return SafeArea(
+                      child: SingleChildScrollView(
+                        child: Padding(
+                          padding: EdgeInsets.only(
+                            bottom:
+                                MediaQuery.of(context).viewInsets.bottom + 16,
+                            left: 16,
+                            right: 16,
+                            top: 16,
+                          ),
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
                             SizedBox(height: 24),
                             Text(
                               "Are you sure you want to log out?",
+                              textAlign: TextAlign.center,
                               style: TextStyle(
                                 fontWeight: FontWeight.bold,
                                 fontSize: 24,
@@ -216,6 +220,7 @@ class MenuScreen extends ConsumerWidget {
                           ],
                         ),
                       ),
+                    ),
                     );
                   },
                 );
@@ -225,10 +230,13 @@ class MenuScreen extends ConsumerWidget {
           const SizedBox(height: 24),
         ],
       ),
+      ),
     );
   }
 
-  Widget _buildSummaryCards(BuildContext context) {
+  Widget _buildSummaryCards(BuildContext context, WidgetRef ref) {
+    final myPhone = ref.watch(currentUserProvider);
+    final tagCount = ref.watch(tagCountProvider(myPhone));
     return Row(
       children: [
         Expanded(
@@ -238,15 +246,27 @@ class MenuScreen extends ConsumerWidget {
                 context: context,
                 backgroundColor: AppColors.widgetColor,
                 isScrollControlled: true,
-                builder: (context) => SingleChildScrollView(
+                builder: (context) => SafeArea(
+                  child: SingleChildScrollView(
                   child: Padding(
                     padding: EdgeInsets.all(16.0),
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        TagsListView(),
-                        SizedBox(height: 12),
-                        HiddenTagsContainer(),
+                        Consumer(
+                          builder: (context, ref, _) {
+                            final rows =
+                                ref
+                                    .watch(tagsForPhoneProvider(myPhone))
+                                    .value ??
+                                <Map<String, Object?>>[];
+                            return TagsListView(
+                              tags: rows
+                                  .map((r) => Map<String, dynamic>.from(r))
+                                  .toList(),
+                            );
+                          },
+                        ),
                         SizedBox(height: 12),
                         SizedBox(
                           width: double.infinity,
@@ -265,33 +285,35 @@ class MenuScreen extends ConsumerWidget {
                       ],
                     ),
                   ),
+                  ),
                 ),
               );
             },
             borderRadius: BorderRadius.circular(20),
             child: Container(
               height: 100,
-              padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 12),
+              padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 12),
               decoration: BoxDecoration(
                 color: AppColors.buttonColor,
                 borderRadius: BorderRadius.circular(20),
                 border: Border.all(color: AppColors.buttonColor, width: 1.5),
               ),
-              child: const Column(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Text(
-                    '#16',
-                    style: TextStyle(
+                    '#$tagCount',
+                    style: const TextStyle(
                       fontSize: 26,
                       fontWeight: FontWeight.bold,
                       color: AppColors.buttonTextColor,
                     ),
                   ),
-                  SizedBox(height: 4),
-                  Text(
+                  const SizedBox(height: 2),
+                  const Text(
                     'MY TAGS',
                     style: TextStyle(
-                      fontSize: 11,
+                      fontSize: 10,
                       fontWeight: FontWeight.bold,
                       letterSpacing: 0.5,
                       color: AppColors.buttonTextColor,
@@ -318,13 +340,14 @@ class MenuScreen extends ConsumerWidget {
             },
             child: Container(
               height: 100,
-              padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 12),
+              padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 12),
               decoration: BoxDecoration(
                 color: AppColors.buttonColor,
                 borderRadius: BorderRadius.circular(20),
                 border: Border.all(color: AppColors.buttonColor, width: 1.5),
               ),
               child: const Column(
+                mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Icon(
                     Icons.bar_chart_rounded,

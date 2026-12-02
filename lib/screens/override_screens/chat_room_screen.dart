@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tellonumora_app/app_accents.dart';
 import 'package:tellonumora_app/providers/message_provider.dart';
+import 'package:tellonumora_app/screens/override_screens/profile_screen.dart';
+import 'package:tellonumora_app/screens/start_screen.dart';
 
 class ChatRoomScreen extends ConsumerStatefulWidget {
   final String phone;
@@ -18,7 +20,22 @@ class _ChatRoomScreenState extends ConsumerState<ChatRoomScreen> {
   @override
   void initState() {
     super.initState();
+    if (ref.read(currentUserProvider).isEmpty) {
+      _redirectToLogin();
+      return;
+    }
     markConversationRead(ref, widget.phone, true);
+  }
+
+  void _redirectToLogin() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      Navigator.pushAndRemoveUntil(
+        context,
+        MaterialPageRoute(builder: (context) => const StartScreen()),
+        (Route<dynamic> route) => false,
+      );
+    });
   }
 
   @override
@@ -30,6 +47,7 @@ class _ChatRoomScreenState extends ConsumerState<ChatRoomScreen> {
   @override
   Widget build(BuildContext context) {
     final myPhone = ref.watch(currentUserProvider);
+
     final messages = ref.watch(chatMessagesProvider(widget.phone));
 
     return Scaffold(
@@ -39,6 +57,21 @@ class _ChatRoomScreenState extends ConsumerState<ChatRoomScreen> {
           style: const TextStyle(fontWeight: FontWeight.bold),
         ),
         centerTitle: true,
+        actions: [
+          IconButton(
+            tooltip: 'View contact',
+            icon: const Icon(Icons.person_outline_rounded),
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) =>
+                      ProfileScreen(name: widget.phone, number: widget.phone),
+                ),
+              );
+            },
+          ),
+        ],
       ),
       body: Column(
         children: [

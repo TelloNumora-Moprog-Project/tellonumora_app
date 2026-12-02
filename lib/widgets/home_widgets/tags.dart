@@ -1,18 +1,17 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tellonumora_app/app_accents.dart';
+import 'package:tellonumora_app/providers/message_provider.dart';
 import 'package:tellonumora_app/screens/override_screens/tags_screen.dart';
-import 'package:tellonumora_app/dummy/dummy_data.dart';
+import 'package:tellonumora_app/widgets/profile_widgets/phone_tags_wrap.dart';
 
-class Tags extends StatefulWidget {
+class Tags extends ConsumerWidget {
   const Tags({super.key});
 
   @override
-  State<Tags> createState() => _TagsState();
-}
+  Widget build(BuildContext context, WidgetRef ref) {
+    final myPhone = ref.watch(currentUserProvider);
 
-class _TagsState extends State<Tags> {
-  @override
-  Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.all(12.0),
       decoration: BoxDecoration(
@@ -23,7 +22,7 @@ class _TagsState extends State<Tags> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          Text(
+          const Text(
             "YOUR TAGS",
             style: TextStyle(
               fontWeight: FontWeight.bold,
@@ -35,26 +34,9 @@ class _TagsState extends State<Tags> {
           ClipRect(
             child: SizedBox(
               height: 100,
-              child: Wrap(
-                spacing: 4,
-                runSpacing: 0,
-                children: tagList.map((tag) {
-                  return Chip(
-                    label: Text('#$tag'),
-                    side: const BorderSide(
-                      color: AppColors.lineColor,
-                      width: 1.5,
-                    ),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(16),
-                    ),
-                    backgroundColor: AppColors.buttonSecondaryColor,
-                    labelStyle: const TextStyle(
-                      color: AppColors.mainColor,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  );
-                }).toList(),
+              child: PhoneTagsWrap(
+                phone: myPhone,
+                emptyText: 'No one has tagged you yet',
               ),
             ),
           ),
@@ -69,11 +51,13 @@ class _TagsState extends State<Tags> {
                   borderRadius: BorderRadius.circular(16.0),
                 ),
               ),
-              child: Text("SHOW ALL TAGS"),
+              child: const Text("SHOW ALL TAGS"),
               onPressed: () {
                 Navigator.push(
                   context,
-                  MaterialPageRoute(builder: (context) => const TagsScreen()),
+                  MaterialPageRoute(
+                    builder: (context) => TagsScreen(phone: myPhone),
+                  ),
                 );
               },
             ),

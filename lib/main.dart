@@ -9,9 +9,7 @@ import 'package:tellonumora_app/widgets/essentials_widgets/navigation.dart';
 import 'package:tellonumora_app/screens/override_screens/dialpad_screen.dart';
 import 'package:tellonumora_app/screens/start_screen.dart';
 import 'package:tellonumora_app/app_accents.dart';
-
-final initialPhoneProvider = Provider<String>((ref) => '');
-final initialNameProvider = Provider<String>((ref) => '');
+import 'package:tellonumora_app/providers/message_provider.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -56,18 +54,36 @@ class MyApp extends StatelessWidget {
   }
 }
 
-class MainScreen extends StatefulWidget {
+class MainScreen extends ConsumerStatefulWidget {
   const MainScreen({super.key});
 
   @override
-  State<MainScreen> createState() => _MainScreenState();
+  ConsumerState<MainScreen> createState() => _MainScreenState();
 }
 
-class _MainScreenState extends State<MainScreen> {
+class _MainScreenState extends ConsumerState<MainScreen> {
   int _currentIndex = 0;
 
   @override
+  void initState() {
+    super.initState();
+    if (ref.read(currentUserProvider).isEmpty) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        Navigator.pushAndRemoveUntil(
+          context,
+          MaterialPageRoute(builder: (context) => const StartScreen()),
+          (Route<dynamic> route) => false,
+        );
+      });
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
+    if (ref.watch(currentUserProvider).isEmpty) {
+      return const Scaffold(body: SizedBox.shrink());
+    }
     return Scaffold(
       floatingActionButton: _currentIndex == 0
           ? FloatingActionButton(

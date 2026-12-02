@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tellonumora_app/app_accents.dart';
 import 'package:tellonumora_app/providers/message_provider.dart';
 import 'package:tellonumora_app/screens/override_screens/chat_room_screen.dart';
+import 'package:tellonumora_app/screens/start_screen.dart';
 import 'package:tellonumora_app/widgets/essentials_widgets/search.dart';
 
 class MessageScreen extends StatelessWidget {
@@ -226,6 +227,16 @@ class _MainMessageState extends ConsumerState<MainMessage> {
                 ),
                 child: const Text("NEW MESSAGE"),
                 onPressed: () {
+                  if (ref.read(currentUserProvider).isEmpty) {
+                    Navigator.pushAndRemoveUntil(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const StartScreen(),
+                      ),
+                      (Route<dynamic> route) => false,
+                    );
+                    return;
+                  }
                   final controller = TextEditingController();
                   showModalBottomSheet(
                     context: context,
