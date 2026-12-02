@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tellonumora_app/app_accents.dart';
 import 'package:tellonumora_app/providers/message_provider.dart';
 import 'package:tellonumora_app/screens/override_screens/chat_room_screen.dart';
-import 'package:tellonumora_app/screens/start_screen.dart';
 import 'package:tellonumora_app/widgets/essentials_widgets/search.dart';
 
 class MessageScreen extends StatelessWidget {
@@ -227,85 +227,125 @@ class _MainMessageState extends ConsumerState<MainMessage> {
                 ),
                 child: const Text("NEW MESSAGE"),
                 onPressed: () {
-                  if (ref.read(currentUserProvider).isEmpty) {
-                    Navigator.pushAndRemoveUntil(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => const StartScreen(),
-                      ),
-                      (Route<dynamic> route) => false,
-                    );
-                    return;
-                  }
                   final controller = TextEditingController();
                   showModalBottomSheet(
                     context: context,
                     isScrollControlled: true,
                     builder: (BuildContext sheetContext) {
-                      return Padding(
-                        padding: EdgeInsets.only(
-                          bottom: MediaQuery.of(sheetContext).viewInsets.bottom + 16,
-                          left: 16,
-                          right: 16,
-                          top: 16,
-                        ),
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            const SizedBox(height: 12),
-                            const Text(
-                              "Enter recipient number",
-                              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20),
+                      String? errorMessage;
+
+                      return StatefulBuilder(
+                        builder: (BuildContext modalContext, StateSetter setModalState) {
+                          return Padding(
+                            padding: EdgeInsets.only(
+                              bottom: MediaQuery.of(modalContext).viewInsets.bottom + 16,
+                              left: 16,
+                              right: 16,
+                              top: 16,
                             ),
-                            const SizedBox(height: 12),
-                            TextField(
-                              controller: controller,
-                              keyboardType: TextInputType.phone,
-                              decoration: InputDecoration(
-                                hintText: "Phone number",
-                                hintStyle: const TextStyle(color: AppColors.unselectedColor),
-                                filled: true,
-                                fillColor: AppColors.buttonSecondaryColor,
-                                border: OutlineInputBorder(
-                                  borderRadius: BorderRadius.circular(20),
-                                  borderSide: const BorderSide(
-                                    color: AppColors.lineColor,
-                                    width: 1.5,
-                                  ),
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                const SizedBox(height: 12),
+                                const Text(
+                                  "Enter recipient number",
+                                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20),
                                 ),
-                              ),
-                            ),
-                            const SizedBox(height: 12),
-                            SizedBox(
-                              width: double.infinity,
-                              child: OutlinedButton(
-                                onPressed: () {
-                                  final phone = controller.text.trim();
-                                  if (phone.isEmpty) return;
-                                  Navigator.pop(sheetContext);
-                                  Navigator.push(
-                                    context,
-                                    MaterialPageRoute(
-                                      builder: (context) => ChatRoomScreen(phone: phone),
+                                const SizedBox(height: 12),
+                                TextField(
+                                  controller: controller,
+                                  keyboardType: TextInputType.phone,
+                                  inputFormatters: [
+                                    FilteringTextInputFormatter.digitsOnly,
+                                    LengthLimitingTextInputFormatter(13),
+                                  ],
+                                  onChanged: (_) {
+                                    if (errorMessage != null) {
+                                      setModalState(() => errorMessage = null);
+                                    }
+                                  },
+                                  decoration: InputDecoration(
+                                    prefixText: '+62 ',
+                                    prefixStyle: const TextStyle(
+                                      color: AppColors.mainColor,
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 16,
                                     ),
-                                  );
-                                },
-                                style: OutlinedButton.styleFrom(
-                                  backgroundColor: AppColors.buttonSecondaryColor,
-                                  foregroundColor: AppColors.mainColor,
-                                  side: const BorderSide(color: AppColors.lineColor, width: 1.5),
-                                  shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(32.0),
+                                    hintText: "81234567890",
+                                    hintStyle: const TextStyle(color: AppColors.unselectedColor),
+                                    filled: true,
+                                    fillColor: AppColors.buttonSecondaryColor,
+                                    border: OutlineInputBorder(
+                                      borderRadius: BorderRadius.circular(20),
+                                      borderSide: const BorderSide(
+                                        color: AppColors.lineColor,
+                                        width: 1.5,
+                                      ),
+                                    ),
                                   ),
                                 ),
-                                child: const Text(
-                                  "Start Chat",
-                                  style: TextStyle(fontWeight: FontWeight.bold),
+                                if (errorMessage != null) ...[
+                                  const SizedBox(height: 8),
+                                  Text(
+                                    errorMessage!,
+                                    style: const TextStyle(
+                                      color: Colors.redAccent,
+                                      fontSize: 13,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                  ),
+                                ],
+                                const SizedBox(height: 12),
+                                SizedBox(
+                                  width: double.infinity,
+                                  child: OutlinedButton(
+                                    onPressed: () {
+                                      final digits = controller.text.replaceFirst(RegExp(r'^0+'), '');
+                                      if (digits.isEmpty) {
+                                        setModalState(() {
+                                          errorMessage = "Please enter a phone number.";
+                                        });
+                                        return;
+                                      }
+                                      if (digits.length < 9 || digits.length > 12) {
+                                        setModalState(() {
+                                          errorMessage = "Phone number must be 9-12 digits after +62.";
+                                        });
+                                        return;
+                                      }
+                                      final phone = normalizePhone(digits);
+                                      if (phone == ref.read(currentUserProvider)) {
+                                        setModalState(() {
+                                          errorMessage = "You cannot message your own number.";
+                                        });
+                                        return;
+                                      }
+                                      Navigator.pop(sheetContext);
+                                      Navigator.push(
+                                        context,
+                                        MaterialPageRoute(
+                                          builder: (context) => ChatRoomScreen(phone: phone),
+                                        ),
+                                      );
+                                    },
+                                    style: OutlinedButton.styleFrom(
+                                      backgroundColor: AppColors.buttonSecondaryColor,
+                                      foregroundColor: AppColors.mainColor,
+                                      side: const BorderSide(color: AppColors.lineColor, width: 1.5),
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(32.0),
+                                      ),
+                                    ),
+                                    child: const Text(
+                                      "Start Chat",
+                                      style: TextStyle(fontWeight: FontWeight.bold),
+                                    ),
+                                  ),
                                 ),
-                              ),
+                              ],
                             ),
-                          ],
-                        ),
+                          );
+                        },
                       );
                     },
                   );
