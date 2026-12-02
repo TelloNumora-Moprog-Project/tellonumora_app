@@ -2,14 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:tellonumora_app/app_accents.dart';
 import 'package:tellonumora_app/screens/override_screens/profile_screen.dart';
 
-// Widget untuk satu baris riwayat panggilan
 class CallItem extends StatelessWidget {
+  final String name;     // Added name parameter
   final String number;
   final String type;
   final String date;
 
   const CallItem({
     super.key,
+    required this.name,
     required this.number,
     required this.type,
     required this.date,
@@ -25,37 +26,17 @@ class CallItem extends StatelessWidget {
         callIcon = Icons.call_received;
         iconColor = AppColors.mainColor;
         break;
-
       case "Outgoing":
         callIcon = Icons.call_made;
         iconColor = AppColors.mainColor;
         break;
-
       case "Missed":
+      case "Rejected":
+      case "Blocked":
+      case "Spam Call":
         callIcon = Icons.call_missed;
         iconColor = AppColors.dangerColor;
         break;
-
-      case "Rejected":
-        callIcon = Icons.call_end;
-        iconColor = AppColors.dangerColor;
-        break;
-
-      case "Blocked":
-        callIcon = Icons.block;
-        iconColor = AppColors.dangerColor;
-        break;
-
-      case "Voicemail":
-        callIcon = Icons.voicemail;
-        iconColor = AppColors.mainColor;
-        break;
-
-      case "Spam Call":
-        callIcon = Icons.warning_amber;
-        iconColor = AppColors.dangerColor;
-        break;
-
       default:
         callIcon = Icons.call;
         iconColor = AppColors.mainColor;
@@ -67,7 +48,10 @@ class CallItem extends StatelessWidget {
           onPressed: () {
             Navigator.push(
               context,
-              MaterialPageRoute(builder: (context) => const ProfileScreen()),
+              MaterialPageRoute(
+                // Passes the correct name and number to ProfileScreen
+                builder: (context) => ProfileScreen(name: name, number: number),
+              ),
             );
           },
           style: OutlinedButton.styleFrom(
@@ -87,13 +71,13 @@ class CallItem extends StatelessWidget {
             ),
             minVerticalPadding: 0,
             title: Text(
-              number,
-              style: TextStyle(
+              name, // Displays Contact Name as Title
+              style: const TextStyle(
                 fontWeight: FontWeight.bold,
                 color: AppColors.mainColor,
               ),
             ),
-            leading: Icon(
+            leading: const Icon(
               Icons.account_circle_outlined,
               color: AppColors.mainColor,
               size: 32,
@@ -101,13 +85,18 @@ class CallItem extends StatelessWidget {
             subtitle: Row(
               children: [
                 Icon(callIcon, size: 16, color: iconColor),
-                SizedBox(width: 4),
+                const SizedBox(width: 4),
                 Text(type, style: TextStyle(color: iconColor)),
+                const SizedBox(width: 8),
+                // Optional: show phone number next to call type if name is different
+                if (name != number) ...[
+                  Text('• $number', style: const TextStyle(color: AppColors.mainColor)),
+                ],
               ],
             ),
             trailing: Text(
               date,
-              style: TextStyle(
+              style: const TextStyle(
                 fontWeight: FontWeight.bold,
                 color: AppColors.mainColor,
               ),
