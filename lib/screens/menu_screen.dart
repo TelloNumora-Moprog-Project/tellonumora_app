@@ -17,6 +17,7 @@ class MenuScreen extends StatelessWidget {
           const SizedBox(height: 20),
           _buildSummaryCards(context),
           const SizedBox(height: 16),
+          // 6 Menu disatukan dalam satu Container kelompok utama
           _buildMenuGroup([
             _MenuItem(
               icon: Icons.notifications_none_outlined,
@@ -39,17 +40,14 @@ class MenuScreen extends StatelessWidget {
                 );
               },
             ),
-          ]),
-          const SizedBox(height: 16),
-          _buildMenuGroup([
             _MenuItem(
-              icon: Icons.widgets_outlined,
-              title: 'Shortcuts',
+              icon: Icons.star_outline_rounded,
+              title: 'Ratings and Reviews',
               onTap: () {},
             ),
             _MenuItem(
-              icon: Icons.check_circle_outline,
-              title: 'Spam SMS Protection',
+              icon: Icons.visibility_outlined,
+              title: 'Who Viewed my Profile',
               onTap: () {},
             ),
             _MenuItem(
@@ -76,8 +74,8 @@ class MenuScreen extends StatelessWidget {
               },
             ),
             _MenuItem(
-              icon: Icons.pie_chart_outline_rounded,
-              title: 'Usage Limits',
+              icon: Icons.logout_rounded,
+              title: 'Log Out',
               onTap: () {},
             ),
           ]),
