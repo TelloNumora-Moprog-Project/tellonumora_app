@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import '../app_accents.dart';
 import '../widgets/profile_widgets/profile_avatar.dart';
 import '../widgets/profile_widgets/tags_list_view.dart';
-import 'subscription_screen.dart';
+import 'override_screens/subscription_screen.dart';
 
 class MenuScreen extends StatelessWidget {
   const MenuScreen({super.key});
