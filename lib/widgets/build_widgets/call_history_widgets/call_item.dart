@@ -3,7 +3,7 @@ import 'package:tellonumora_app/app_accents.dart';
 import 'package:tellonumora_app/screens/override_screens/profile_screen.dart';
 
 class CallItem extends StatelessWidget {
-  final String name;     // Added name parameter
+  final String name; // Added name parameter
   final String number;
   final String type;
   final String date;
@@ -31,8 +31,17 @@ class CallItem extends StatelessWidget {
         iconColor = AppColors.mainColor;
         break;
       case "Missed":
+        callIcon = Icons.call_missed;
+        iconColor = AppColors.dangerColor;
+        break;
       case "Rejected":
+        callIcon = Icons.call_missed;
+        iconColor = AppColors.dangerColor;
+        break;
       case "Blocked":
+        callIcon = Icons.call_missed;
+        iconColor = AppColors.dangerColor;
+        break;
       case "Spam Call":
         callIcon = Icons.call_missed;
         iconColor = AppColors.dangerColor;
@@ -90,7 +99,10 @@ class CallItem extends StatelessWidget {
                 const SizedBox(width: 8),
                 // Optional: show phone number next to call type if name is different
                 if (name != number) ...[
-                  Text('• $number', style: const TextStyle(color: AppColors.mainColor)),
+                  Text(
+                    '• $number',
+                    style: const TextStyle(color: AppColors.mainColor),
+                  ),
                 ],
               ],
             ),

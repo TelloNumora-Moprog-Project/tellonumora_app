@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../../app_accents.dart';
 
 class TagChip extends StatelessWidget {
@@ -23,12 +24,9 @@ class TagChip extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 14.0, vertical: 8.0),
         decoration: BoxDecoration(
-          color: AppColors.elementBackgroundColor,
+          color: AppColors.buttonSecondaryColor,
           borderRadius: BorderRadius.circular(20.0),
-          border: Border.all(
-            color: AppColors.lineColor,
-            width: 1.5,
-          ),
+          border: Border.all(color: AppColors.lineColor, width: 1.5),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
@@ -44,17 +42,21 @@ class TagChip extends StatelessWidget {
             if (count != null) ...[
               const SizedBox(width: 6.0),
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 6.0, vertical: 2.0),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 6.0,
+                  vertical: 2.0,
+                ),
                 decoration: BoxDecoration(
-                  color: AppColors.buttonSecondaryColor,
+                  color: AppColors.buttonColor,
                   borderRadius: BorderRadius.circular(10.0),
+                  border: Border.all(color: AppColors.lineColor, width: 1.5),
                 ),
                 child: Text(
                   '$count',
                   style: const TextStyle(
                     fontSize: 11.0,
                     fontWeight: FontWeight.bold,
-                    color: AppColors.mainColor,
+                    color: AppColors.buttonTextColor,
                   ),
                 ),
               ),
