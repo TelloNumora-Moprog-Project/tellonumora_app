@@ -1,10 +1,10 @@
 import 'package:fast_contacts/fast_contacts.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:url_launcher/url_launcher.dart';
 import 'package:tellonumora_app/app_accents.dart';
 import 'package:tellonumora_app/providers/dialpad_provider.dart';
 import 'package:tellonumora_app/widgets/build_widgets/dialpad_widgets/dialpad_key.dart';
+import 'package:tellonumora_app/screens/override_screens/call_screen.dart';
 
 class DialpadScreen extends ConsumerWidget {
   const DialpadScreen({super.key});
@@ -45,22 +45,6 @@ class DialpadScreen extends ConsumerWidget {
     return null;
   }
 
-  Future<void> _callNumber(BuildContext context, String number) async {
-    final Uri uri = Uri(scheme: 'tel', path: number);
-    bool success = false;
-    try {
-      success = await launchUrl(uri);
-    } catch (e) {
-      success = false;
-    }
-
-    if (!success && context.mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Cannot call $number')),
-      );
-    }
-  }
-
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final number = ref.watch(dialedNumberProvider);
@@ -78,7 +62,12 @@ class DialpadScreen extends ConsumerWidget {
       ),
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.only(bottom: 40, left: 16, right: 16, top: 16),
+          padding: const EdgeInsets.only(
+            bottom: 40,
+            left: 16,
+            right: 16,
+            top: 16,
+          ),
           child: Column(
             children: [
               Container(
@@ -110,7 +99,9 @@ class DialpadScreen extends ConsumerWidget {
                     const SizedBox(height: 4),
                     Text(
                       contactName ??
-                          (number.isEmpty ? 'Type a number below' : 'Unknown number'),
+                          (number.isEmpty
+                              ? 'Type a number below'
+                              : 'Unknown number'),
                       style: TextStyle(
                         fontWeight: contactName != null
                             ? FontWeight.bold
@@ -155,7 +146,22 @@ class DialpadScreen extends ConsumerWidget {
                     child: OutlinedButton(
                       onPressed: number.isEmpty
                           ? null
-                          : () => _callNumber(context, number),
+                          : () {
+                              final resolvedName = contactName ?? '';
+                              final dialNumber = number;
+                              
+                              numberController.state = '';
+
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) => CallScreen(
+                                    name: resolvedName,
+                                    number: dialNumber,
+                                  ),
+                                ),
+                              );
+                            },
                       style: OutlinedButton.styleFrom(
                         shape: const CircleBorder(),
                         backgroundColor: AppColors.buttonColor,
@@ -179,8 +185,8 @@ class DialpadScreen extends ConsumerWidget {
                         onPressed: number.isEmpty
                             ? null
                             : () => numberController.update(
-                                  (state) => state.substring(0, state.length - 1),
-                                ),
+                                (state) => state.substring(0, state.length - 1),
+                              ),
                         icon: const Icon(Icons.backspace_outlined),
                         color: AppColors.mainColor,
                       ),

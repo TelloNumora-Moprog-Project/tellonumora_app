@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-
-// Screens
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:tellonumora_app/screens/home_screen.dart';
 import 'package:tellonumora_app/screens/menu_screen.dart';
 import 'package:tellonumora_app/screens/protection_screen.dart';
@@ -9,15 +8,34 @@ import 'package:tellonumora_app/screens/message_screen.dart';
 import 'package:tellonumora_app/widgets/essentials_widgets/navigation.dart';
 import 'package:tellonumora_app/screens/override_screens/dialpad_screen.dart';
 import 'package:tellonumora_app/screens/start_screen.dart';
-// Packages
 import 'package:tellonumora_app/app_accents.dart';
 
-void main() {
-  runApp(const ProviderScope(child: MyApp()));
+final initialPhoneProvider = Provider<String>((ref) => '');
+final initialNameProvider = Provider<String>((ref) => '');
+
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  final prefs = await SharedPreferences.getInstance();
+  final savedPhone = prefs.getString('saved_phone') ?? '';
+  final savedName = prefs.getString('saved_name') ?? '';
+  final isLoggedIn = savedPhone.isNotEmpty;
+
+  runApp(
+    ProviderScope(
+      overrides: [
+        initialPhoneProvider.overrideWithValue(savedPhone),
+        initialNameProvider.overrideWithValue(savedName),
+      ],
+      child: MyApp(isLoggedIn: isLoggedIn),
+    ),
+  );
 }
 
 class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+  final bool isLoggedIn;
+
+  const MyApp({super.key, required this.isLoggedIn});
 
   @override
   Widget build(BuildContext context) {
@@ -25,15 +43,15 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       title: 'TelloNumora',
       theme: ThemeData(
-        colorScheme: .fromSeed(seedColor: AppColors.mainColor),
+        colorScheme: ColorScheme.fromSeed(seedColor: AppColors.mainColor),
         fontFamily: 'Lato',
         appBarTheme: const AppBarTheme(
           backgroundColor: AppColors.backgroundColor,
-          scrolledUnderElevation: 0, // Applies globally
+          scrolledUnderElevation: 0,
         ),
         scaffoldBackgroundColor: AppColors.backgroundColor,
       ),
-      home: StartScreen(),
+      home: isLoggedIn ? const MainScreen() : const StartScreen(),
     );
   }
 }
