@@ -182,7 +182,7 @@ class MenuScreen extends StatelessWidget {
                 context: context,
                 backgroundColor: AppColors.widgetColor,
                 isScrollControlled: true,
-                builder: (context) => const SingleChildScrollView(
+                builder: (context) => SingleChildScrollView(
                   child: Padding(
                     padding: EdgeInsets.all(16.0),
                     child: Column(
@@ -190,7 +190,22 @@ class MenuScreen extends StatelessWidget {
                       children: [
                         TagsListView(),
                         SizedBox(height: 12),
-                        HiddenTagsContainer(), // <-- Panggil di sini untuk tes
+                        HiddenTagsContainer(),
+                        SizedBox(height: 12),
+                        SizedBox(
+                          width: double.infinity,
+                          child: FilledButton(
+                            onPressed: () => Navigator.pop(context),
+                            style: FilledButton.styleFrom(
+                              backgroundColor: AppColors.buttonColor,
+                              foregroundColor: AppColors.buttonTextColor,
+                            ),
+                            child: Text(
+                              'Close',
+                              style: TextStyle(fontWeight: FontWeight.bold),
+                            ),
+                          ),
+                        ),
                       ],
                     ),
                   ),
