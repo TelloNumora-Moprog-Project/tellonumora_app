@@ -41,7 +41,7 @@ class _ContactSearchState extends State<ContactSearch> {
       barTextStyle: WidgetStateProperty.all(
         TextStyle(color: AppColors.mainColor),
       ),
-      barBackgroundColor: WidgetStateProperty.all(AppColors.widgetColor),
+      barBackgroundColor: WidgetStateProperty.all(AppColors.buttonSecondaryColor),
       barShape: WidgetStateProperty.all(
         RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(20),

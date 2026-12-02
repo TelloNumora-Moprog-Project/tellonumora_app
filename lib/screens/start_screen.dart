@@ -11,11 +11,13 @@ class StartScreen extends StatefulWidget {
 }
 
 class _StartScreenState extends State<StartScreen> {
-  final TextEditingController controller = TextEditingController();
+  final TextEditingController controller1 = TextEditingController();
+  final TextEditingController controller2 = TextEditingController();
 
   @override
   void dispose() {
-    controller.dispose();
+    controller1.dispose();
+    controller2.dispose();
     super.dispose();
   }
 
@@ -77,7 +79,7 @@ class _StartScreenState extends State<StartScreen> {
                                 children: [
                                   SizedBox(height: 24),
                                   Text(
-                                    "Enter your phone number",
+                                    "Enter your details",
                                     style: TextStyle(
                                       fontWeight: FontWeight.bold,
                                       fontSize: 24,
@@ -85,7 +87,30 @@ class _StartScreenState extends State<StartScreen> {
                                   ),
                                   SizedBox(height: 12),
                                   TextField(
-                                    controller: controller,
+                                    controller: controller1,
+                                    keyboardType: TextInputType.text,
+                                    decoration: InputDecoration(
+                                      hintText: "Name",
+                                      hintStyle: TextStyle(
+                                        color: AppColors.unselectedColor,
+                                      ),
+                                      labelStyle: TextStyle(
+                                        color: AppColors.mainColor,
+                                      ),
+                                      filled: true,
+                                      fillColor: AppColors.buttonSecondaryColor,
+                                      border: OutlineInputBorder(
+                                        borderRadius: BorderRadius.circular(20),
+                                        borderSide: BorderSide(
+                                          color: AppColors.lineColor,
+                                          width: 1.5,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                  SizedBox(height: 6),
+                                  TextField(
+                                    controller: controller2,
                                     keyboardType: TextInputType.phone,
                                     decoration: InputDecoration(
                                       hintText: "Phone number",
@@ -122,12 +147,8 @@ class _StartScreenState extends State<StartScreen> {
                                       },
                                       style: OutlinedButton.styleFrom(
                                         backgroundColor:
-                                            AppColors.buttonSecondaryColor,
-                                        foregroundColor: AppColors.mainColor,
-                                        side: const BorderSide(
-                                          color: AppColors.lineColor,
-                                          width: 1.5,
-                                        ),
+                                            AppColors.buttonColor,
+                                        foregroundColor: AppColors.darkTextColor,
                                         shape: RoundedRectangleBorder(
                                           borderRadius: BorderRadius.circular(
                                             32.0,
