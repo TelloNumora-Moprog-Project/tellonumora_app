@@ -6,6 +6,7 @@ import '../widgets/profile_widgets/tags_list_view.dart';
 import 'override_screens/subscription_screen.dart';
 
 import 'package:tellonumora_app/screens/start_screen.dart';
+import '../widgets/profile_widgets/hidden_tags_container.dart';
 
 class MenuScreen extends StatelessWidget {
   const MenuScreen({super.key});
@@ -175,35 +176,21 @@ class MenuScreen extends StatelessWidget {
       children: [
         Expanded(
           child: InkWell(
+            // <-- KODE BARU DITARUH DI SINI
             onTap: () {
               showModalBottomSheet(
                 context: context,
                 backgroundColor: AppColors.widgetColor,
                 isScrollControlled: true,
-                builder: (context) => FractionallySizedBox(
-                  heightFactor: 0.5,
-                  child: Container(
-                    padding: const EdgeInsets.all(16),
+                builder: (context) => const SingleChildScrollView(
+                  child: Padding(
+                    padding: EdgeInsets.all(16.0),
                     child: Column(
+                      mainAxisSize: MainAxisSize.min,
                       children: [
-                        const Expanded(
-                          child: SingleChildScrollView(child: TagsListView()),
-                        ),
-                        const SizedBox(height: 12),
-                        SizedBox(
-                          width: double.infinity,
-                          child: FilledButton(
-                            onPressed: () => Navigator.pop(context),
-                            style: FilledButton.styleFrom(
-                              backgroundColor: AppColors.buttonColor,
-                              foregroundColor: AppColors.buttonTextColor,
-                            ),
-                            child: const Text(
-                              'Close',
-                              style: TextStyle(fontWeight: FontWeight.bold),
-                            ),
-                          ),
-                        ),
+                        TagsListView(),
+                        SizedBox(height: 12),
+                        HiddenTagsContainer(), // <-- Panggil di sini untuk tes
                       ],
                     ),
                   ),

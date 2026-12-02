@@ -2,15 +2,17 @@ import 'package:flutter/material.dart';
 import 'package:tellonumora_app/app_accents.dart';
 import 'package:lottie/lottie.dart';
 import 'package:tellonumora_app/main.dart';
+import 'package:tellonumora_app/providers/message_provider.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-class StartScreen extends StatefulWidget {
+class StartScreen extends ConsumerStatefulWidget {
   const StartScreen({super.key});
 
   @override
-  State<StartScreen> createState() => _StartScreenState();
+  ConsumerState<StartScreen> createState() => _StartScreenState();
 }
 
-class _StartScreenState extends State<StartScreen> {
+class _StartScreenState extends ConsumerState<StartScreen> {
   final TextEditingController controller1 = TextEditingController();
   final TextEditingController controller2 = TextEditingController();
 
@@ -136,6 +138,7 @@ class _StartScreenState extends State<StartScreen> {
                                     width: double.infinity,
                                     child: OutlinedButton(
                                       onPressed: () {
+                                        ref.read(currentUserProvider.notifier).setPhone(controller2.text);
                                         Navigator.pushAndRemoveUntil(
                                           context,
                                           MaterialPageRoute(

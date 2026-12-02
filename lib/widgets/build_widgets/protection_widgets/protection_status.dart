@@ -89,7 +89,13 @@ class ProtectionStatus extends ConsumerWidget {
           SizedBox(
             width: double.infinity,
             child: OutlinedButton(
-              onPressed: () {},
+              onPressed: () => {
+                showModalBottomSheet(
+                  context: context,
+                  showDragHandle: true,
+                  builder: (BuildContext context) => ProtectionToggle(protectionSettings: protectionSettings)
+                )
+              },
               style: OutlinedButton.styleFrom(
                 backgroundColor: AppColors.buttonSecondaryColor,
                 foregroundColor: AppColors.mainColor,
