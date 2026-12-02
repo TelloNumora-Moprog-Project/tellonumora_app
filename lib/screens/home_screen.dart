@@ -15,7 +15,7 @@ class HomeScreen extends StatelessWidget {
       padding: const EdgeInsets.only(left: 16.0, top: 16.0, right: 16.0),
       child: Column(
         children: [
-          const HomeSearch(),
+          const ContactSearch(),
           const SizedBox(height: 20),
           const Expanded(child: MainHome()),
         ],
