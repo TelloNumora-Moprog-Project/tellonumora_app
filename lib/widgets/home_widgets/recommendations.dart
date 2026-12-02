@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:tellonumora_app/app_accents.dart';
-import 'package:tellonumora_app/widgets/override_screens/recommended_screen.dart';
+import 'package:tellonumora_app/screens/override_screens/recommended_screen.dart';
+import 'package:tellonumora_app/screens/override_screens/profile_screen.dart';
 
 class Recommendations extends StatelessWidget {
   const Recommendations({super.key});
@@ -26,9 +27,9 @@ class Recommendations extends StatelessWidget {
             ),
           ),
           WidgetDividers.titleDivider,
-          _buildRecommendedContact("John Doe", "123-456-7890"),
-          _buildRecommendedContact("Jane Smith", "987-654-3210"),
-          _buildRecommendedContact("Alice Johnson", "555-555-5555"),
+          _buildRecommendedContact(context, "John Doe", "123-456-7890"),
+          _buildRecommendedContact(context, "Jane Smith", "987-654-3210"),
+          _buildRecommendedContact(context, "Alice Johnson", "555-555-5555"),
           WidgetDividers.bottomDivider,
           SizedBox(
             width: double.infinity,
@@ -57,11 +58,20 @@ class Recommendations extends StatelessWidget {
     );
   }
 
-  Widget _buildRecommendedContact(String contactName, String contactNumber) {
+  Widget _buildRecommendedContact(
+    BuildContext context,
+    String contactName,
+    String contactNumber,
+  ) {
     return Column(
       children: [
         OutlinedButton(
-          onPressed: () {},
+          onPressed: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: (context) => const ProfileScreen()),
+            );
+          },
           style: OutlinedButton.styleFrom(
             backgroundColor: AppColors.buttonSecondaryColor,
             foregroundColor: AppColors.mainColor,
@@ -85,8 +95,17 @@ class Recommendations extends StatelessWidget {
                 style: const TextStyle(color: Colors.white),
               ),
             ),
-            title: Text(contactName, style: const TextStyle(fontWeight: FontWeight.bold, color: AppColors.mainColor)),
-            subtitle: Text(contactNumber, style: const TextStyle(color: AppColors.mainColor)),
+            title: Text(
+              contactName,
+              style: const TextStyle(
+                fontWeight: FontWeight.bold,
+                color: AppColors.mainColor,
+              ),
+            ),
+            subtitle: Text(
+              contactNumber,
+              style: const TextStyle(color: AppColors.mainColor),
+            ),
           ),
         ),
         WidgetDividers.divider,

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:tellonumora_app/app_accents.dart';
+import 'package:tellonumora_app/screens/override_screens/profile_screen.dart';
 
 // Widget untuk satu baris riwayat panggilan
 class CallItem extends StatelessWidget {
@@ -48,7 +49,12 @@ class CallItem extends StatelessWidget {
     return Column(
       children: [
         OutlinedButton(
-          onPressed: () {},
+          onPressed: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: (context) => const ProfileScreen()),
+            );
+          },
           style: OutlinedButton.styleFrom(
             backgroundColor: AppColors.buttonSecondaryColor,
             foregroundColor: AppColors.mainColor,

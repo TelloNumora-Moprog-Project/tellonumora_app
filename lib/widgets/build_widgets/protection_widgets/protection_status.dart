@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tellonumora_app/app_accents.dart';
 import 'package:tellonumora_app/providers/protection_provider.dart';
-import 'package:tellonumora_app/widgets/protection_widgets/protection_toggle.dart';
+import 'package:tellonumora_app/widgets/build_widgets/protection_widgets/protection_toggle.dart';
 
 class ProtectionStatus extends ConsumerWidget {
   const ProtectionStatus({super.key});

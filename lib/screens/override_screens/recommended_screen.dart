@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:tellonumora_app/widgets/recommended_widgets/recommended_item.dart';
+import 'package:tellonumora_app/widgets/build_widgets/recommended_widgets/recommended_item.dart';
 
 class RecommendedScreen extends StatelessWidget {
   const RecommendedScreen({super.key});
@@ -25,7 +25,7 @@ class RecommendedScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: const Text(
-          'Your Contacts',
+          'RECOMMENDED CONTACTS',
           style: TextStyle(fontWeight: FontWeight.bold),
         ),
         centerTitle: true,
