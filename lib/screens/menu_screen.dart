@@ -32,17 +32,7 @@ class MenuScreen extends StatelessWidget {
             _MenuItem(
               icon: Icons.card_membership_outlined,
               title: 'Subscriptions',
-              onTap: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => const SubscriptionScreen(
-                      showProfileBlur: false,
-                      showPlans: true,
-                    ),
-                  ),
-                );
-              },
+              onTap: () {},
             ),
             _MenuItem(
               icon: Icons.star_outline_rounded,
@@ -52,17 +42,7 @@ class MenuScreen extends StatelessWidget {
             _MenuItem(
               icon: Icons.visibility_outlined,
               title: 'Who Viewed my Profile',
-              onTap: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => const SubscriptionScreen(
-                      showProfileBlur: true,
-                      showPlans: false,
-                    ),
-                  ),
-                );
-              },
+              onTap: () {},
             ),
             _MenuItem(
               icon: Icons.settings_outlined,
