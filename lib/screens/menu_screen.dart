@@ -14,6 +14,7 @@ import 'who_viewed_profile_screen.dart';
 
 import 'package:tellonumora_app/providers/message_provider.dart';
 import 'package:tellonumora_app/providers/tag_provider.dart';
+import 'package:tellonumora_app/providers/notification_provider.dart';
 
 class MenuScreen extends ConsumerWidget {
   const MenuScreen({super.key});
@@ -41,7 +42,7 @@ class MenuScreen extends ConsumerWidget {
             _MenuItem(
               icon: Icons.notifications_none_outlined,
               title: 'Notifications',
-              hasNotificationDot: true,
+              hasNotificationDot: ref.watch(unreadChatCountProvider) > 0,
               onTap: () {
                 Navigator.push(
                   context,
