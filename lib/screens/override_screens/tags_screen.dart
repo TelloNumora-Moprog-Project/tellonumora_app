@@ -1,42 +1,25 @@
 import 'package:flutter/material.dart';
 import 'package:tellonumora_app/app_accents.dart';
 import 'package:tellonumora_app/dummy/dummy_data.dart';
+import 'package:flutter/material.dart';
+import 'package:tellonumora_app/widgets/profile_widgets/phone_tags_wrap.dart';
+
 class TagsScreen extends StatelessWidget {
-  const TagsScreen({super.key});
+  final String phone;
+  final String title;
+
+  const TagsScreen({super.key, required this.phone, this.title = 'YOUR TAGS'});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text(
-          'YOUR TAGS',
-          style: TextStyle(fontWeight: FontWeight.bold),
-        ),
+        title: Text(title, style: const TextStyle(fontWeight: FontWeight.bold)),
         centerTitle: true,
       ),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
-        child: ClipRRect(
-          borderRadius: BorderRadius.circular(20.0),
-          child: Wrap(
-            spacing: 4,
-            runSpacing: 0,
-            children: tagList.map((tag) {
-              return Chip(
-                label: Text('#$tag'),
-                side: const BorderSide(color: AppColors.lineColor, width: 1.5),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(16),
-                ),
-                backgroundColor: AppColors.buttonSecondaryColor,
-                labelStyle: const TextStyle(
-                  color: AppColors.mainColor,
-                  fontWeight: FontWeight.bold,
-                ),
-              );
-            }).toList(),
-          ),
-        ),
+        child: SingleChildScrollView(child: PhoneTagsWrap(phone: phone)),
       ),
     );
   }

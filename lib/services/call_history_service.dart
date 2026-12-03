@@ -1,6 +1,7 @@
 import 'package:call_history/call_history.dart';
 import 'package:flutter/foundation.dart';
 import 'package:permission_handler/permission_handler.dart';
+import 'package:tellonumora_app/services/app_permissions.dart';
 
 class CallHistoryService {
   static final CallHistory _callHistory = CallHistory();
@@ -14,14 +15,11 @@ class CallHistoryService {
   }
 
   static Future<List<CallRecord>> _loadCallLogs() async {
-    PermissionStatus status = await Permission.phone.status;
-    if (!status.isGranted) {
-      status = await Permission.phone.request();
-      if (!status.isGranted) {
-        debugPrint('Call log permission not granted: $status');
-        _cachedFuture = null;
-        return [];
-      }
+    await AppPermissions.ensureRequested();
+    if (!await Permission.phone.isGranted) {
+      debugPrint('Call log permission not granted');
+      _cachedFuture = null;
+      return [];
     }
 
     try {

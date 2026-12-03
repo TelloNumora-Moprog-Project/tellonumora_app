@@ -1,13 +1,31 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tellonumora_app/app_accents.dart';
+import 'package:tellonumora_app/providers/protection_provider.dart';
 
-class Protection extends StatelessWidget {
+class Protection extends ConsumerWidget {
   const Protection({super.key});
-  
-  
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final protectionSettings = ref.watch(protectionProvider);
+    final protectionLevel = protectionSettings.getProtectionLevel();
+
+    Color barColor;
+    String status;
+
+    switch (protectionLevel) {
+      case 2:
+        barColor = Colors.yellow;
+        status = "Medium";
+      case 3:
+        barColor = Colors.green;
+        status = "High";
+      default:
+        barColor = Colors.red;
+        status = "Low";
+    }
+
     return Container(
       padding: const EdgeInsets.all(12.0),
       decoration: BoxDecoration(
@@ -29,7 +47,7 @@ class Protection extends StatelessWidget {
               fontSize: 20,
             ),
           ),
-          SizedBox(height: 15),
+          const SizedBox(height: 15),
           ClipRect(
             child: Align(
               heightFactor: 0.5,
@@ -43,8 +61,8 @@ class Protection extends StatelessWidget {
                     turns: -90 / 360,
                     duration: Duration.zero,
                     child: CircularProgressIndicator(
-                      value: .15,
-                      color: Colors.red,
+                      value: .50 * (protectionLevel / 3),
+                      color: barColor,
                       backgroundColor: const Color.fromARGB(255, 224, 224, 224),
                     ),
                   ),
@@ -53,16 +71,16 @@ class Protection extends StatelessWidget {
             ),
           ),
           Text(
-            "Low",
+            status,
             style: TextStyle(
               fontWeight: FontWeight.bold,
               fontSize: 20,
-              color: Colors.red,
+              color: barColor,
             ),
           ),
-          SizedBox(height: 10),
+          const SizedBox(height: 10),
           Text(
-            "Enable protection agains scam calls and messages.",
+            "Enable protection against scam calls and messages.",
             style: TextStyle(color: AppColors.darkTextColor),
           ),
         ],

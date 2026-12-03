@@ -1,34 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:tellonumora_app/app_accents.dart';
+import 'package:tellonumora_app/screens/override_screens/call_screen.dart';
+import 'package:tellonumora_app/screens/override_screens/chat_room_screen.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:tellonumora_app/providers/tag_provider.dart';
+import 'package:tellonumora_app/widgets/profile_widgets/phone_tags_wrap.dart';
+import 'package:tellonumora_app/screens/override_screens/tags_screen.dart';
 
-class ProfileScreen extends StatelessWidget {
+class ProfileScreen extends ConsumerWidget {
   final String name;
   final String number;
 
-  const ProfileScreen({
-    super.key,
-    required this.name,
-    required this.number,
-  });
-
-  static const tagList = [
-    'GOAT',
-    'SIGMA',
-    'Mr. Boring',
-    'Hello',
-    'Flutter',
-    'Dart',
-    'Doctor',
-    'Engineer',
-    'Developer',
-    'Designer',
-    'Artist',
-    'Musician',
-    'Athlete',
-  ];
+  const ProfileScreen({super.key, required this.name, required this.number});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final initials = name.isNotEmpty
         ? name.trim().split(' ').map((e) => e[0]).take(2).join().toUpperCase()
         : '?';
@@ -73,7 +59,15 @@ class ProfileScreen extends StatelessWidget {
                   children: [
                     Expanded(
                       child: OutlinedButton(
-                        onPressed: () {},
+                        onPressed: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) =>
+                                  CallScreen(name: name, number: number),
+                            ),
+                          );
+                        },
                         style: OutlinedButton.styleFrom(
                           backgroundColor: AppColors.buttonSecondaryColor,
                           foregroundColor: AppColors.mainColor,
@@ -112,7 +106,16 @@ class ProfileScreen extends StatelessWidget {
                     const SizedBox(width: 4),
                     Expanded(
                       child: OutlinedButton(
-                        onPressed: () {},
+                        onPressed: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              // Passes the correct phone number to ChatRoomScreen
+                              builder: (context) =>
+                                  ChatRoomScreen(phone: number),
+                            ),
+                          );
+                        },
                         style: OutlinedButton.styleFrom(
                           backgroundColor: AppColors.buttonSecondaryColor,
                           foregroundColor: AppColors.mainColor,
@@ -173,27 +176,7 @@ class ProfileScreen extends StatelessWidget {
                       ClipRect(
                         child: SizedBox(
                           height: 100,
-                          child: Wrap(
-                            spacing: 4,
-                            runSpacing: 0,
-                            children: tagList.map((tag) {
-                              return Chip(
-                                label: Text('#$tag'),
-                                side: const BorderSide(
-                                  color: AppColors.lineColor,
-                                  width: 1.5,
-                                ),
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(16),
-                                ),
-                                backgroundColor: AppColors.buttonSecondaryColor,
-                                labelStyle: const TextStyle(
-                                  color: AppColors.mainColor,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              );
-                            }).toList(),
-                          ),
+                          child: PhoneTagsWrap(phone: number),
                         ),
                       ),
                       SizedBox(
@@ -210,7 +193,15 @@ class ProfileScreen extends StatelessWidget {
                             ),
                           ),
                           child: const Text("SHOW ALL TAGS"),
-                          onPressed: () {},
+                          onPressed: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) =>
+                                    TagsScreen(phone: number, title: 'TAGS'),
+                              ),
+                            );
+                          },
                         ),
                       ),
                     ],
@@ -240,7 +231,42 @@ class ProfileScreen extends StatelessWidget {
                           ),
                           WidgetDividers.titleDivider,
                           OutlinedButton(
-                            onPressed: () {},
+                            onPressed: () async {
+                              final controller = TextEditingController();
+                              final label = await showDialog<String>(
+                                context: context,
+                                builder: (ctx) => AlertDialog(
+                                  title: const Text('Add a Tag'),
+                                  content: TextField(
+                                    controller: controller,
+                                    autofocus: true,
+                                    decoration: const InputDecoration(
+                                      prefixText: '#',
+                                      hintText: 'tag',
+                                    ),
+                                  ),
+                                  actions: [
+                                    TextButton(
+                                      onPressed: () => Navigator.pop(ctx),
+                                      child: const Text('Cancel'),
+                                    ),
+                                    TextButton(
+                                      onPressed: () =>
+                                          Navigator.pop(ctx, controller.text),
+                                      child: const Text('Add'),
+                                    ),
+                                  ],
+                                ),
+                              );
+                              if (label == null) return;
+
+                              final error = await addTag(ref, number, label);
+                              if (error != null && context.mounted) {
+                                ScaffoldMessenger.of(
+                                  context,
+                                ).showSnackBar(SnackBar(content: Text(error)));
+                              }
+                            },
                             style: OutlinedButton.styleFrom(
                               backgroundColor: AppColors.buttonSecondaryColor,
                               foregroundColor: AppColors.mainColor,

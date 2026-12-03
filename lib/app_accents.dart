@@ -13,7 +13,8 @@ class AppColors {
   static const Color hintTextColor = Color(0xFFC8E6C9);
   static const Color dangerColor = Color(0xFFD32F2F);  
   static const Color dangerLineColor = Color.fromARGB(255, 92, 20, 20);
-  static const Color dangerBackgroundColor = Color.fromRGBO(255, 238, 238, 1); 
+  static const Color dangerBackgroundColor = Color.fromRGBO(255, 238, 238, 1);
+  static const Color disabledButtonColor = Color.fromARGB(255, 110, 136, 110);
 
   static const Color backgroundColor = Colors.white;
 

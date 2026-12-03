@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../app_accents.dart';
 import '../widgets/profile_widgets/profile_avatar.dart';
@@ -6,20 +7,34 @@ import '../widgets/profile_widgets/tags_list_view.dart';
 import 'override_screens/subscription_screen.dart';
 
 import 'package:tellonumora_app/screens/start_screen.dart';
-import '../widgets/profile_widgets/hidden_tags_container.dart';
 
-class MenuScreen extends StatelessWidget {
+import 'notifications_screen.dart';
+import '../screens/ratings_review.dart';
+import 'who_viewed_profile_screen.dart';
+
+import 'package:tellonumora_app/providers/message_provider.dart';
+import 'package:tellonumora_app/providers/tag_provider.dart';
+
+class MenuScreen extends ConsumerWidget {
   const MenuScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      padding: const EdgeInsets.all(16.0),
-      child: Column(
+  Widget build(BuildContext context, WidgetRef ref) {
+    final userPhone = ref.watch(currentUserProvider);
+    final userName = ref.watch(currentUserNameProvider);
+
+    return SafeArea(
+      top: false,
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.all(16.0),
+        child: Column(
         children: [
-          const ProfileAvatarHeader(),
+          ProfileAvatarHeader(
+            name: userName.isNotEmpty ? userName : 'User Name',
+            phone: userPhone.isNotEmpty ? userPhone : 'Phone Number',
+          ),
           const SizedBox(height: 20),
-          _buildSummaryCards(context),
+          _buildSummaryCards(context, ref),
           const SizedBox(height: 16),
 
           _buildMenuGroup([
@@ -27,10 +42,17 @@ class MenuScreen extends StatelessWidget {
               icon: Icons.notifications_none_outlined,
               title: 'Notifications',
               hasNotificationDot: true,
-              onTap: () {},
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const NotificationsScreen(),
+                  ),
+                );
+              },
             ),
             _MenuItem(
-              icon: Icons.card_membership_outlined,
+              icon: Icons.bookmark_border_outlined,
               title: 'Subscriptions',
               onTap: () {
                 Navigator.push(
@@ -47,7 +69,14 @@ class MenuScreen extends StatelessWidget {
             _MenuItem(
               icon: Icons.star_outline_rounded,
               title: 'Ratings and Reviews',
-              onTap: () {},
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const RatingsReviewsScreen(),
+                  ),
+                );
+              },
             ),
             _MenuItem(
               icon: Icons.visibility_outlined,
@@ -77,21 +106,23 @@ class MenuScreen extends StatelessWidget {
                   context: context,
                   isScrollControlled: true,
                   builder: (BuildContext context) {
-                    return SizedBox(
-                      height: 250,
-                      width: double.infinity,
-                      child: Padding(
-                        padding: EdgeInsets.only(
-                          bottom: MediaQuery.of(context).viewInsets.bottom + 16,
-                          left: 16,
-                          right: 16,
-                          top: 16,
-                        ),
-                        child: Column(
-                          children: [
+                    return SafeArea(
+                      child: SingleChildScrollView(
+                        child: Padding(
+                          padding: EdgeInsets.only(
+                            bottom:
+                                MediaQuery.of(context).viewInsets.bottom + 16,
+                            left: 16,
+                            right: 16,
+                            top: 16,
+                          ),
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
                             SizedBox(height: 24),
                             Text(
                               "Are you sure you want to log out?",
+                              textAlign: TextAlign.center,
                               style: TextStyle(
                                 fontWeight: FontWeight.bold,
                                 fontSize: 24,
@@ -104,7 +135,17 @@ class MenuScreen extends StatelessWidget {
                                 SizedBox(
                                   width: double.infinity,
                                   child: OutlinedButton(
-                                    onPressed: () {
+                                    onPressed: () async {
+                                      await ref
+                                          .read(
+                                            currentUserNameProvider.notifier,
+                                          )
+                                          .clearName();
+                                      await ref
+                                          .read(currentUserProvider.notifier)
+                                          .clearPhone();
+
+                                      if (!context.mounted) return;
                                       Navigator.pushAndRemoveUntil(
                                         context,
                                         MaterialPageRoute(
@@ -179,6 +220,7 @@ class MenuScreen extends StatelessWidget {
                           ],
                         ),
                       ),
+                    ),
                     );
                   },
                 );
@@ -188,29 +230,43 @@ class MenuScreen extends StatelessWidget {
           const SizedBox(height: 24),
         ],
       ),
+      ),
     );
   }
 
-  Widget _buildSummaryCards(BuildContext context) {
+  Widget _buildSummaryCards(BuildContext context, WidgetRef ref) {
+    final myPhone = ref.watch(currentUserProvider);
+    final tagCount = ref.watch(tagCountProvider(myPhone));
     return Row(
       children: [
         Expanded(
           child: InkWell(
-            // <-- KODE BARU DITARUH DI SINI
             onTap: () {
               showModalBottomSheet(
                 context: context,
                 backgroundColor: AppColors.widgetColor,
                 isScrollControlled: true,
-                builder: (context) => SingleChildScrollView(
+                builder: (context) => SafeArea(
+                  child: SingleChildScrollView(
                   child: Padding(
                     padding: EdgeInsets.all(16.0),
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        TagsListView(),
-                        SizedBox(height: 12),
-                        HiddenTagsContainer(),
+                        Consumer(
+                          builder: (context, ref, _) {
+                            final rows =
+                                ref
+                                    .watch(tagsForPhoneProvider(myPhone))
+                                    .value ??
+                                <Map<String, Object?>>[];
+                            return TagsListView(
+                              tags: rows
+                                  .map((r) => Map<String, dynamic>.from(r))
+                                  .toList(),
+                            );
+                          },
+                        ),
                         SizedBox(height: 12),
                         SizedBox(
                           width: double.infinity,
@@ -229,33 +285,35 @@ class MenuScreen extends StatelessWidget {
                       ],
                     ),
                   ),
+                  ),
                 ),
               );
             },
             borderRadius: BorderRadius.circular(20),
             child: Container(
               height: 100,
-              padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 12),
+              padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 12),
               decoration: BoxDecoration(
                 color: AppColors.buttonColor,
                 borderRadius: BorderRadius.circular(20),
                 border: Border.all(color: AppColors.buttonColor, width: 1.5),
               ),
-              child: const Column(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Text(
-                    '#16',
-                    style: TextStyle(
+                    '#$tagCount',
+                    style: const TextStyle(
                       fontSize: 26,
                       fontWeight: FontWeight.bold,
                       color: AppColors.buttonTextColor,
                     ),
                   ),
-                  SizedBox(height: 4),
-                  Text(
+                  const SizedBox(height: 2),
+                  const Text(
                     'MY TAGS',
                     style: TextStyle(
-                      fontSize: 11,
+                      fontSize: 10,
                       fontWeight: FontWeight.bold,
                       letterSpacing: 0.5,
                       color: AppColors.buttonTextColor,
@@ -268,32 +326,46 @@ class MenuScreen extends StatelessWidget {
         ),
         const SizedBox(width: 12),
         Expanded(
-          child: Container(
-            height: 100,
-            padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 12),
-            decoration: BoxDecoration(
-              color: AppColors.buttonColor,
-              borderRadius: BorderRadius.circular(20),
-              border: Border.all(color: AppColors.buttonColor, width: 1.5),
-            ),
-            child: const Column(
-              children: [
-                Icon(
-                  Icons.bar_chart_rounded,
-                  size: 32,
-                  color: AppColors.buttonTextColor,
-                ),
-                SizedBox(height: 4),
-                Text(
-                  'MY PROFILE SUMMARY',
-                  style: TextStyle(
-                    fontSize: 10,
-                    fontWeight: FontWeight.bold,
-                    letterSpacing: 0.5,
-                    color: AppColors.buttonTextColor,
+          child: InkWell(
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => const SubscriptionScreen(
+                    showProfileBlur: true,
+                    showPlans: false,
                   ),
                 ),
-              ],
+              );
+            },
+            child: Container(
+              height: 100,
+              padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 12),
+              decoration: BoxDecoration(
+                color: AppColors.buttonColor,
+                borderRadius: BorderRadius.circular(20),
+                border: Border.all(color: AppColors.buttonColor, width: 1.5),
+              ),
+              child: const Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(
+                    Icons.bar_chart_rounded,
+                    size: 32,
+                    color: AppColors.buttonTextColor,
+                  ),
+                  SizedBox(height: 4),
+                  Text(
+                    'MY PROFILE SUMMARY',
+                    style: TextStyle(
+                      fontSize: 10,
+                      fontWeight: FontWeight.bold,
+                      letterSpacing: 0.5,
+                      color: AppColors.buttonTextColor,
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
         ),
