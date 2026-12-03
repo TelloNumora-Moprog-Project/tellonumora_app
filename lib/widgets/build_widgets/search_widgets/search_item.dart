@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:tellonumora_app/app_accents.dart';
 import 'package:tellonumora_app/screens/override_screens/profile_screen.dart';
 
-// Widget untuk satu baris riwayat panggilan
 class SearchedItem extends StatelessWidget {
   final String number;
   final String name;
@@ -26,7 +25,7 @@ class SearchedItem extends StatelessWidget {
           style: OutlinedButton.styleFrom(
             backgroundColor: AppColors.buttonSecondaryColor,
             foregroundColor: AppColors.mainColor,
-            side: const BorderSide(color: AppColors.lineColor, width: 1.5),
+            side: BorderSide(color: AppColors.lineColor, width: 1.5),
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(32.0),
             ),

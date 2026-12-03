@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tellonumora_app/app_accents.dart';
 import 'package:tellonumora_app/providers/message_provider.dart';
+import 'package:tellonumora_app/providers/user_provider.dart';
 import 'package:tellonumora_app/screens/override_screens/chat_room_screen.dart';
 import 'package:tellonumora_app/widgets/essentials_widgets/search.dart';
+import 'package:tellonumora_app/widgets/profile_widgets/user_avatar.dart';
 
 class MessageScreen extends StatelessWidget {
   const MessageScreen({super.key});
@@ -50,7 +51,7 @@ class _MainMessageState extends ConsumerState<MainMessage> {
         ),
         child: Column(
           children: [
-            const Text(
+            Text(
               "MESSAGES",
               style: TextStyle(
                 fontWeight: FontWeight.bold,
@@ -71,7 +72,7 @@ class _MainMessageState extends ConsumerState<MainMessage> {
                     showCheckmark: false,
                     selectedColor: AppColors.mainColor,
                     backgroundColor: AppColors.buttonSecondaryColor,
-                    side: const BorderSide(color: AppColors.lineColor, width: 1.5),
+                    side: BorderSide(color: AppColors.lineColor, width: 1.5),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(16),
                     ),
@@ -112,101 +113,12 @@ class _MainMessageState extends ConsumerState<MainMessage> {
                       final isUnread = item['is_unread'] as bool? ?? false;
                       final time = (item['timestamp'] as String).substring(11, 16);
 
-                      return Column(
-                        children: [
-                          OutlinedButton(
-                            onPressed: () {
-                              Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                  builder: (context) => ChatRoomScreen(phone: peer),
-                                ),
-                              );
-                            },
-                            style: OutlinedButton.styleFrom(
-                              backgroundColor: AppColors.buttonSecondaryColor,
-                              foregroundColor: AppColors.mainColor,
-                              side: const BorderSide(color: AppColors.lineColor, width: 1.5),
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(32.0),
-                              ),
-                              padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 0),
-                            ),
-                            child: ListTile(
-                              visualDensity: const VisualDensity(vertical: -3),
-                              contentPadding: const EdgeInsets.only(left: 16, right: 4),
-                              minVerticalPadding: 0,
-                              leading: const CircleAvatar(
-                                backgroundColor: AppColors.mainColor,
-                                child: Icon(Icons.person, color: Colors.white),
-                              ),
-                              title: Text(
-                                peer,
-                                overflow: TextOverflow.ellipsis,
-                                style: const TextStyle(
-                                  fontWeight: FontWeight.bold,
-                                  color: AppColors.mainColor,
-                                ),
-                              ),
-                              subtitle: Text(
-                                isMe ? 'You: $content' : content,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: TextStyle(
-                                  color: AppColors.mainColor,
-                                  fontWeight: isUnread ? FontWeight.bold : FontWeight.normal,
-                                ),
-                              ),
-                              trailing: Row(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  Column(
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    crossAxisAlignment: CrossAxisAlignment.end,
-                                    children: [
-                                      Text(
-                                        time,
-                                        style: const TextStyle(
-                                          fontWeight: FontWeight.bold,
-                                          color: AppColors.mainColor,
-                                          fontSize: 12,
-                                        ),
-                                      ),
-                                      if (isUnread) ...[
-                                        const SizedBox(height: 4),
-                                        Container(
-                                          width: 8,
-                                          height: 8,
-                                          decoration: const BoxDecoration(
-                                            color: AppColors.mainColor,
-                                            shape: BoxShape.circle,
-                                          ),
-                                        ),
-                                      ],
-                                    ],
-                                  ),
-                                  PopupMenuButton<String>(
-                                    icon: const Icon(
-                                      Icons.more_vert,
-                                      color: AppColors.mainColor,
-                                      size: 20,
-                                    ),
-                                    onSelected: (_) async {
-                                      await markConversationRead(ref, peer, isUnread);
-                                    },
-                                    itemBuilder: (context) => [
-                                      PopupMenuItem(
-                                        value: 'toggle',
-                                        child: Text(isUnread ? 'Mark as Read' : 'Mark as Unread'),
-                                      ),
-                                    ],
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
-                          WidgetDividers.divider,
-                        ],
+                      return _ConversationTile(
+                        peer: peer,
+                        content: content,
+                        isMe: isMe,
+                        isUnread: isUnread,
+                        time: time,
                       );
                     },
                   );
@@ -255,29 +167,19 @@ class _MainMessageState extends ConsumerState<MainMessage> {
                                 TextField(
                                   controller: controller,
                                   keyboardType: TextInputType.phone,
-                                  inputFormatters: [
-                                    FilteringTextInputFormatter.digitsOnly,
-                                    LengthLimitingTextInputFormatter(13),
-                                  ],
                                   onChanged: (_) {
                                     if (errorMessage != null) {
                                       setModalState(() => errorMessage = null);
                                     }
                                   },
                                   decoration: InputDecoration(
-                                    prefixText: '+62 ',
-                                    prefixStyle: const TextStyle(
-                                      color: AppColors.mainColor,
-                                      fontWeight: FontWeight.bold,
-                                      fontSize: 16,
-                                    ),
-                                    hintText: "81234567890",
-                                    hintStyle: const TextStyle(color: AppColors.unselectedColor),
+                                    hintText: "e.g. 0812-3456-7890",
+                                    hintStyle: TextStyle(color: AppColors.unselectedColor),
                                     filled: true,
                                     fillColor: AppColors.buttonSecondaryColor,
                                     border: OutlineInputBorder(
                                       borderRadius: BorderRadius.circular(20),
-                                      borderSide: const BorderSide(
+                                      borderSide: BorderSide(
                                         color: AppColors.lineColor,
                                         width: 1.5,
                                       ),
@@ -300,20 +202,13 @@ class _MainMessageState extends ConsumerState<MainMessage> {
                                   width: double.infinity,
                                   child: OutlinedButton(
                                     onPressed: () {
-                                      final digits = controller.text.replaceFirst(RegExp(r'^0+'), '');
-                                      if (digits.isEmpty) {
+                                      final phone = normalizePhone(controller.text);
+                                      if (phone.isEmpty) {
                                         setModalState(() {
                                           errorMessage = "Please enter a phone number.";
                                         });
                                         return;
                                       }
-                                      if (digits.length < 9 || digits.length > 12) {
-                                        setModalState(() {
-                                          errorMessage = "Phone number must be 9-12 digits after +62.";
-                                        });
-                                        return;
-                                      }
-                                      final phone = normalizePhone(digits);
                                       if (phone == ref.read(currentUserProvider)) {
                                         setModalState(() {
                                           errorMessage = "You cannot message your own number.";
@@ -331,7 +226,7 @@ class _MainMessageState extends ConsumerState<MainMessage> {
                                     style: OutlinedButton.styleFrom(
                                       backgroundColor: AppColors.buttonSecondaryColor,
                                       foregroundColor: AppColors.mainColor,
-                                      side: const BorderSide(color: AppColors.lineColor, width: 1.5),
+                                      side: BorderSide(color: AppColors.lineColor, width: 1.5),
                                       shape: RoundedRectangleBorder(
                                         borderRadius: BorderRadius.circular(32.0),
                                       ),
@@ -355,6 +250,122 @@ class _MainMessageState extends ConsumerState<MainMessage> {
           ],
         ),
       ),
+    );
+  }
+}
+
+class _ConversationTile extends ConsumerWidget {
+  final String peer;
+  final String content;
+  final bool isMe;
+  final bool isUnread;
+  final String time;
+
+  const _ConversationTile({
+    required this.peer,
+    required this.content,
+    required this.isMe,
+    required this.isUnread,
+    required this.time,
+  });
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final name = ref.watch(userNameProvider(peer)).value;
+    final displayName = (name != null && name.trim().isNotEmpty) ? name : peer;
+
+    return Column(
+      children: [
+        OutlinedButton(
+          onPressed: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => ChatRoomScreen(phone: peer),
+              ),
+            );
+          },
+          style: OutlinedButton.styleFrom(
+            backgroundColor: AppColors.buttonSecondaryColor,
+            foregroundColor: AppColors.mainColor,
+            side: BorderSide(color: AppColors.lineColor, width: 1.5),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(32.0),
+            ),
+            padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 0),
+          ),
+          child: ListTile(
+            visualDensity: const VisualDensity(vertical: -3),
+            contentPadding: const EdgeInsets.only(left: 16, right: 4),
+            minVerticalPadding: 0,
+            leading: UserAvatar(phone: peer),
+            title: Text(
+              displayName,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                fontWeight: FontWeight.bold,
+                color: AppColors.mainColor,
+              ),
+            ),
+            subtitle: Text(
+              isMe ? 'You: $content' : content,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                color: AppColors.mainColor,
+                fontWeight: isUnread ? FontWeight.bold : FontWeight.normal,
+              ),
+            ),
+            trailing: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    Text(
+                      time,
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        color: AppColors.mainColor,
+                        fontSize: 12,
+                      ),
+                    ),
+                    if (isUnread) ...[
+                      const SizedBox(height: 4),
+                      Container(
+                        width: 8,
+                        height: 8,
+                        decoration: BoxDecoration(
+                          color: AppColors.mainColor,
+                          shape: BoxShape.circle,
+                        ),
+                      ),
+                    ],
+                  ],
+                ),
+                PopupMenuButton<String>(
+                  icon: Icon(
+                    Icons.more_vert,
+                    color: AppColors.mainColor,
+                    size: 20,
+                  ),
+                  onSelected: (_) async {
+                    await markConversationRead(ref, peer, isUnread);
+                  },
+                  itemBuilder: (context) => [
+                    PopupMenuItem(
+                      value: 'toggle',
+                      child: Text(isUnread ? 'Mark as Read' : 'Mark as Unread'),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ),
+        WidgetDividers.divider,
+      ],
     );
   }
 }

@@ -27,7 +27,7 @@ class WhoViewedProfileScreen extends StatelessWidget {
             ),
             child: Row(
               children: [
-                const Icon(
+                Icon(
                   Icons.remove_red_eye_outlined,
                   color: AppColors.lineColor,
                   size: 28,
@@ -70,7 +70,7 @@ class WhoViewedProfileScreen extends StatelessWidget {
         children: [
           Row(
             children: [
-              const CircleAvatar(
+              CircleAvatar(
                 radius: 18,
                 backgroundColor: AppColors.lineColor,
                 child: Icon(Icons.person, color: Colors.black, size: 20),
@@ -78,7 +78,7 @@ class WhoViewedProfileScreen extends StatelessWidget {
               const SizedBox(width: 12),
               Text(
                 title,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.w600,
                   color: AppColors.lineColor,

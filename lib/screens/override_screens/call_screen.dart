@@ -64,7 +64,7 @@ class _CallScreenState extends State<CallScreen> {
                   Center(
                     child: Text(
                       widget.number,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 18,
                         color: AppColors.unselectedColor,
                       ),
@@ -87,7 +87,6 @@ class _CallScreenState extends State<CallScreen> {
                 ] else
                   const SizedBox(height: 80),
 
-                // Call controls remain the same...
                 Column(
                   children: [
                     Row(
@@ -107,7 +106,7 @@ class _CallScreenState extends State<CallScreen> {
                                 ? Colors.white
                                 : AppColors.mainColor,
                             fixedSize: const Size(72, 72),
-                            side: const BorderSide(
+                            side: BorderSide(
                               color: AppColors.lineColor,
                               width: 1.5,
                             ),
@@ -133,7 +132,7 @@ class _CallScreenState extends State<CallScreen> {
                                 ? Colors.white
                                 : AppColors.mainColor,
                             fixedSize: const Size(72, 72),
-                            side: const BorderSide(
+                            side: BorderSide(
                               color: AppColors.lineColor,
                               width: 1.5,
                             ),
@@ -159,7 +158,7 @@ class _CallScreenState extends State<CallScreen> {
                                 ? Colors.white
                                 : AppColors.mainColor,
                             fixedSize: const Size(72, 72),
-                            side: const BorderSide(
+                            side: BorderSide(
                               color: AppColors.lineColor,
                               width: 1.5,
                             ),
@@ -190,7 +189,7 @@ class _CallScreenState extends State<CallScreen> {
                             backgroundColor: AppColors.dangerBackgroundColor,
                             foregroundColor: AppColors.dangerLineColor,
                             fixedSize: const Size(72.0, 72.0),
-                            side: const BorderSide(
+                            side: BorderSide(
                               color: AppColors.dangerLineColor,
                               width: 1.5,
                             ),
@@ -235,7 +234,7 @@ class _CallScreenState extends State<CallScreen> {
       children: [
         Text(
           enteredDigits.isEmpty ? 'Keypad' : enteredDigits,
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: 24,
             fontWeight: FontWeight.bold,
             color: AppColors.mainColor,
@@ -259,7 +258,7 @@ class _CallScreenState extends State<CallScreen> {
               style: OutlinedButton.styleFrom(
                 backgroundColor: AppColors.widgetColor,
                 foregroundColor: AppColors.mainColor,
-                side: const BorderSide(color: AppColors.lineColor, width: 1.5),
+                side: BorderSide(color: AppColors.lineColor, width: 1.5),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(16),
                 ),

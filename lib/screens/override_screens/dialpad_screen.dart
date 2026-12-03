@@ -168,7 +168,7 @@ class DialpadScreen extends ConsumerWidget {
                         foregroundColor: AppColors.buttonTextColor,
                         disabledBackgroundColor: AppColors.widgetColor,
                         disabledForegroundColor: AppColors.unselectedColor,
-                        side: const BorderSide(
+                        side: BorderSide(
                           color: AppColors.lineColor,
                           width: 1.5,
                         ),

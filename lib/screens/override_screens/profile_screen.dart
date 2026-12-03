@@ -73,7 +73,7 @@ class ProfileScreen extends ConsumerWidget {
                         style: OutlinedButton.styleFrom(
                           backgroundColor: AppColors.buttonSecondaryColor,
                           foregroundColor: AppColors.mainColor,
-                          side: const BorderSide(
+                          side: BorderSide(
                             color: AppColors.lineColor,
                             width: 1.5,
                           ),
@@ -112,7 +112,6 @@ class ProfileScreen extends ConsumerWidget {
                           Navigator.push(
                             context,
                             MaterialPageRoute(
-                              // Passes the correct phone number to ChatRoomScreen
                               builder: (context) =>
                                   ChatRoomScreen(phone: number),
                             ),
@@ -121,7 +120,7 @@ class ProfileScreen extends ConsumerWidget {
                         style: OutlinedButton.styleFrom(
                           backgroundColor: AppColors.buttonSecondaryColor,
                           foregroundColor: AppColors.mainColor,
-                          side: const BorderSide(
+                          side: BorderSide(
                             color: AppColors.lineColor,
                             width: 1.5,
                           ),
@@ -272,7 +271,7 @@ class ProfileScreen extends ConsumerWidget {
                             style: OutlinedButton.styleFrom(
                               backgroundColor: AppColors.buttonSecondaryColor,
                               foregroundColor: AppColors.mainColor,
-                              side: const BorderSide(
+                              side: BorderSide(
                                 color: AppColors.lineColor,
                                 width: 1.5,
                               ),
@@ -309,7 +308,7 @@ class ProfileScreen extends ConsumerWidget {
                             style: OutlinedButton.styleFrom(
                               backgroundColor: AppColors.buttonSecondaryColor,
                               foregroundColor: AppColors.mainColor,
-                              side: const BorderSide(
+                              side: BorderSide(
                                 color: AppColors.lineColor,
                                 width: 1.5,
                               ),
@@ -367,7 +366,7 @@ class ProfileScreen extends ConsumerWidget {
                                     ),
                                     TextButton(
                                       onPressed: () => Navigator.pop(ctx, true),
-                                      child: const Text(
+                                      child: Text(
                                         'Block',
                                         style: TextStyle(
                                           color: AppColors.dangerColor,
@@ -391,7 +390,7 @@ class ProfileScreen extends ConsumerWidget {
                             style: OutlinedButton.styleFrom(
                               backgroundColor: AppColors.dangerBackgroundColor,
                               foregroundColor: AppColors.dangerColor,
-                              side: const BorderSide(
+                              side: BorderSide(
                                 color: AppColors.dangerLineColor,
                                 width: 1.5,
                               ),

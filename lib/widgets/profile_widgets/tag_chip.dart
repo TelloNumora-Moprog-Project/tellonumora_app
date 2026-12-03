@@ -33,7 +33,7 @@ class TagChip extends StatelessWidget {
           children: [
             Text(
               label,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 13.0,
                 fontWeight: FontWeight.w600,
                 color: AppColors.lineColor,
@@ -65,7 +65,7 @@ class TagChip extends StatelessWidget {
               const SizedBox(width: 6.0),
               GestureDetector(
                 onTap: onDelete,
-                child: const Icon(
+                child: Icon(
                   Icons.close_rounded,
                   size: 16.0,
                   color: AppColors.lineColor,

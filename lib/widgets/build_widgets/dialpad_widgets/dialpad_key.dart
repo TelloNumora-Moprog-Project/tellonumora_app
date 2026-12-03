@@ -23,7 +23,7 @@ class DialpadKey extends StatelessWidget {
           shape: const CircleBorder(),
           backgroundColor: AppColors.buttonSecondaryColor,
           foregroundColor: AppColors.mainColor,
-          side: const BorderSide(color: AppColors.lineColor, width: 1.5),
+          side: BorderSide(color: AppColors.lineColor, width: 1.5),
           padding: EdgeInsets.zero,
         ),
         child: Column(
@@ -31,7 +31,7 @@ class DialpadKey extends StatelessWidget {
           children: [
             Text(
               digit,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 26,
                 fontWeight: FontWeight.bold,
                 color: AppColors.mainColor,
@@ -40,7 +40,7 @@ class DialpadKey extends StatelessWidget {
             if (letters.isNotEmpty)
               Text(
                 letters,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 10,
                   letterSpacing: 1.5,
                   color: AppColors.mainColor,

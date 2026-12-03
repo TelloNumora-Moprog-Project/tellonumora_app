@@ -99,7 +99,7 @@ class ProtectionStatus extends ConsumerWidget {
               style: OutlinedButton.styleFrom(
                 backgroundColor: AppColors.buttonSecondaryColor,
                 foregroundColor: AppColors.mainColor,
-                side: const BorderSide(color: AppColors.lineColor, width: 1.5),
+                side: BorderSide(color: AppColors.lineColor, width: 1.5),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(32.0),
                 ),

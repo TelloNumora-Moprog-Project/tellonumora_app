@@ -32,14 +32,14 @@ class _ContactSearchState extends State<ContactSearch> {
             isFullScreen: false,
             searchController: controller,
             barHintText: 'Search Contacts',
-            barLeading: const Icon(Icons.search, color: AppColors.mainColor),
+            barLeading: Icon(Icons.search, color: AppColors.mainColor),
             barBackgroundColor: WidgetStateProperty.all(
               AppColors.buttonSecondaryColor,
             ),
             barShape: WidgetStateProperty.all(
               RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(20),
-                side: const BorderSide(color: AppColors.lineColor, width: 1.5),
+                side: BorderSide(color: AppColors.lineColor, width: 1.5),
               ),
             ),
             viewBuilder: (_) =>
@@ -62,7 +62,7 @@ class _ContactSearchState extends State<ContactSearch> {
         return SearchAnchor.bar(
           isFullScreen: false,
           searchController: controller,
-          barLeading: const Icon(Icons.search, color: AppColors.mainColor),
+          barLeading: Icon(Icons.search, color: AppColors.mainColor),
           barHintText: 'Search Contacts',
           barHintStyle: WidgetStateProperty.all(
             TextStyle(color: AppColors.unselectedColor),
@@ -76,12 +76,12 @@ class _ContactSearchState extends State<ContactSearch> {
           barShape: WidgetStateProperty.all(
             RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(20),
-              side: const BorderSide(color: AppColors.lineColor, width: 1.5),
+              side: BorderSide(color: AppColors.lineColor, width: 1.5),
             ),
           ),
           barTrailing: <Widget>[
             IconButton(
-              icon: const Icon(
+              icon: Icon(
                 Icons.contact_phone_outlined,
                 color: AppColors.mainColor,
               ),
@@ -95,7 +95,7 @@ class _ContactSearchState extends State<ContactSearch> {
               },
             ),
           ],
-          viewLeading: const Padding(
+          viewLeading: Padding(
             padding: EdgeInsets.only(left: 16.0, right: 8.0),
             child: Icon(Icons.search, color: AppColors.mainColor),
           ),
@@ -103,13 +103,13 @@ class _ContactSearchState extends State<ContactSearch> {
           viewBackgroundColor: AppColors.widgetColor,
           viewShape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(20),
-            side: const BorderSide(color: AppColors.lineColor, width: 1.5),
+            side: BorderSide(color: AppColors.lineColor, width: 1.5),
           ),
           viewHeaderHintStyle: TextStyle(color: AppColors.mainColor),
           viewHeaderTextStyle: TextStyle(color: AppColors.mainColor),
           viewTrailing: <Widget>[
             IconButton(
-              icon: const Icon(
+              icon: Icon(
                 Icons.contact_phone_outlined,
                 color: AppColors.mainColor,
               ),

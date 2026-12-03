@@ -1,10 +1,11 @@
-import 'dart:io';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 import '../../app_accents.dart';
+import '../../providers/message_provider.dart';
+import '../../providers/user_provider.dart';
 
-class ProfileAvatarHeader extends StatefulWidget {
+class ProfileAvatarHeader extends ConsumerStatefulWidget {
   final String name;
   final String phone;
 
@@ -15,29 +16,12 @@ class ProfileAvatarHeader extends StatefulWidget {
   });
 
   @override
-  State<ProfileAvatarHeader> createState() => _ProfileAvatarHeaderState();
+  ConsumerState<ProfileAvatarHeader> createState() =>
+      _ProfileAvatarHeaderState();
 }
 
-class _ProfileAvatarHeaderState extends State<ProfileAvatarHeader> {
-  static const String _avatarPathKey = 'profile_avatar_path';
-  File? _avatarImage;
+class _ProfileAvatarHeaderState extends ConsumerState<ProfileAvatarHeader> {
   final ImagePicker _picker = ImagePicker();
-
-  @override
-  void initState() {
-    super.initState();
-    _loadSavedAvatar();
-  }
-
-  Future<void> _loadSavedAvatar() async {
-    final prefs = await SharedPreferences.getInstance();
-    final savedPath = prefs.getString(_avatarPathKey);
-    if (savedPath != null && File(savedPath).existsSync()) {
-      setState(() {
-        _avatarImage = File(savedPath);
-      });
-    }
-  }
 
   Future<void> _pickImage(ImageSource source) async {
     try {
@@ -48,13 +32,10 @@ class _ProfileAvatarHeaderState extends State<ProfileAvatarHeader> {
         imageQuality: 85,
       );
 
-      if (pickedFile != null) {
-        final prefs = await SharedPreferences.getInstance();
-        await prefs.setString(_avatarPathKey, pickedFile.path);
-        setState(() {
-          _avatarImage = File(pickedFile.path);
-        });
-      }
+      if (pickedFile == null) return;
+
+      final bytes = await pickedFile.readAsBytes();
+      await saveProfilePicture(ref, bytes);
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
@@ -64,14 +45,17 @@ class _ProfileAvatarHeaderState extends State<ProfileAvatarHeader> {
   }
 
   Future<void> _removeAvatar() async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.remove(_avatarPathKey);
-    setState(() {
-      _avatarImage = null;
-    });
+    try {
+      await saveProfilePicture(ref, null);
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Gagal menghapus foto: $e')),
+      );
+    }
   }
 
-  void _showImageSourceOptions() {
+  void _showImageSourceOptions(bool hasPhoto) {
     showModalBottomSheet(
       context: context,
       shape: const RoundedRectangleBorder(
@@ -97,7 +81,7 @@ class _ProfileAvatarHeaderState extends State<ProfileAvatarHeader> {
                   _pickImage(ImageSource.camera);
                 },
               ),
-              if (_avatarImage != null)
+              if (hasPhoto)
                 ListTile(
                   leading: const Icon(Icons.delete, color: Colors.red),
                   title: const Text(
@@ -118,11 +102,15 @@ class _ProfileAvatarHeaderState extends State<ProfileAvatarHeader> {
 
   @override
   Widget build(BuildContext context) {
+    final myPhone = ref.watch(currentUserProvider);
+    final avatarBytes = ref.watch(profilePictureProvider(myPhone)).value;
+    final hasPhoto = avatarBytes != null;
+
     return Center(
       child: Column(
         children: [
           GestureDetector(
-            onTap: _showImageSourceOptions,
+            onTap: () => _showImageSourceOptions(hasPhoto),
             child: Stack(
               alignment: Alignment.bottomRight,
               children: [
@@ -130,9 +118,9 @@ class _ProfileAvatarHeaderState extends State<ProfileAvatarHeader> {
                   radius: 50,
                   backgroundColor: AppColors.buttonSecondaryColor,
                   backgroundImage:
-                      _avatarImage != null ? FileImage(_avatarImage!) : null,
-                  child: _avatarImage == null
-                      ? const Icon(
+                      avatarBytes != null ? MemoryImage(avatarBytes) : null,
+                  child: !hasPhoto
+                      ? Icon(
                           Icons.person,
                           size: 55,
                           color: AppColors.mainColor,
@@ -141,7 +129,7 @@ class _ProfileAvatarHeaderState extends State<ProfileAvatarHeader> {
                 ),
                 Container(
                   padding: const EdgeInsets.all(6),
-                  decoration: const BoxDecoration(
+                  decoration: BoxDecoration(
                     color: AppColors.mainColor,
                     shape: BoxShape.circle,
                   ),
@@ -157,7 +145,7 @@ class _ProfileAvatarHeaderState extends State<ProfileAvatarHeader> {
           const SizedBox(height: 12),
           Text(
             widget.name,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 20,
               fontWeight: FontWeight.bold,
               color: AppColors.mainColor,

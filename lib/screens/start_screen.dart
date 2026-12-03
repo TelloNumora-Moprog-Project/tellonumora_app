@@ -1,27 +1,13 @@
 import 'package:flutter/material.dart';
-import 'package:tellonumora_app/app_accents.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lottie/lottie.dart';
+import 'package:tellonumora_app/app_accents.dart';
 import 'package:tellonumora_app/main.dart';
 import 'package:tellonumora_app/providers/message_provider.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:tellonumora_app/providers/user_provider.dart';
 
-class StartScreen extends ConsumerStatefulWidget {
+class StartScreen extends StatelessWidget {
   const StartScreen({super.key});
-
-  @override
-  ConsumerState<StartScreen> createState() => _StartScreenState();
-}
-
-class _StartScreenState extends ConsumerState<StartScreen> {
-  final TextEditingController controller1 = TextEditingController();
-  final TextEditingController controller2 = TextEditingController();
-
-  @override
-  void dispose() {
-    controller1.dispose();
-    controller2.dispose();
-    super.dispose();
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -66,192 +52,14 @@ class _StartScreenState extends ConsumerState<StartScreen> {
                         showModalBottomSheet(
                           context: context,
                           isScrollControlled: true,
-                          builder: (BuildContext context) {
-                            String? errorMessage;
-
-                            return StatefulBuilder(
-                              builder:
-                                  (
-                                    BuildContext context,
-                                    StateSetter setModalState,
-                                  ) {
-                                    return Padding(
-                                      padding: EdgeInsets.only(
-                                        bottom:
-                                            MediaQuery.of(context)
-                                                .viewInsets
-                                                .bottom +
-                                            16,
-                                        left: 16,
-                                        right: 16,
-                                        top: 16,
-                                      ),
-                                      child: Column(
-                                        mainAxisSize: MainAxisSize.min,
-                                        children: [
-                                          const SizedBox(height: 24),
-                                          const Text(
-                                            "Enter your details",
-                                            style: TextStyle(
-                                              fontWeight: FontWeight.bold,
-                                              fontSize: 24,
-                                            ),
-                                          ),
-                                          const SizedBox(height: 12),
-                                          TextField(
-                                            controller: controller1,
-                                            keyboardType: TextInputType.text,
-                                            onChanged: (_) {
-                                              if (errorMessage != null) {
-                                                setModalState(
-                                                  () => errorMessage = null,
-                                                );
-                                              }
-                                            },
-                                            decoration: InputDecoration(
-                                              hintText: "Name",
-                                              hintStyle: TextStyle(
-                                                color:
-                                                    AppColors.unselectedColor,
-                                              ),
-                                              filled: true,
-                                              fillColor: AppColors
-                                                  .buttonSecondaryColor,
-                                              border: OutlineInputBorder(
-                                                borderRadius:
-                                                    BorderRadius.circular(20),
-                                                borderSide: const BorderSide(
-                                                  color: AppColors.lineColor,
-                                                  width: 1.5,
-                                                ),
-                                              ),
-                                            ),
-                                          ),
-                                          const SizedBox(height: 6),
-                                          TextField(
-                                            controller: controller2,
-                                            keyboardType: TextInputType.phone,
-                                            onChanged: (_) {
-                                              if (errorMessage != null) {
-                                                setModalState(
-                                                  () => errorMessage = null,
-                                                );
-                                              }
-                                            },
-                                            decoration: InputDecoration(
-                                              hintText: "Phone number",
-                                              hintStyle: TextStyle(
-                                                color:
-                                                    AppColors.unselectedColor,
-                                              ),
-                                              filled: true,
-                                              fillColor: AppColors
-                                                  .buttonSecondaryColor,
-                                              border: OutlineInputBorder(
-                                                borderRadius:
-                                                    BorderRadius.circular(20),
-                                                borderSide: const BorderSide(
-                                                  color: AppColors.lineColor,
-                                                  width: 1.5,
-                                                ),
-                                              ),
-                                            ),
-                                          ),
-                                          if (errorMessage != null) ...[
-                                            const SizedBox(height: 8),
-                                            Text(
-                                              errorMessage!,
-                                              style: const TextStyle(
-                                                color: Colors.redAccent,
-                                                fontSize: 13,
-                                                fontWeight: FontWeight.w600,
-                                              ),
-                                            ),
-                                          ],
-                                          const SizedBox(height: 12),
-                                          SizedBox(
-                                            width: double.infinity,
-                                            child: OutlinedButton(
-                                              onPressed: () async {
-                                                final name = controller1.text
-                                                    .trim();
-                                                final phone = controller2.text
-                                                    .trim();
-
-                                                if (name.isEmpty) {
-                                                  setModalState(() {
-                                                    errorMessage = "Please enter your name to continue.";
-                                                  });
-                                                  return;
-                                                }
-                                                if (phone.isEmpty) {
-                                                  setModalState(() {
-                                                    errorMessage = "Please enter your phone number to continue.";
-                                                  });
-                                                  return;
-                                                }
-
-                                                await ref
-                                                    .read(
-                                                      currentUserNameProvider
-                                                          .notifier,
-                                                    )
-                                                    .setName(name);
-                                                await ref
-                                                    .read(
-                                                      currentUserProvider
-                                                          .notifier,
-                                                    )
-                                                    .setPhone(phone);
-
-                                                if (!context.mounted) return;
-                                                Navigator.pushAndRemoveUntil(
-                                                  context,
-                                                  MaterialPageRoute(
-                                                    builder: (context) =>
-                                                        const MainScreen(),
-                                                  ),
-                                                  (Route<dynamic> route) =>
-                                                      false,
-                                                );
-                                              },
-                                              style: OutlinedButton.styleFrom(
-                                                backgroundColor:
-                                                    AppColors.buttonColor,
-                                                foregroundColor:
-                                                    AppColors.darkTextColor,
-                                                shape: RoundedRectangleBorder(
-                                                  borderRadius:
-                                                      BorderRadius.circular(
-                                                        32.0,
-                                                      ),
-                                                ),
-                                                padding:
-                                                    const EdgeInsets.symmetric(
-                                                      horizontal: 4,
-                                                      vertical: 0,
-                                                    ),
-                                              ),
-                                              child: const Text(
-                                                "Confirm",
-                                                style: TextStyle(
-                                                  fontWeight: FontWeight.bold,
-                                                ),
-                                              ),
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                    );
-                                  },
-                            );
-                          },
+                          builder: (BuildContext context) =>
+                              const _SignInSheet(),
                         );
                       },
                       style: OutlinedButton.styleFrom(
                         backgroundColor: AppColors.buttonSecondaryColor,
                         foregroundColor: AppColors.mainColor,
-                        side: const BorderSide(
+                        side: BorderSide(
                           color: AppColors.lineColor,
                           width: 1.5,
                         ),
@@ -273,6 +81,215 @@ class _StartScreenState extends ConsumerState<StartScreen> {
               ),
             ),
           ),
+        ),
+      ),
+    );
+  }
+}
+
+class _SignInSheet extends ConsumerStatefulWidget {
+  const _SignInSheet();
+
+  @override
+  ConsumerState<_SignInSheet> createState() => _SignInSheetState();
+}
+
+class _SignInSheetState extends ConsumerState<_SignInSheet> {
+  final TextEditingController _phoneController = TextEditingController();
+  final TextEditingController _nameController = TextEditingController();
+
+  bool _needsName = false;
+  bool _loading = false;
+  String? _error;
+
+  @override
+  void dispose() {
+    _phoneController.dispose();
+    _nameController.dispose();
+    super.dispose();
+  }
+
+  InputDecoration _decoration(String hint) {
+    return InputDecoration(
+      hintText: hint,
+      hintStyle: TextStyle(color: AppColors.unselectedColor),
+      filled: true,
+      fillColor: AppColors.buttonSecondaryColor,
+      border: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(20),
+        borderSide: BorderSide(color: AppColors.lineColor, width: 1.5),
+      ),
+    );
+  }
+
+  Future<void> _submit() async {
+    if (_loading) return;
+
+    final rawPhone = _phoneController.text.trim();
+    final phoneError = validatePhoneInput(rawPhone);
+    if (phoneError != null) {
+      setState(() => _error = phoneError);
+      return;
+    }
+    final phone = normalizePhone(rawPhone);
+
+    try {
+      if (_needsName) {
+        final name = _nameController.text.trim();
+        if (name.isEmpty) {
+          setState(() => _error = "Please enter your name to continue.");
+          return;
+        }
+        setState(() => _loading = true);
+        await registerUser(ref, phone, name);
+        await _signIn(phone, name);
+        return;
+      }
+
+      setState(() => _loading = true);
+      final savedName = await findRegisteredName(ref, phone);
+      if (!mounted) return;
+
+      if (savedName != null) {
+        await _signIn(phone, savedName);
+      } else {
+        setState(() {
+          _loading = false;
+          _needsName = true;
+          _error = null;
+        });
+      }
+    } catch (_) {
+      if (!mounted) return;
+      setState(() {
+        _loading = false;
+        _error = "Something went wrong. Please try again.";
+      });
+    }
+  }
+
+  Future<void> _signIn(String phone, String name) async {
+    await ref.read(currentUserNameProvider.notifier).setName(name);
+    await ref.read(currentUserProvider.notifier).setPhone(phone);
+
+    if (!mounted) return;
+    Navigator.pushAndRemoveUntil(
+      context,
+      MaterialPageRoute(builder: (context) => const MainScreen()),
+      (Route<dynamic> route) => false,
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return SafeArea(
+      child: SingleChildScrollView(
+        padding: EdgeInsets.only(
+          bottom: MediaQuery.of(context).viewInsets.bottom + 16,
+          left: 16,
+          right: 16,
+          top: 16,
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const SizedBox(height: 24),
+            Text(
+              _needsName ? "Create your profile" : "Enter your phone number",
+              textAlign: TextAlign.center,
+              style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 24),
+            ),
+            const SizedBox(height: 12),
+            TextField(
+              controller: _phoneController,
+              keyboardType: TextInputType.phone,
+              enabled: !_loading,
+              textInputAction: _needsName
+                  ? TextInputAction.next
+                  : TextInputAction.done,
+              onSubmitted: _needsName ? null : (_) => _submit(),
+              onChanged: (_) {
+                if (_error != null || _needsName) {
+                  setState(() {
+                    _error = null;
+                    _needsName = false;
+                  });
+                }
+              },
+              decoration: _decoration("Phone number"),
+            ),
+            if (_needsName) ...[
+              const SizedBox(height: 10),
+              Text(
+                "This number hasn't been used before. "
+                "Please enter your name to create your profile.",
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 13,
+                  color: AppColors.unselectedColor,
+                ),
+              ),
+              const SizedBox(height: 10),
+              TextField(
+                controller: _nameController,
+                autofocus: true,
+                enabled: !_loading,
+                keyboardType: TextInputType.name,
+                textCapitalization: TextCapitalization.words,
+                textInputAction: TextInputAction.done,
+                onSubmitted: (_) => _submit(),
+                onChanged: (_) {
+                  if (_error != null) setState(() => _error = null);
+                },
+                decoration: _decoration("Name"),
+              ),
+            ],
+            if (_error != null) ...[
+              const SizedBox(height: 8),
+              Text(
+                _error!,
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  color: Colors.redAccent,
+                  fontSize: 13,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ],
+            const SizedBox(height: 12),
+            SizedBox(
+              width: double.infinity,
+              child: OutlinedButton(
+                onPressed: _loading ? null : _submit,
+                style: OutlinedButton.styleFrom(
+                  backgroundColor: AppColors.buttonColor,
+                  foregroundColor: AppColors.darkTextColor,
+                  disabledBackgroundColor: AppColors.disabledButtonColor,
+                  disabledForegroundColor: AppColors.darkTextColor,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(32.0),
+                  ),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 4,
+                    vertical: 0,
+                  ),
+                ),
+                child: _loading
+                    ? const SizedBox(
+                        height: 18,
+                        width: 18,
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2,
+                          color: Colors.white,
+                        ),
+                      )
+                    : Text(
+                        _needsName ? "Confirm" : "Continue",
+                        style: const TextStyle(fontWeight: FontWeight.bold),
+                      ),
+              ),
+            ),
+          ],
         ),
       ),
     );

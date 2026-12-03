@@ -29,7 +29,7 @@ class TagsListView extends StatelessWidget {
         children: [
           Text(
             'Total: ${tags.length}',
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 16.0,
               fontWeight: FontWeight.w600,
               color: AppColors.lineColor,

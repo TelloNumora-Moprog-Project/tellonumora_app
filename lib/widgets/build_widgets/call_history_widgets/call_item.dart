@@ -3,7 +3,7 @@ import 'package:tellonumora_app/app_accents.dart';
 import 'package:tellonumora_app/screens/override_screens/profile_screen.dart';
 
 class CallItem extends StatelessWidget {
-  final String name; // Added name parameter
+  final String name;
   final String number;
   final String type;
   final String date;
@@ -58,7 +58,6 @@ class CallItem extends StatelessWidget {
             Navigator.push(
               context,
               MaterialPageRoute(
-                // Passes the correct name and number to ProfileScreen
                 builder: (context) => ProfileScreen(name: name, number: number),
               ),
             );
@@ -66,7 +65,7 @@ class CallItem extends StatelessWidget {
           style: OutlinedButton.styleFrom(
             backgroundColor: AppColors.buttonSecondaryColor,
             foregroundColor: AppColors.mainColor,
-            side: const BorderSide(color: AppColors.lineColor, width: 1.5),
+            side: BorderSide(color: AppColors.lineColor, width: 1.5),
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(32.0),
             ),
@@ -80,13 +79,13 @@ class CallItem extends StatelessWidget {
             ),
             minVerticalPadding: 0,
             title: Text(
-              name, // Displays Contact Name as Title
-              style: const TextStyle(
+              name,
+              style: TextStyle(
                 fontWeight: FontWeight.bold,
                 color: AppColors.mainColor,
               ),
             ),
-            leading: const Icon(
+            leading: Icon(
               Icons.account_circle_outlined,
               color: AppColors.mainColor,
               size: 32,
@@ -97,18 +96,17 @@ class CallItem extends StatelessWidget {
                 const SizedBox(width: 4),
                 Text(type, style: TextStyle(color: iconColor)),
                 const SizedBox(width: 8),
-                // Optional: show phone number next to call type if name is different
                 if (name != number) ...[
                   Text(
                     '• $number',
-                    style: const TextStyle(color: AppColors.mainColor),
+                    style: TextStyle(color: AppColors.mainColor),
                   ),
                 ],
               ],
             ),
             trailing: Text(
               date,
-              style: const TextStyle(
+              style: TextStyle(
                 fontWeight: FontWeight.bold,
                 color: AppColors.mainColor,
               ),

@@ -3,14 +3,10 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:tellonumora_app/core/database.dart';
 
 String normalizePhone(String raw) {
-  var d = raw.replaceAll(RegExp(r'\D'), '');
-  if (d.startsWith('62') && d.length >= 11) d = d.substring(2);
-  d = d.replaceFirst(RegExp(r'^0+'), '');
-  if (d.isEmpty) return '';
-  if (d.length > 12) d = d.substring(0, 12);
-  if (d.length > 8) return '+62 ${d.substring(0, 4)}-${d.substring(4, 8)}-${d.substring(8)}';
-  if (d.length > 4) return '+62 ${d.substring(0, 4)}-${d.substring(4)}';
-  return '+62 $d';
+  final trimmed = raw.trim();
+  final digits = trimmed.replaceAll(RegExp(r'\D'), '');
+  if (digits.isEmpty) return '';
+  return trimmed.startsWith('+') ? '+$digits' : digits;
 }
 
 final initialPhoneProvider = Provider<String>((ref) => '');
@@ -60,67 +56,80 @@ class CurrentUserNameNotifier extends Notifier<String> {
   }
 }
 
-final currentUserNameProvider = NotifierProvider<CurrentUserNameNotifier, String>(
-  CurrentUserNameNotifier.new,
-);
+final currentUserNameProvider =
+    NotifierProvider<CurrentUserNameNotifier, String>(
+      CurrentUserNameNotifier.new,
+    );
 
-final conversationsProvider = StreamProvider<List<Map<String, Object?>>>((ref) async* {
+final conversationsProvider = StreamProvider<List<Map<String, Object?>>>((
+  ref,
+) async* {
   final myPhone = ref.watch(currentUserProvider);
   final db = await ref.watch(databaseProvider.future);
 
-  yield* db.watch(
-    """SELECT * FROM messages
+  yield* db
+      .watch(
+        """SELECT * FROM messages
        WHERE sender = ? OR receiver = ?
        ORDER BY id DESC""",
-    parameters: [myPhone, myPhone],
-    triggerOnTables: ['messages'],
-  ).map((resultSet) {
-    final Map<String, Map<String, Object?>> latest = {};
+        parameters: [myPhone, myPhone],
+        triggerOnTables: ['messages'],
+      )
+      .map((resultSet) {
+        final Map<String, Map<String, Object?>> latest = {};
 
-    for (final row in resultSet) {
-      final sender = row['sender'] as String;
-      final receiver = row['receiver'] as String;
-      final isMe = sender == myPhone;
-      final peer = isMe ? receiver : sender;
-      final isRead = (row['is_read'] as int? ?? 0) == 1;
-      final senderRead = (row['sender_read'] as int? ?? 1) == 1;
-      final unread = isMe ? !senderRead : !isRead;
+        for (final row in resultSet) {
+          final sender = row['sender'] as String;
+          final receiver = row['receiver'] as String;
+          final isMe = sender == myPhone;
+          final peer = isMe ? receiver : sender;
+          final isRead = (row['is_read'] as int? ?? 0) == 1;
+          final senderRead = (row['sender_read'] as int? ?? 1) == 1;
+          final unread = isMe ? !senderRead : !isRead;
 
-      if (!latest.containsKey(peer)) {
-        latest[peer] = {
-          'peer': peer,
-          'content': row['content'],
-          'timestamp': row['timestamp'],
-          'is_me': isMe,
-          'is_unread': unread,
-        };
-      } else if (unread) {
-        latest[peer]!['is_unread'] = true;
-      }
-    }
+          if (!latest.containsKey(peer)) {
+            latest[peer] = {
+              'peer': peer,
+              'content': row['content'],
+              'timestamp': row['timestamp'],
+              'is_me': isMe,
+              'is_unread': unread,
+            };
+          } else if (unread) {
+            latest[peer]!['is_unread'] = true;
+          }
+        }
 
-    return latest.values.toList();
-  });
+        return latest.values.toList();
+      });
 });
 
-final chatMessagesProvider = StreamProvider.family<List<Map<String, Object?>>, String>(
-  (ref, peerPhone) async* {
-    final myPhone = ref.watch(currentUserProvider);
-    final peer = normalizePhone(peerPhone);
-    final db = await ref.watch(databaseProvider.future);
+final chatMessagesProvider =
+    StreamProvider.family<List<Map<String, Object?>>, String>((
+      ref,
+      peerPhone,
+    ) async* {
+      final myPhone = ref.watch(currentUserProvider);
+      final peer = normalizePhone(peerPhone);
+      final db = await ref.watch(databaseProvider.future);
 
-    yield* db.watch(
-      """SELECT * FROM messages
+      yield* db
+          .watch(
+            """SELECT * FROM messages
          WHERE (sender = ? AND receiver = ?)
             OR (sender = ? AND receiver = ?)
          ORDER BY id DESC""",
-      parameters: [myPhone, peer, peer, myPhone],
-      triggerOnTables: ['messages'],
-    ).map((resultSet) => resultSet.toList());
-  },
-);
+            parameters: [myPhone, peer, peer, myPhone],
+            triggerOnTables: ['messages'],
+          )
+          .map((resultSet) => resultSet.toList());
+    });
 
-Future<void> sendMessage(WidgetRef ref, String receiverPhone, String content) async {
+Future<void> sendMessage(
+  WidgetRef ref,
+  String receiverPhone,
+  String content,
+) async {
   final text = content.trim();
   final target = normalizePhone(receiverPhone);
   if (text.isEmpty || target.isEmpty) return;
@@ -135,7 +144,11 @@ Future<void> sendMessage(WidgetRef ref, String receiverPhone, String content) as
   );
 }
 
-Future<void> markConversationRead(WidgetRef ref, String peerPhone, bool isRead) async {
+Future<void> markConversationRead(
+  WidgetRef ref,
+  String peerPhone,
+  bool isRead,
+) async {
   final myPhone = ref.read(currentUserProvider);
   final peer = normalizePhone(peerPhone);
   final db = await ref.read(databaseProvider.future);
@@ -161,5 +174,7 @@ Future<void> markConversationRead(WidgetRef ref, String peerPhone, bool isRead) 
   if (latest.isEmpty) return;
 
   final col = latest.first['sender'] == myPhone ? 'sender_read' : 'is_read';
-  await db.execute("UPDATE messages SET $col = 0 WHERE id = ?", [latest.first['id']]);
+  await db.execute("UPDATE messages SET $col = 0 WHERE id = ?", [
+    latest.first['id'],
+  ]);
 }
