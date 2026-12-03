@@ -42,7 +42,7 @@ class ProtectionStatusNotifier extends Notifier<ProtectionSettings> {
       state = ProtectionSettings(
         isCallProtection: prefs.getBool('call_protection') ?? false, 
         isMsgProtection: prefs.getBool('msg_protection') ?? false,
-        blacklists: jsonDecode(prefs.getString('blacklists') ?? '[]') ?? []
+        blacklists: List<int>.from(jsonDecode(prefs.getString('blacklists') ?? '[]') ?? [])
       );
     });
 
