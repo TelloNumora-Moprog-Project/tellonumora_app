@@ -150,17 +150,16 @@ Future<void> markConversationRead(
   bool isRead,
 ) async {
   final myPhone = ref.read(currentUserProvider);
-  final peer = normalizePhone(peerPhone);
   final db = await ref.read(databaseProvider.future);
 
   if (isRead) {
     await db.execute(
       "UPDATE messages SET is_read = 1 WHERE sender = ? AND receiver = ?",
-      [peer, myPhone],
+      [peerPhone, myPhone],
     );
     await db.execute(
       "UPDATE messages SET sender_read = 1 WHERE sender = ? AND receiver = ?",
-      [myPhone, peer],
+      [myPhone, peerPhone],
     );
     return;
   }
@@ -169,7 +168,7 @@ Future<void> markConversationRead(
     """SELECT id, sender FROM messages
        WHERE (sender = ? AND receiver = ?) OR (sender = ? AND receiver = ?)
        ORDER BY id DESC LIMIT 1""",
-    [myPhone, peer, peer, myPhone],
+    [myPhone, peerPhone, peerPhone, myPhone],
   );
   if (latest.isEmpty) return;
 

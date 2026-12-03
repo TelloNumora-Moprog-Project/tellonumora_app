@@ -20,27 +20,6 @@ class _ChatRoomScreenState extends ConsumerState<ChatRoomScreen> {
   final TextEditingController controller = TextEditingController();
 
   @override
-  void initState() {
-    super.initState();
-    if (ref.read(currentUserProvider).isEmpty) {
-      _redirectToLogin();
-      return;
-    }
-    markConversationRead(ref, widget.phone, true);
-  }
-
-  void _redirectToLogin() {
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted) return;
-      Navigator.pushAndRemoveUntil(
-        context,
-        MaterialPageRoute(builder: (context) => const StartScreen()),
-        (Route<dynamic> route) => false,
-      );
-    });
-  }
-
-  @override
   void dispose() {
     controller.dispose();
     super.dispose();
