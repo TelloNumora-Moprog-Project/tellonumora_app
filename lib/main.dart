@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:tellonumora_app/screens/home_screen.dart';
@@ -21,6 +22,10 @@ void main() async {
   final savedName = prefs.getString('saved_name') ?? '';
   final isLoggedIn = savedPhone.isNotEmpty;
   final isDarkMode = await loadSavedDarkMode();
+
+   await SystemChrome.setPreferredOrientations([
+    DeviceOrientation.portraitUp,
+  ]);
 
   runApp(
     ProviderScope(
