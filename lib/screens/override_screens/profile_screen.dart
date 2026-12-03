@@ -304,43 +304,6 @@ class ProfileScreen extends ConsumerWidget {
                             ),
                           ),
                           OutlinedButton(
-                            onPressed: () {},
-                            style: OutlinedButton.styleFrom(
-                              backgroundColor: AppColors.buttonSecondaryColor,
-                              foregroundColor: AppColors.mainColor,
-                              side: BorderSide(
-                                color: AppColors.lineColor,
-                                width: 1.5,
-                              ),
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(32.0),
-                              ),
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 4,
-                                vertical: 0,
-                              ),
-                            ),
-                            child: Row(
-                              children: [
-                                const SizedBox(width: 8),
-                                Icon(
-                                  Icons.create_outlined,
-                                  color: AppColors.mainColor,
-                                  size: 24,
-                                ),
-                                const SizedBox(width: 8),
-                                Text(
-                                  "Edit this Contact",
-                                  style: TextStyle(
-                                    color: AppColors.mainColor,
-                                    fontWeight: FontWeight.bold,
-                                    fontSize: 16,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                          OutlinedButton(
                             onPressed: () async {
                               if (isBlocked) {
                                 await unblockNumber(ref, number);
