@@ -1,3 +1,5 @@
+import 'dart:convert';
+import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:midtrans_sdk/midtrans_sdk.dart';
 import 'package:tellonumora_app/app_accents.dart';
@@ -10,6 +12,9 @@ class BillingToggle extends StatefulWidget {
 }
 
 class _BillingToggleState extends State<BillingToggle> {
+  static const clientKey = 'SB-Mid-client-47grtVO2OkPovLvLE.YBQkp-';
+  static const serverKey = 'SB-Mid-server-cXXreaUmZcDfI61dWzXCZkWE';
+
   bool isYearly = false;
   MidtransSDK? midtrans;
 
@@ -23,8 +28,8 @@ class _BillingToggleState extends State<BillingToggle> {
     try {
       midtrans = await MidtransSDK.init(
         config: MidtransConfig(
-          clientKey: 'SB-Mid-client-DUMMY_CLIENT_KEY',
-          merchantBaseUrl: 'https://example.com/',
+          clientKey: clientKey,
+          merchantBaseUrl: 'https://app.sandbox.midtrans.com/',
         ),
       );
       midtrans?.setTransactionFinishedCallback((result) {
@@ -38,31 +43,46 @@ class _BillingToggleState extends State<BillingToggle> {
     }
   }
 
-  @override
-  void dispose() {
-    midtrans?.removeTransactionFinishedCallback();
-    super.dispose();
-  }
-
   Future<void> pay() async {
-    final token = isYearly ? 'dummy-snap-token-yearly' : 'dummy-snap-token-monthly';
-    final price = isYearly ? 'Rp 313.200 / year' : 'Rp 29.000 / month';
+    if (midtrans == null) return;
 
-    if (midtrans == null) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Checkout: $price')),
-      );
-      return;
-    }
-
+    final amount = isYearly ? 313200 : 29000;
+    final client = HttpClient();
     try {
-      await midtrans!.startPaymentUiFlow(token: token);
+      final req = await client.postUrl(
+        Uri.parse('https://app.sandbox.midtrans.com/snap/v1/transactions'),
+      );
+      req.headers.set('Accept', 'application/json');
+      req.headers.set('Content-Type', 'application/json');
+      req.headers.set(
+        'Authorization',
+        'Basic ${base64Encode(utf8.encode('$serverKey:'))}',
+      );
+      req.write(jsonEncode({
+        'transaction_details': {
+          'order_id': 'TELLO-${DateTime.now().millisecondsSinceEpoch}',
+          'gross_amount': amount,
+        },
+      }));
+
+      final res = await req.close();
+      final body = await res.transform(utf8.decoder).join();
+      final data = jsonDecode(body) as Map<String, dynamic>;
+      await midtrans!.startPaymentUiFlow(token: data['token'] as String);
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('Payment error: $e')),
       );
+    } finally {
+      client.close();
     }
+  }
+
+  @override
+  void dispose() {
+    midtrans?.removeTransactionFinishedCallback();
+    super.dispose();
   }
 
   @override
