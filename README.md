@@ -5,18 +5,18 @@ TelloNumora adalah aplikasi yang dapat mengidentifikasi penelepon dan dapat memp
 Jalankan perintah 'flutter run' untuk mulai menjalankan aplikasi TelloNumora
 
 ## Library yang Digunakan
-cupertino_icons
-flutter_riverpod
-path
-shared_preferences
-sqlite_async
-sqlite3_flutter_libs 
-path_provider
-image_picker
-fast_contacts
-permission_handler
-lottie
-share_plus
-call_history
-url_launcher
-midtrans_sdk
+- cupertino_icons
+- flutter_riverpod
+- path
+- shared_preferences
+- sqlite_async
+- sqlite3_flutter_libs 
+- path_provider
+- image_picker
+- fast_contacts
+- permission_handler
+- lottie
+- share_plus
+- call_history
+- url_launcher
+- midtrans_sdk
