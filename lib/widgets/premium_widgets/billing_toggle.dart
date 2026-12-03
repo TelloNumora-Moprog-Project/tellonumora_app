@@ -100,7 +100,7 @@ class _BillingToggleState extends State<BillingToggle> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          const Text(
+          Text(
             'TELLONUMORA MEMBERSHIP',
             style: TextStyle(
               fontWeight: FontWeight.bold,
@@ -161,7 +161,7 @@ class _BillingToggleState extends State<BillingToggle> {
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
                   if (isYearly)
-                    const Text(
+                    Text(
                       'Rp 348.000',
                       style: TextStyle(
                         fontSize: 12,
@@ -171,7 +171,7 @@ class _BillingToggleState extends State<BillingToggle> {
                     ),
                   Text(
                     price,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 20,
                       fontWeight: FontWeight.bold,
                       color: AppColors.mainColor,
@@ -179,7 +179,7 @@ class _BillingToggleState extends State<BillingToggle> {
                   ),
                   Text(
                     period,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 12,
                       color: AppColors.unselectedColor,
                     ),

@@ -10,6 +10,8 @@ import 'package:tellonumora_app/screens/override_screens/dialpad_screen.dart';
 import 'package:tellonumora_app/screens/start_screen.dart';
 import 'package:tellonumora_app/app_accents.dart';
 import 'package:tellonumora_app/providers/message_provider.dart';
+import 'package:tellonumora_app/providers/theme_provider.dart';
+import 'package:tellonumora_app/providers/user_provider.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -18,38 +20,64 @@ void main() async {
   final savedPhone = prefs.getString('saved_phone') ?? '';
   final savedName = prefs.getString('saved_name') ?? '';
   final isLoggedIn = savedPhone.isNotEmpty;
+  final isDarkMode = await loadSavedDarkMode();
 
   runApp(
     ProviderScope(
       overrides: [
         initialPhoneProvider.overrideWithValue(savedPhone),
         initialNameProvider.overrideWithValue(savedName),
+        initialDarkModeProvider.overrideWithValue(isDarkMode),
       ],
       child: MyApp(isLoggedIn: isLoggedIn),
     ),
   );
 }
 
-class MyApp extends StatelessWidget {
+class MyApp extends ConsumerStatefulWidget {
   final bool isLoggedIn;
 
   const MyApp({super.key, required this.isLoggedIn});
 
   @override
+  ConsumerState<MyApp> createState() => _MyAppState();
+}
+
+class _MyAppState extends ConsumerState<MyApp> {
+  void _rebuildEverything() {
+    void rebuild(Element element) {
+      element.markNeedsBuild();
+      element.visitChildren(rebuild);
+    }
+
+    (context as Element).visitChildren(rebuild);
+  }
+
+  ThemeData _buildTheme(bool isDark) {
+    return ThemeData(
+      colorScheme: ColorScheme.fromSeed(
+        seedColor: AppColors.seedColor,
+        brightness: isDark ? Brightness.dark : Brightness.light,
+      ),
+      fontFamily: 'Lato',
+      appBarTheme: AppBarTheme(
+        backgroundColor: AppColors.backgroundColor,
+        scrolledUnderElevation: 0,
+      ),
+      scaffoldBackgroundColor: AppColors.backgroundColor,
+    );
+  }
+
+  @override
   Widget build(BuildContext context) {
+    ref.listen<bool>(darkModeProvider, (previous, next) => _rebuildEverything());
+    final isDark = ref.watch(darkModeProvider);
+
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'TelloNumora',
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: AppColors.mainColor),
-        fontFamily: 'Lato',
-        appBarTheme: const AppBarTheme(
-          backgroundColor: AppColors.backgroundColor,
-          scrolledUnderElevation: 0,
-        ),
-        scaffoldBackgroundColor: AppColors.backgroundColor,
-      ),
-      home: isLoggedIn ? const MainScreen() : const StartScreen(),
+      theme: _buildTheme(isDark),
+      home: widget.isLoggedIn ? const MainScreen() : const StartScreen(),
     );
   }
 }
@@ -76,6 +104,11 @@ class _MainScreenState extends ConsumerState<MainScreen> {
           (Route<dynamic> route) => false,
         );
       });
+    } else {
+      final name = ref.read(currentUserNameProvider);
+      if (name.isNotEmpty) {
+        registerUser(ref, ref.read(currentUserProvider), name);
+      }
     }
   }
 

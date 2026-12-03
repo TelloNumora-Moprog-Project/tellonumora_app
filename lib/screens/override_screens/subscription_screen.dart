@@ -40,7 +40,7 @@ class SubscriptionScreen extends StatelessWidget {
                 const SizedBox(height: 16),
               ],
               if (showPlans) ...[
-                const Column(
+                Column(
                   children: [
                     Text(
                       '1.000.000.000',

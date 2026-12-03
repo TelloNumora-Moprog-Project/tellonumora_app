@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tellonumora_app/app_accents.dart';
 import 'package:tellonumora_app/providers/message_provider.dart';
+import 'package:tellonumora_app/providers/user_provider.dart';
 import 'package:tellonumora_app/screens/override_screens/profile_screen.dart';
 import 'package:tellonumora_app/screens/start_screen.dart';
+import 'package:tellonumora_app/widgets/profile_widgets/user_avatar.dart';
 
 class ChatRoomScreen extends ConsumerStatefulWidget {
   final String phone;
@@ -29,11 +31,46 @@ class _ChatRoomScreenState extends ConsumerState<ChatRoomScreen> {
 
     final messages = ref.watch(chatMessagesProvider(widget.phone));
 
+    final peer = normalizePhone(widget.phone);
+    final peerName = ref.watch(userNameProvider(peer)).value;
+    final displayName = (peerName != null && peerName.trim().isNotEmpty)
+        ? peerName
+        : null;
+
     return Scaffold(
       appBar: AppBar(
-        title: Text(
-          widget.phone,
-          style: const TextStyle(fontWeight: FontWeight.bold),
+        title: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            UserAvatar(phone: peer, radius: 16),
+            const SizedBox(width: 10),
+            Flexible(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    displayName ?? widget.phone,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      fontWeight: FontWeight.bold,
+                      fontSize: 16,
+                    ),
+                  ),
+                  if (displayName != null)
+                    Text(
+                      peer,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.normal,
+                        color: AppColors.unselectedColor,
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          ],
         ),
         centerTitle: true,
         actions: [
@@ -45,7 +82,10 @@ class _ChatRoomScreenState extends ConsumerState<ChatRoomScreen> {
                 context,
                 MaterialPageRoute(
                   builder: (context) =>
-                      ProfileScreen(name: widget.phone, number: widget.phone),
+                      ProfileScreen(
+                        name: displayName ?? widget.phone,
+                        number: widget.phone,
+                      ),
                 ),
               );
             },
@@ -125,12 +165,12 @@ class _ChatRoomScreenState extends ConsumerState<ChatRoomScreen> {
                       controller: controller,
                       decoration: InputDecoration(
                         hintText: "Type a message",
-                        hintStyle: const TextStyle(color: AppColors.unselectedColor),
+                        hintStyle: TextStyle(color: AppColors.unselectedColor),
                         filled: true,
                         fillColor: AppColors.buttonSecondaryColor,
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(20),
-                          borderSide: const BorderSide(
+                          borderSide: BorderSide(
                             color: AppColors.lineColor,
                             width: 1.5,
                           ),

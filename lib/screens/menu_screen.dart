@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../app_accents.dart';
 import '../widgets/profile_widgets/profile_avatar.dart';
 import '../widgets/profile_widgets/tags_list_view.dart';
+import 'override_screens/settings_screen.dart';
 import 'override_screens/subscription_screen.dart';
 
 import 'package:tellonumora_app/screens/start_screen.dart';
@@ -14,6 +15,7 @@ import 'who_viewed_profile_screen.dart';
 
 import 'package:tellonumora_app/providers/message_provider.dart';
 import 'package:tellonumora_app/providers/tag_provider.dart';
+import 'package:tellonumora_app/providers/notification_provider.dart';
 
 class MenuScreen extends ConsumerWidget {
   const MenuScreen({super.key});
@@ -41,7 +43,7 @@ class MenuScreen extends ConsumerWidget {
             _MenuItem(
               icon: Icons.notifications_none_outlined,
               title: 'Notifications',
-              hasNotificationDot: true,
+              hasNotificationDot: ref.watch(hasUnreadNotificationsProvider),
               onTap: () {
                 Navigator.push(
                   context,
@@ -96,7 +98,14 @@ class MenuScreen extends ConsumerWidget {
             _MenuItem(
               icon: Icons.settings_outlined,
               title: 'Settings',
-              onTap: () {},
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const SettingsScreen(),
+                  ),
+                );
+              },
             ),
             _MenuItem(
               icon: Icons.logout_rounded,
@@ -159,7 +168,7 @@ class MenuScreen extends ConsumerWidget {
                                       backgroundColor:
                                           AppColors.buttonSecondaryColor,
                                       foregroundColor: AppColors.mainColor,
-                                      side: const BorderSide(
+                                      side: BorderSide(
                                         color: AppColors.lineColor,
                                         width: 1.5,
                                       ),
@@ -193,7 +202,7 @@ class MenuScreen extends ConsumerWidget {
                                           AppColors.dangerBackgroundColor,
                                       foregroundColor:
                                           AppColors.dangerLineColor,
-                                      side: const BorderSide(
+                                      side: BorderSide(
                                         color: AppColors.dangerLineColor,
                                         width: 1.5,
                                       ),
@@ -395,7 +404,7 @@ class MenuScreen extends ConsumerWidget {
                 leading: Icon(item.icon, color: AppColors.mainColor, size: 22),
                 title: Text(
                   item.title,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w600,
                     color: AppColors.mainColor,
@@ -415,7 +424,7 @@ class MenuScreen extends ConsumerWidget {
                       ),
                       const SizedBox(width: 8),
                     ],
-                    const Icon(
+                    Icon(
                       Icons.arrow_forward_rounded,
                       color: AppColors.mainColor,
                       size: 18,
@@ -425,7 +434,7 @@ class MenuScreen extends ConsumerWidget {
                 onTap: item.onTap,
               ),
               if (!isLast)
-                const Divider(
+                Divider(
                   height: 1,
                   thickness: 1,
                   color: AppColors.lineColor,

@@ -23,7 +23,7 @@ class TrustScoreGauge extends StatelessWidget {
       ),
       child: Column(
         children: [
-          const Text(
+          Text(
             'Trust Score',
             style: TextStyle(
               fontSize: 16,
@@ -42,7 +42,7 @@ class TrustScoreGauge extends StatelessWidget {
                   value: score / 100,
                   strokeWidth: 10,
                   backgroundColor: AppColors.buttonSecondaryColor,
-                  valueColor: const AlwaysStoppedAnimation<Color>(
+                  valueColor: AlwaysStoppedAnimation<Color>(
                     AppColors.mainColor,
                   ),
                 ),
@@ -52,7 +52,7 @@ class TrustScoreGauge extends StatelessWidget {
                 children: [
                   Text(
                     '$score%',
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 22,
                       fontWeight: FontWeight.bold,
                       color: AppColors.mainColor,
@@ -60,7 +60,7 @@ class TrustScoreGauge extends StatelessWidget {
                   ),
                   Text(
                     status,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 11,
                       color: AppColors.lineColor,
                     ),

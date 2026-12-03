@@ -86,7 +86,7 @@ class ProfileBlur extends StatelessWidget {
           style: OutlinedButton.styleFrom(
             backgroundColor: AppColors.buttonSecondaryColor,
             foregroundColor: AppColors.mainColor,
-            side: const BorderSide(color: AppColors.lineColor, width: 1.5),
+            side: BorderSide(color: AppColors.lineColor, width: 1.5),
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(32.0),
             ),
@@ -108,14 +108,14 @@ class ProfileBlur extends StatelessWidget {
             ),
             title: Text(
               contactName,
-              style: const TextStyle(
+              style: TextStyle(
                 fontWeight: FontWeight.bold,
                 color: AppColors.mainColor,
               ),
             ),
             subtitle: Text(
               contactNumber,
-              style: const TextStyle(color: AppColors.mainColor),
+              style: TextStyle(color: AppColors.mainColor),
             ),
           ),
         ),

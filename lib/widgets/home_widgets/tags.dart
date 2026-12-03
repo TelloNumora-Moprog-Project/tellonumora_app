@@ -22,7 +22,7 @@ class Tags extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          const Text(
+          Text(
             "YOUR TAGS",
             style: TextStyle(
               fontWeight: FontWeight.bold,

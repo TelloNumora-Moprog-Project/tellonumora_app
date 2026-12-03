@@ -65,6 +65,54 @@ class Database {
           "CREATE INDEX IF NOT EXISTS idx_tags_target ON tags(target_phone)",
         );
       }),
+    )
+    ..add(
+      SqliteMigration(5, (tx) async {
+        await tx.execute("""CREATE TABLE IF NOT EXISTS users (
+          phone TEXT PRIMARY KEY,
+          name TEXT NOT NULL,
+          created_at TEXT NOT NULL
+        )""");
+        await tx.execute("""CREATE TABLE IF NOT EXISTS app_reviews (
+          id INTEGER PRIMARY KEY AUTOINCREMENT,
+          phone TEXT NOT NULL DEFAULT '',
+          name TEXT NOT NULL,
+          rating INTEGER NOT NULL,
+          review TEXT NOT NULL,
+          created_at TEXT NOT NULL
+        )""");
+      }),
+    )
+    ..add(
+      SqliteMigration(6, (tx) async {
+        await tx.execute("ALTER TABLE users ADD COLUMN profile_picture BLOB");
+        await tx.execute("DELETE FROM app_reviews WHERE phone = ''");
+      }),
+    )
+    ..add(
+      SqliteMigration(7, (tx) async {
+        String strip(String col) => "REPLACE(REPLACE($col, ' ', ''), '-', '')";
+        const legacy = "LIKE '+62 %'";
+
+        await tx.execute(
+          "UPDATE messages SET sender = ${strip('sender')} WHERE sender $legacy",
+        );
+        await tx.execute(
+          "UPDATE messages SET receiver = ${strip('receiver')} WHERE receiver $legacy",
+        );
+        await tx.execute(
+          "UPDATE OR IGNORE users SET phone = ${strip('phone')} WHERE phone $legacy",
+        );
+        await tx.execute(
+          "UPDATE app_reviews SET phone = ${strip('phone')} WHERE phone $legacy",
+        );
+        await tx.execute(
+          "UPDATE OR IGNORE tags SET target_phone = ${strip('target_phone')} WHERE target_phone $legacy",
+        );
+        await tx.execute(
+          "UPDATE OR IGNORE tags SET tagger_phone = ${strip('tagger_phone')} WHERE tagger_phone $legacy",
+        );
+      }),
     );
 
   Future<void> init() async {

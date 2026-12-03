@@ -137,7 +137,7 @@ class _RecommendationsState extends State<Recommendations> {
           style: OutlinedButton.styleFrom(
             backgroundColor: AppColors.buttonSecondaryColor,
             foregroundColor: AppColors.mainColor,
-            side: const BorderSide(color: AppColors.lineColor, width: 1.5),
+            side: BorderSide(color: AppColors.lineColor, width: 1.5),
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(32.0),
             ),
@@ -158,7 +158,7 @@ class _RecommendationsState extends State<Recommendations> {
               contactName,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: const TextStyle(
+              style: TextStyle(
                 fontWeight: FontWeight.bold,
                 color: AppColors.mainColor,
               ),
@@ -167,7 +167,7 @@ class _RecommendationsState extends State<Recommendations> {
               contactNumber,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: const TextStyle(color: AppColors.mainColor),
+              style: TextStyle(color: AppColors.mainColor),
             ),
           ),
         ),
