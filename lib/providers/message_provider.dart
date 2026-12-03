@@ -120,7 +120,11 @@ final chatMessagesProvider = StreamProvider.family<List<Map<String, Object?>>, S
   },
 );
 
-Future<void> sendMessage(WidgetRef ref, String receiverPhone, String content) async {
+Future<void> sendMessage(
+  WidgetRef ref,
+  String receiverPhone,
+  String content,
+) async {
   final text = content.trim();
   final target = normalizePhone(receiverPhone);
   if (text.isEmpty || target.isEmpty) return;
@@ -137,17 +141,16 @@ Future<void> sendMessage(WidgetRef ref, String receiverPhone, String content) as
 
 Future<void> markConversationRead(WidgetRef ref, String peerPhone, bool isRead) async {
   final myPhone = ref.read(currentUserProvider);
-  final peer = normalizePhone(peerPhone);
   final db = await ref.read(databaseProvider.future);
 
   if (isRead) {
     await db.execute(
       "UPDATE messages SET is_read = 1 WHERE sender = ? AND receiver = ?",
-      [peer, myPhone],
+      [peerPhone, myPhone],
     );
     await db.execute(
       "UPDATE messages SET sender_read = 1 WHERE sender = ? AND receiver = ?",
-      [myPhone, peer],
+      [myPhone, peerPhone],
     );
     return;
   }
@@ -156,7 +159,7 @@ Future<void> markConversationRead(WidgetRef ref, String peerPhone, bool isRead) 
     """SELECT id, sender FROM messages
        WHERE (sender = ? AND receiver = ?) OR (sender = ? AND receiver = ?)
        ORDER BY id DESC LIMIT 1""",
-    [myPhone, peer, peer, myPhone],
+    [myPhone, peerPhone, peerPhone, myPhone],
   );
   if (latest.isEmpty) return;
 
