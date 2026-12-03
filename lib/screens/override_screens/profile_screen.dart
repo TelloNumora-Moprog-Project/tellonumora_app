@@ -4,6 +4,7 @@ import 'package:tellonumora_app/screens/override_screens/call_screen.dart';
 import 'package:tellonumora_app/screens/override_screens/chat_room_screen.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tellonumora_app/providers/tag_provider.dart';
+import 'package:tellonumora_app/providers/block_provider.dart';
 import 'package:tellonumora_app/widgets/profile_widgets/phone_tags_wrap.dart';
 import 'package:tellonumora_app/screens/override_screens/tags_screen.dart';
 
@@ -15,6 +16,7 @@ class ProfileScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final isBlocked = ref.watch(isBlockedProvider(number));
     final initials = name.isNotEmpty
         ? name.trim().split(' ').map((e) => e[0]).take(2).join().toUpperCase()
         : '?';
@@ -340,7 +342,52 @@ class ProfileScreen extends ConsumerWidget {
                             ),
                           ),
                           OutlinedButton(
-                            onPressed: () {},
+                            onPressed: () async {
+                              if (isBlocked) {
+                                await unblockNumber(ref, number);
+                                if (context.mounted) {
+                                  ScaffoldMessenger.of(context).showSnackBar(
+                                    SnackBar(content: Text('${name.isNotEmpty ? name : number} has been unblocked')),
+                                  );
+                                }
+                                return;
+                              }
+
+                              final confirm = await showDialog<bool>(
+                                context: context,
+                                builder: (ctx) => AlertDialog(
+                                  title: const Text('Block this Contact?'),
+                                  content: Text(
+                                    '$number will be added to your blacklist.',
+                                  ),
+                                  actions: [
+                                    TextButton(
+                                      onPressed: () => Navigator.pop(ctx, false),
+                                      child: const Text('Cancel'),
+                                    ),
+                                    TextButton(
+                                      onPressed: () => Navigator.pop(ctx, true),
+                                      child: const Text(
+                                        'Block',
+                                        style: TextStyle(
+                                          color: AppColors.dangerColor,
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              );
+                              if (confirm != true) return;
+
+                              final error = await blockNumber(ref, number);
+                              if (context.mounted) {
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  SnackBar(
+                                    content: Text(error ?? '${name.isNotEmpty ? name : number} has been blocked'),
+                                  ),
+                                );
+                              }
+                            },
                             style: OutlinedButton.styleFrom(
                               backgroundColor: AppColors.dangerBackgroundColor,
                               foregroundColor: AppColors.dangerColor,
@@ -360,13 +407,13 @@ class ProfileScreen extends ConsumerWidget {
                               children: [
                                 const SizedBox(width: 8),
                                 Icon(
-                                  Icons.block_outlined,
+                                  isBlocked ? Icons.lock_open_outlined : Icons.block_outlined,
                                   color: AppColors.dangerColor,
                                   size: 24,
                                 ),
                                 const SizedBox(width: 8),
                                 Text(
-                                  "Block this Contact",
+                                  isBlocked ? "Unblock this Contact" : "Block this Contact",
                                   style: TextStyle(
                                     color: AppColors.dangerColor,
                                     fontWeight: FontWeight.bold,
